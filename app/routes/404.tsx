@@ -43,8 +43,11 @@ const redirectMiddleware: Route.MiddlewareFunction = async ({ params }) => {
     case "roadmaps":
     case "road-maps":
     case "dev-tools":
-    case "dev-tools/blazium-services":
       return redirect("/", HTTPCodes["Found"]);
+
+    // The old services page. Hosted services (crash reports, keys, multiplayer, store) are now Blazium Games.
+    case "dev-tools/blazium-services":
+      return redirect("https://blazium.games", HTTPCodes["Permanent Redirect"]);
   }
 }
 
