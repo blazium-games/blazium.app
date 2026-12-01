@@ -87,6 +87,10 @@ export default ({ loaderData }: Route.ComponentProps) => {
           Help shape the future of Blazium.<br />
           Whether by contributing code, improving the docs, or joining the community.
         </p>
+        <p>
+          Looking to sell or host a game? Blazium Games, at <Link to="https://blazium.games">blazium.games</Link>, is a
+          separate indie game store and hosted backend. You do not need Blazium Engine to publish there.
+        </p>
         <ul>
           <li>
             <h3><FaSquareGithub /> GitHub</h3>
