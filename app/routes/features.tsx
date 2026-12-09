@@ -4,6 +4,8 @@ import style from "css/features.module.css";
 import { MetaTags } from "comps/metatags";
 import { featuresList } from "data/features";
 import { publicAsset } from "~/lib/publicAsset";
+import { localizeFeatures } from "~/i18n/features";
+import { useI18n } from "~/i18n/use-i18n";
 
 export async function markdown() {
   const content = 
@@ -17,7 +19,7 @@ ${Object.entries(featuresList).map(([title, features]) =>
 ${features.map(feature =>
 `### ${feature.title}
 ${feature.img && `\n![](${feature.img})\n`}
-${feature.description}${feature.links ? `\n${feature.links.map(link => `- [${link.label}](${link.url})`).join("\n")}` : ""}
+${feature.description}${"links" in feature ? `\n${feature.links.map(link => `- [${link.label}](${link.url})`).join("\n")}` : ""}
 `
 ).join("\n")}
 `
@@ -27,33 +29,34 @@ ${feature.description}${feature.links ? `\n${feature.links.map(link => `- [${lin
 }
 
 export default ({ }: Route.ComponentProps) => {
+  const { m, lp, locale } = useI18n();
+  const groups = localizeFeatures(locale);
   return <>
     <MetaTags
-      title="Features"
-      description="From games to applications, Blazium Engine gives you everything you need to start, ship, grow and stand out from the crowd."
+      title={m.featuresPage.title}
+      description={m.featuresPage.description}
     />
     <main className={style["main"]}>
       <hgroup>
-        <h1>Features</h1>
+        <h1>{m.featuresPage.title}</h1>
         <p>
-          From games to applications, Blazium Engine gives you everything
-          you need to start, ship, grow and stand out from the crowd.
+          {m.featuresPage.description}
         </p>
         <img src={publicAsset("/images/editor.webp")} alt="" />
       </hgroup>
       <section>
         <aside>
-          <h2>Features</h2>
+          <h2>{m.featuresPage.title}</h2>
           <ul>
-            {Object.entries(featuresList).map(([title, features]) => (
-              <li key={title}>
+            {groups.map((group) => (
+              <li key={group.id}>
                 <details name="features-nav">
-                  <summary className="button secondary">{title}</summary>
+                  <summary className="button secondary">{group.title}</summary>
                   <nav>
                     <ul>
-                      {features.map(feature =>
-                        <li key={feature.title}>
-                          <Link to={`#${feature.title.toLowerCase().replaceAll(" ", "_")}`}>{feature.title}</Link>
+                      {group.features.map(feature =>
+                        <li key={feature.id}>
+                          <Link to={`#${feature.id}`}>{feature.title}</Link>
                         </li>
                       )}
                     </ul>
@@ -63,11 +66,11 @@ export default ({ }: Route.ComponentProps) => {
             ))}
           </ul>
         </aside>
-        {Object.entries(featuresList).map(([title, features]) => (
-          <section key={title} id={title}>
-            <h2>{title}</h2>
-            {features.map(feature => (
-              <article key={feature.title} id={feature.title.toLowerCase().replaceAll(" ", "_")}>
+        {groups.map((group) => (
+          <section key={group.id} id={group.id}>
+            <h2>{group.title}</h2>
+            {group.features.map(feature => (
+              <article key={feature.id} id={feature.id}>
                 <h3>{feature.title}</h3>
                 {feature.img &&
                   <img src={feature.img || publicAsset("/images/social.png")} alt={feature.title} loading="lazy" />
@@ -78,7 +81,7 @@ export default ({ }: Route.ComponentProps) => {
                     <ul>
                       {feature.links.map(link =>
                         <li key={link.url}>
-                          <Link to={link.url} className="button secondary">{link.label}</Link>
+                          <Link to={link.url.startsWith("/") ? lp(link.url) : link.url} className="button secondary">{link.label}</Link>
                         </li>
                       )}
                     </ul>

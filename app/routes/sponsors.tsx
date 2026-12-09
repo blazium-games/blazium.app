@@ -4,6 +4,7 @@ import { MetaTags } from "comps/metatags";
 import { Link } from "react-router";
 import { sponsors } from "data/sponsors";
 import { publicAsset } from "~/lib/publicAsset";
+import { useI18n } from "~/i18n/use-i18n";
 
 export async function markdown() {
   const content =
@@ -19,12 +20,13 @@ ${sponsors.map(s => `- [${s.name}](${s.url})`).join("\n")}
 }
 
 export default ({ }: Route.ComponentProps) => {
+  const { m } = useI18n();
   return <>
     <MetaTags
-      title="Sponsors of Blazium Games"
+      title={m.sponsors.title}
     />
     <main className={style["main"]}>
-      <h1>Sponsors of Blazium Games</h1>
+      <h1>{m.sponsors.title}</h1>
       <section>
         {sponsors.map(s => (
           <Link key={s.name} to={s.url} title={s.name} target="_blank">
@@ -33,8 +35,7 @@ export default ({ }: Route.ComponentProps) => {
         ))}
       </section>
       <p>
-        If you are interested in a sponsorship,
-        please write to <Link to="mailto:business@divine.games">business@divine.games</Link>
+        {m.sponsors.interestLead}<Link to="mailto:business@divine.games">business@divine.games</Link>{m.sponsors.interestTail}
       </p>
     </main>
   </>

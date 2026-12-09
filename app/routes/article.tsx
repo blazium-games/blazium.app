@@ -6,8 +6,10 @@ import type { ArticleMetadata } from "~/types";
 import { LINKS } from "~/data/links";
 import { Timestamp } from "comps/timestamp";
 import { redirect } from "react-router";
+import { localeFromPathname, localizeHtmlHrefs } from "~/i18n/locale";
 
-export async function loader({ params }: Route.LoaderArgs) {
+export async function loader({ params, request }: Route.LoaderArgs) {
+  const locale = localeFromPathname(new URL(request.url).pathname);
   let slug = params.slug;
   const is_md_slug = slug.endsWith(".md");
 
@@ -27,11 +29,12 @@ export async function loader({ params }: Route.LoaderArgs) {
 
   if (!contentRes.ok) throw new Response(undefined, { status: 404 });
 
-  const content = (
+  const content = localizeHtmlHrefs(
     (await marked.parse(await contentRes.text()))
       .replaceAll(`${LINKS.indiedb}/news/`, "/news/")
       .replaceAll(`${LINKS.indiedb}/features/`, "/news/")
-      .replaceAll("https://blazium.app", "")
+      .replaceAll("https://blazium.app", ""),
+    locale,
   );
 
   return {

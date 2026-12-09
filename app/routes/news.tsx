@@ -5,6 +5,7 @@ import type { ArticleIndexData } from "~/types";
 import { Link } from "react-router";
 import { FaRss } from "react-icons/fa6";
 import { ARTICLES_RSS_URL, loadArticles } from "~/lib/articlesRss";
+import { useI18n } from "~/i18n/use-i18n";
 
 export async function loader({ }: Route.LoaderArgs) {
   return loadArticles();
@@ -23,15 +24,16 @@ ${index?.items.map(entry => `- [${entry.title}](/news/${entry.slug}): ${entry.de
 }
 
 export function ArticleCard({ data }: { data: ArticleIndexData }) {
+  const { lp, intl } = useI18n();
   return (
     <article className={style["article"]}>
-      <Link to={`/news/${data.slug}`}>
+      <Link to={lp(`/news/${data.slug}`)}>
         <img src={data.cover} alt={data.slug} loading="lazy" />
       </Link>
-      <Link to={`/news/${data.slug}`}><h2>{data.title}</h2></Link>
+      <Link to={lp(`/news/${data.slug}`)}><h2>{data.title}</h2></Link>
       <p>{truncateText(data.description, 120)}</p>
       <time dateTime={data.date}>{
-        new Date(data.date).toLocaleDateString("en-US", { dateStyle: "long" })
+        new Date(data.date).toLocaleDateString(intl, { dateStyle: "long" })
       }</time>
     </article>
   )
@@ -43,13 +45,14 @@ function truncateText(text: string, max: number): string {
 }
 
 export default ({ loaderData }: Route.ComponentProps) => {
+  const { m } = useI18n();
   return <>
     <MetaTags
-      title="News"
-      description={`${loaderData?.count} news articles about Blaizum Games.`}
+      title={m.news.title}
+      description={m.news.description(loaderData?.count ?? 0)}
     />
     <main className={style["main"]}>
-      <h1>News</h1>
+      <h1>{m.news.title}</h1>
       <Link to={ARTICLES_RSS_URL} className="button secondary"><FaRss />RSS</Link>
       {loaderData?.items.map(entry => <ArticleCard key={entry.slug} data={entry} />)}
     </main>

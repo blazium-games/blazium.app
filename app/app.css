@@ -16,8 +16,8 @@ html {
   --color-success: oklch(0.7 0.18 160);
   --color-info: oklch(0.7 0.18 260);
 
-  --font-f-heading: "Roboto", sans-serif;
-  --font-f-text: "Inter", sans-serif;
+  --font-f-heading: "Roboto", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
+  --font-f-text: "Inter", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
 
   --font-s-h1: 2.500rem;
   --font-s-h2: 2.250rem;
@@ -72,6 +72,13 @@ html {
   scrollbar-color: var(--color-bg-light) var(--color-bg-dark);
   font-family: var(--font-f-text);
   color: var(--color-text);
+
+  &[lang="ja"] {
+    --line-h-tight: 1.35em;
+    --line-h-base: 1.7em;
+    --line-h-loose: 1.9em;
+    line-break: strict;
+  }
 
   &,
   * {

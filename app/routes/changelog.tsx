@@ -6,6 +6,7 @@ import { getBuildsData, getVersions } from "~/components/builds_data.server";
 import type { BuildType } from "~/types";
 import { LINKS } from "~/data/links";
 import { serverOnly$ } from "vite-env-only/macros";
+import { useI18n } from "~/i18n/use-i18n";
 
 export const markdown = serverOnly$(async () => {
   const data = await getBuildsData();
@@ -99,6 +100,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 }
 
 function Commit({ data }: { data: any }) {
+  const { m, intl } = useI18n();
   const date = new Date(data.date);
 
   const dateOptions: Intl.DateTimeFormatOptions = {
@@ -113,13 +115,13 @@ function Commit({ data }: { data: any }) {
   return (
     <article className={style["commit-article"]}>
       <h3>
-        Commit <Link to={`${LINKS.engine_repo}/commit/${data.sha}`} target="_blank"><code>
+        {m.changelog.commit} <Link to={`${LINKS.engine_repo}/commit/${data.sha}`} target="_blank"><code>
           {data.sha.slice(0, 7)}
-        </code></Link> by <Link to={`${LINKS.engine_repo}/commits?author=${data.user}`} target="_blank">
+        </code></Link> {m.changelog.by} <Link to={`${LINKS.engine_repo}/commits?author=${data.user}`} target="_blank">
           <img src={`https://github.com/${data.user}.png?size=24`} alt={`${data.user}`} height={24} width={24} loading="lazy" />
           {data.user}
-        </Link> &ndash; <time dateTime={data.date} title={date.toLocaleString("en-US", datetimeOptions)}>
-          {date.toLocaleDateString("en-US", dateOptions)}
+        </Link> &ndash; <time dateTime={data.date} title={date.toLocaleString(intl, datetimeOptions)}>
+          {date.toLocaleDateString(intl, dateOptions)}
         </time>
       </h3>
       <p>{data.message}</p>
@@ -130,29 +132,30 @@ function Commit({ data }: { data: any }) {
 export default ({ loaderData }: Route.ComponentProps) => {
   const fetcher = useFetcher<typeof action>()
   const data = fetcher.data ?? loaderData;
+  const { m } = useI18n();
 
   return <>
     <MetaTags
-      title={`${data.info.buildType} ${data.info.version} changelog`}
-      description={`${data.info.totalCommits} commits ${data.info.totalContributors} contributors.`}
+      title={m.changelog.title(data.info.buildType, data.info.version)}
+      description={m.changelog.description(data.info.totalCommits, data.info.totalContributors)}
     />
     <main className={style["main"]}>
-      <h1>Blazium Engine Changelog</h1>
+      <h1>{m.changelog.heading}</h1>
       <aside>
         <fetcher.Form method="POST">
           <label>
-            <span>Build Type</span>
+            <span>{m.changelog.buildType}</span>
             <select
               name="build_type"
               defaultValue={data.info.buildType}
               onChange={(e) => fetcher.submit(e.currentTarget.form, { method: "POST" })}
             >
-              <option value="release">release</option>
-              <option value="nightly">nightly</option>
+              <option value="release">{m.changelog.release}</option>
+              <option value="nightly">{m.changelog.nightly}</option>
             </select>
           </label>
           <label>
-            <span>Version</span>
+            <span>{m.changelog.version}</span>
             <select
               name="version"
               defaultValue={data.info.version}
@@ -167,13 +170,13 @@ export default ({ loaderData }: Route.ComponentProps) => {
       </aside>
       <section>
         <hgroup>
-          <h2>Changelog for {data.info.buildType} {data.info.version}</h2>
+          <h2>{m.changelog.forVersion(data.info.buildType, data.info.version)}</h2>
           <div>
             <Link to={`${LINKS.engine_repo}/compare/${data.info.previousSHA}...${data.info.currentSHA}`}><code>
               {data.info.previousSHA.slice(0, 7)}&hellip;{data.info.currentSHA.slice(0, 7)}
             </code></Link>
-            <p><strong>{data.info.totalCommits}</strong> <span>commits</span></p>
-            <p><strong>{data.info.totalContributors}</strong> <span>contributors</span></p>
+            <p><strong>{data.info.totalCommits}</strong> <span>{m.changelog.commits}</span></p>
+            <p><strong>{data.info.totalContributors}</strong> <span>{m.changelog.contributors}</span></p>
           </div>
         </hgroup>
         <hr />

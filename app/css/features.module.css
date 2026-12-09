@@ -48,6 +48,10 @@
 
     aside {
       text-wrap-mode: nowrap;
+
+      :global(html:is([lang="ja"], [lang="zh-Hans"], [lang="zh-Hant"], [lang="ko"])) & {
+        text-wrap-mode: wrap;
+      }
       grid-column: 1;
       align-self: self-start;
       position: sticky;

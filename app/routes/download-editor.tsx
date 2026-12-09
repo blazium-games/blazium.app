@@ -7,6 +7,7 @@ import { Link, useFetcher } from "react-router";
 import { digitalStores } from "~/data/stores";
 import { Timestamp } from "comps/timestamp";
 import { serverOnly$ } from "vite-env-only/macros";
+import { useI18n } from "~/i18n/use-i18n";
 
 export async function loader({ }: Route.LoaderArgs) {
   const data = await getBuildsData();
@@ -123,29 +124,31 @@ function SizeSpan({ bytes }: { bytes: number }) {
 export default ({ loaderData }: Route.ComponentProps) => {
   const fetcher = useFetcher<typeof action>()
   const data = fetcher.data ?? loaderData;
+  const { m, lp, locale } = useI18n();
+  const buildLabel = data.buildType === "nightly" ? m.download.nightly : m.download.release;
 
   return <>
     <MetaTags
-      title="Download Blazium Engine"
-      description="Dowload Blazium Engine."
+      title={m.download.pageTitle}
+      description={m.download.pageDescription}
     />
     <main className={style["main"]}>
-      <h1>Download Blazium Game Engine</h1>
+      <h1>{m.download.heading}</h1>
       <section className={style["download-section"]}>
         <fetcher.Form>
           <fieldset onChange={(e) => fetcher.submit(e.currentTarget.form, { method: "POST" })}>
             <label>
-              <span>Release</span>
+              <span>{m.download.release}</span>
               <input type="radio" name="build_type" value="release" defaultChecked />
             </label>
             <label>
-              <span>Nightly</span>
+              <span>{m.download.nightly}</span>
               <input type="radio" name="build_type" value="nightly" />
             </label>
           </fieldset>
           <fieldset onChange={(e) => fetcher.submit(e.currentTarget.form, { method: "POST" })}>
             <label>
-              <span>Version</span>
+              <span>{m.download.version}</span>
               <select name="version">
                 {data.options.versions.map(version => (
                   <option key={version} value={version}>{version}</option>
@@ -153,29 +156,29 @@ export default ({ loaderData }: Route.ComponentProps) => {
               </select>
             </label>
             <label>
-              <span>Operating System</span>
+              <span>{m.download.operatingSystem}</span>
               <select name="os">
                 {data.options.osList.map(os => (
-                  <option key={os} value={os}>{getPrettyOS(os)}</option>
+                  <option key={os} value={os}>{getPrettyOS(os, locale)}</option>
                 ))}
               </select>
             </label>
             {data.options.archs.length > 0 && (
               <label>
-                <span>Architecture</span>
+                <span>{m.download.architecture}</span>
                 <select name="arch">
                   {data.options.archs.map(arch => (
-                    <option key={arch} value={arch}>{getPrettyArch(arch)}</option>
+                    <option key={arch} value={arch}>{getPrettyArch(arch, locale)}</option>
                   ))}
                 </select>
               </label>
             )}
             {data.options.supportsDotnet && (
               <label>
-                <span>C# Support</span>
+                <span>{m.download.csharp}</span>
                 <select name="dotnet">
-                  <option value="no">No</option>
-                  <option value="yes">Yes</option>
+                  <option value="no">{m.download.no}</option>
+                  <option value="yes">{m.download.yes}</option>
                 </select>
               </label>
             )}
@@ -183,34 +186,34 @@ export default ({ loaderData }: Route.ComponentProps) => {
         </fetcher.Form>
         <div>
           <Link to={data.download_url ?? ""} download className="button">
-            {getIconOS(data.os ?? "windows")} Get {data.buildType} {data.version} {data.dotnet && ".NET"}
+            {getIconOS(data.os ?? "windows")} {m.download.getBuild(buildLabel, data.version, Boolean(data.dotnet))}
           </Link>
           <small>
             {data.size && <SizeSpan bytes={data.size} />} &ndash; {data.timestamp && <Timestamp timestamp={data.timestamp} />}
           </small>
         </div>
-        <Link to={`/changelog?v=${data.buildType}_${data.version}`} className="button secondary">View Changelog</Link>
+        <Link to={lp(`/changelog?v=${data.buildType}_${data.version}`)} className="button secondary">{m.download.viewChangelog}</Link>
         <div>
           <div>
-            <h2>Export Templates</h2>
-            <p>Used to export your games to all supported platforms.</p>
+            <h2>{m.download.exportTemplates}</h2>
+            <p>{m.download.exportBody}</p>
           </div>
           <ul>
             <li>
               <Link to={`https://cdn.blazium.app/${data.buildType}/${data.version}/Blazium_v${data.version}_export_templates.tpz`} download>
-                Get for {data.buildType} {data.version}
+                {m.download.getFor(buildLabel, data.version)}
               </Link>
             </li>
             <li>
               <Link to={`https://cdn.blazium.app/${data.buildType}/${data.version}/Blazium_v${data.version}_mono_export_templates.tpz`} download>
-                Get for {data.buildType} {data.version} .NET
+                {m.download.getForDotnet(buildLabel, data.version)}
               </Link>
             </li>
           </ul>
         </div>
       </section>
       <section className={style["stores-section"]}>
-        <h2>Also On</h2>
+        <h2>{m.download.alsoOn}</h2>
         <ul>
           {digitalStores.map(store => (
             <li key={store.name}>
@@ -221,14 +224,14 @@ export default ({ loaderData }: Route.ComponentProps) => {
       </section>
       <div className={style["idkhtni-div"]}>
         <section>
-          <h2>Blazium Hub</h2>
-          <p>Visually manage editor versions and projects in one place.</p>
-          <Link to="/download/hub" className="button">Download Blazium Hub</Link>
+          <h2>{m.download.hubTitle}</h2>
+          <p>{m.download.hubBody}</p>
+          <Link to={lp("/download/hub")} className="button">{m.download.downloadHub}</Link>
         </section>
         <section>
-          <h2>Blazium CLI</h2>
-          <p>Manage and control your editor, projects and more from the terminal or CI/CD.</p>
-          <Link to="/download/cli" className="button">Download Blazium CLI</Link>
+          <h2>{m.download.cliTitle}</h2>
+          <p>{m.download.cliBody}</p>
+          <Link to={lp("/download/cli")} className="button">{m.download.downloadCli}</Link>
         </section>
       </div>
     </main>

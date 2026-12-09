@@ -1,5 +1,6 @@
 import schemaorg_data from "data/schema-org.json";
 import { publicAsset } from "~/lib/publicAsset";
+import { useI18n } from "~/i18n/use-i18n";
 
 type TagsData = {
   title?: string,
@@ -20,23 +21,28 @@ export const defaults: TagsData = {
 }
 
 export function MetaTags({
-  title = defaults.title,
-  description = defaults.description,
-  keywords = defaults.keywords,
-  author = defaults.author,
+  title,
+  description,
+  keywords,
+  author,
   image = defaults.image,
   cardType = defaults.cardType,
 }: TagsData) {
+  const { m } = useI18n();
+  const resolvedTitle = title ?? m.meta.title;
+  const resolvedDescription = description ?? m.meta.description;
+  const resolvedKeywords = keywords ?? m.meta.keywords;
+  const resolvedAuthor = author ?? m.meta.author;
 
   return (<>
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="author" content={author} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="keywords" content={keywords} />
+    <title>{resolvedTitle}</title>
+    <meta name="description" content={resolvedDescription} />
+    <meta name="author" content={resolvedAuthor} />
+    <meta property="og:title" content={resolvedTitle} />
+    <meta property="og:description" content={resolvedDescription} />
+    <meta name="twitter:title" content={resolvedTitle} />
+    <meta name="twitter:description" content={resolvedDescription} />
+    <meta name="keywords" content={resolvedKeywords} />
     <meta property="og:image" content={image} />
     <meta name="twitter:image" content={image} />
     <meta name="twitter:card" content={cardType} />
