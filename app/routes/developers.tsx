@@ -4,6 +4,7 @@ import { MetaTags } from "comps/metatags";
 import type { Developer } from "~/types";
 import { developers } from "~/data/developers";
 import { publicAsset } from "~/lib/publicAsset";
+import { useI18n } from "~/i18n/use-i18n";
 
 const DEVS = developers.sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 
@@ -25,6 +26,7 @@ ${DEVS.map(dev =>
 }
 
 function DevCard({ data }: { data: Developer }) {
+  const { m } = useI18n();
   return (
     <article className={style["devcard-article"]} title={data.name}>
       <img
@@ -35,20 +37,21 @@ function DevCard({ data }: { data: Developer }) {
         <h2>{data.name}</h2>
         {data.altName && <span>{data.altName}</span>}
       </hgroup>
-      <ol>{data.roles.map(role => <li key={role}><small>{role}</small></li>)}</ol>
+      <ol>{data.roles.map(role => <li key={role}><small>{m.roles[role]}</small></li>)}</ol>
     </article>
   )
 }
 
 export default ({ }: Route.ComponentProps) => {
+  const { m } = useI18n();
   return <>
     <MetaTags
-      title="Blazium Games Team"
-      description="We are a group of passionate programmers and artists driven by our love of videogames."
+      title={m.developers.title}
+      description={m.developers.description}
     />
     <main className={style["main"]}>
-      <h1>Blazium Games</h1>
-      <p>We are a group of passionate programmers and artists driven by our love of videogames.</p>
+      <h1>{m.developers.heading}</h1>
+      <p>{m.developers.description}</p>
       <section>
         {DEVS.map(dev => <DevCard key={dev.name} data={dev} />)}
       </section>

@@ -1,45 +1,55 @@
-import { type RouteConfig, index, prefix, route, layout } from "@react-router/dev/routes";
+import { type RouteConfig, type RouteConfigEntry, index, prefix, route, layout } from "@react-router/dev/routes";
+import { LOCALES } from "./i18n/locale";
+
+const markdownPaths = [
+  "download/hub.md",
+  "download/cli.md",
+  "download/editor.md",
+  "news.md",
+  "features.md",
+  "sponsors.md",
+  "developers.md",
+  "changelog.md",
+  "brand-kit.md",
+];
+
+function pageRoutes(id: string): RouteConfigEntry[] {
+  return [
+    index("routes/home.tsx", { id: `${id}-home` }),
+
+    ...prefix("download", [
+      route("editor", "routes/download-editor.tsx", { id: `${id}-download-editor` }),
+      route("hub", "routes/download-hub.tsx", { id: `${id}-download-hub` }),
+      route("cli", "routes/download-cli.tsx", { id: `${id}-download-cli` }),
+    ]),
+    ...prefix("news", [
+      index("routes/news.tsx", { id: `${id}-news` }),
+      route(":slug", "routes/article.tsx", { id: `${id}-article` }),
+    ]),
+
+    route("features", "routes/features.tsx", { id: `${id}-features` }),
+    route("sponsors", "routes/sponsors.tsx", { id: `${id}-sponsors` }),
+    route("developers", "routes/developers.tsx", { id: `${id}-developers` }),
+    route("changelog", "routes/changelog.tsx", { id: `${id}-changelog` }),
+    route("brand-kit", "routes/brand-kit.tsx", { id: `${id}-brand-kit` }),
+
+    route("*", "routes/404.tsx", { id: `${id}-404` }),
+  ];
+}
 
 export default [
   route("llms.txt", "routes/metadata/llmstxt.tsx"),
   route("sitemap.xml", "routes/metadata/sitemap.tsx"),
 
-  ...[
-    "download/hub.md",
-    "download/cli.md",
-    "download/editor.md",
-    "news.md",
-    "features.md",
-    "sponsors.md",
-    "developers.md",
-    "changelog.md",
-    "brand-kit.md",
-  ].map(entry => route(entry, "routes/metadata/dotmd.tsx", { id: entry })),
+  ...markdownPaths.map(entry => route(entry, "routes/metadata/dotmd.tsx", { id: entry })),
 
-  layout("routes/layout.tsx", [
-    index("routes/home.tsx"),
-
-    ...prefix("download", [
-      route("editor", "routes/download-editor.tsx"),
-      route("hub", "routes/download-hub.tsx"),
-      route("cli", "routes/download-cli.tsx"),
-    ]),
-    ...prefix("news", [
-      index("routes/news.tsx"),
-      route(":slug", "routes/article.tsx"),
-    ]),
-
-    route("features", "routes/features.tsx"),
-    route("sponsors", "routes/sponsors.tsx"),
-    route("developers", "routes/developers.tsx"),
-    route("changelog", "routes/changelog.tsx"),
-    route("brand-kit", "routes/brand-kit.tsx"),
-
-    route("*", "routes/404.tsx"),
-  ]),
+  layout("routes/layout.tsx", { id: "layout-en" }, pageRoutes("en")),
+  ...LOCALES.filter((locale) => locale !== "en").map((locale) =>
+    route(locale, "routes/layout.tsx", { id: `layout-${locale}` }, pageRoutes(locale)),
+  ),
 
   ...prefix("api", [
-    route("mirrorlist/:version.json", "routes/api-mirrorlist.tsx"), // /api/mirrorlist/0.6.0.release.mono.json
-    route(":version.json", "routes/api-versions.tsx"), // /api/versions-{buildtype}.json
+    route("mirrorlist/:version.json", "routes/api-mirrorlist.tsx"),
+    route(":version.json", "routes/api-versions.tsx"),
   ]),
 ] satisfies RouteConfig;

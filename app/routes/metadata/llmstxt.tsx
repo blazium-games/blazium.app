@@ -28,6 +28,7 @@ This site is documentation/marketing, not an API service. There are no API keys 
 - Source code and issues: ${LINKS.engine_repo}
 - Main project site: ${HOST}
 - All pages have a \`.md\` equivalent.
+- Interface and static-page translations are served under a locale prefix: /ja, /zh-cn, /ko, /ru, /uk, /es-mx, /es-es, /pt-br, /de, /fr, /pl, /zh-tw, /vi, and /tl (for example ${HOST}/ja/features). English is the default and has no prefix. News article bodies stay in their original language.
 
 ## Blazium and Blazium Games
 

@@ -6,13 +6,18 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
 } from "react-router";
 import { isbot } from "isbot";
 import { publicAsset } from "~/lib/publicAsset";
+import { alternatePaths, LOCALE_META, LOCALES, localeFromPathname, type Locale } from "~/i18n/locale";
+import { messages } from "~/i18n/messages";
 
 export default ({ loaderData }: Route.ComponentProps) => {
+  const locale = loaderData.locale;
+  const meta = LOCALE_META[locale];
   return (
-    <html lang="en">
+    <html lang={meta.htmlLang}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,13 +28,23 @@ export default ({ loaderData }: Route.ComponentProps) => {
         <meta name="application-name" content="Blazium Game Engine" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="blazium.app" />
-        <meta property="og:locale" content="en_US" />
+        <meta property="og:locale" content={meta.ogLocale} />
+        {LOCALES.filter((code) => code !== locale).map((code) => (
+          <meta key={code} property="og:locale:alternate" content={LOCALE_META[code].ogLocale} />
+        ))}
         <meta property="og:url" content={loaderData.url} />
         <meta name="twitter:url" content={loaderData.url} />
         <meta name="twitter:creator" content="@BlaziumGames" />
         <meta name="theme-color" content="#140c25" />
         <link rel="icon" href={publicAsset("/favicon.ico")} type="image/x-icon" />
         <link rel="canonical" href={loaderData.url} />
+        {LOCALES.map((code) => (
+          <link key={code} rel="alternate" hrefLang={LOCALE_META[code].htmlLang} href={loaderData.alternates[code]} />
+        ))}
+        <link rel="alternate" hrefLang="x-default" href={loaderData.alternates.en} />
+        {meta.fontHref && (
+          <link rel="stylesheet" href={meta.fontHref} />
+        )}
         <Links />
       </head>
       <body>
@@ -43,27 +58,40 @@ export default ({ loaderData }: Route.ComponentProps) => {
 
 export function loader({ request }: Route.LoaderArgs) {
   const url = new URL(request.url);
+  const locale = localeFromPathname(url.pathname);
+  const alternates = alternatePaths(url.pathname);
   url.protocol = "https:";
   url.search = "";
   url.hash = "";
+  const origin = `${url.protocol}//${url.host}`;
   return {
     isBot: isbot(request.headers.get("user-agent")),
+    locale,
     url: url.href,
+    alternates: Object.fromEntries(
+      LOCALES.map((code) => [code, `${origin}${alternates[code]}`]),
+    ) as Record<Locale, string>,
   };
 }
 
+function errorCopy(locale: Locale) {
+  return messages[locale].error;
+}
+
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  const location = useLocation();
+  const copy = errorCopy(localeFromPathname(location.pathname));
   if (isRouteErrorResponse(error)) {
     const isNotFound = error.status === 404;
     return (
       <main id="error-container">
         <h2>
-          {isNotFound ? "Page not found" : "Error"}
+          {isNotFound ? copy.pageNotFound : copy.error}
         </h2>
         <p>{
           isNotFound ?
-            "The page you're looking for has been deleted, or never existed in the first place." :
-            error.statusText || "An unexpected error occurred."
+            copy.notFoundBody :
+            error.statusText || copy.unexpected
         }</p>
       </main>
     );

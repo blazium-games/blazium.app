@@ -1,5 +1,6 @@
 import type { Route } from "../metadata/+types/sitemap";
 import { loadArticles } from "~/lib/articlesRss";
+import { LOCALE_META, LOCALES, localePath } from "~/i18n/locale";
 
 type sitemapFreq = (
   "always"
@@ -76,15 +77,30 @@ const urls: sitemapURL[] = [{
   priority: 0.9,
 }];
 
-function makeurl(url: sitemapURL) {
-  let content = "<url>";
-  content += `<loc>https://blazium.app${url.loc}</loc>`;
+const UNLOCALIZED = new Set(["/llms.txt", "/sitemap.xml", "/humans.txt"]);
 
+function alternates(loc: string) {
+  const links = LOCALES.map((locale) =>
+    `<xhtml:link rel="alternate" hreflang="${LOCALE_META[locale].htmlLang}" href="https://blazium.app${localePath(loc, locale)}" />`
+  ).join("");
+  return links + `<xhtml:link rel="alternate" hreflang="x-default" href="https://blazium.app${loc}" />`;
+}
+
+function urlEntry(loc: string, url: sitemapURL, withAlternates: boolean) {
+  let content = "<url>";
+  content += `<loc>https://blazium.app${loc}</loc>`;
   if (url.lastmod) content += `<lastmod>${url.lastmod}</lastmod>`;
   if (url.changefreq) content += `<changefreq>${url.changefreq}</changefreq>`;
   if (url.priority) content += `<priority>${url.priority.toFixed(2)}</priority>`;
+  if (withAlternates) content += alternates(url.loc);
+  content += "</url>";
+  return content;
+}
 
-  return content + "</url>";
+function makeurl(url: sitemapURL) {
+  const localized = !UNLOCALIZED.has(url.loc);
+  if (!localized) return urlEntry(url.loc, url, false);
+  return LOCALES.map((locale) => urlEntry(localePath(url.loc, locale), url, true)).join("");
 }
 
 export async function loader({ }: Route.LoaderArgs) {

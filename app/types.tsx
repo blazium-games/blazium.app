@@ -1,4 +1,6 @@
 import type { IconType } from "react-icons";
+import type { Locale } from "~/i18n/locale";
+import { messages } from "~/i18n/messages";
 import { BsHeadsetVr } from "react-icons/bs";
 import { FaApple, FaHtml5, FaMeta } from "react-icons/fa6";
 import { ImAndroid, ImWindows } from "react-icons/im";
@@ -157,12 +159,12 @@ export type ToolManifest = {
   }>,
 };
 
-export function getPrettyOS(os: OperatingSystem) {
+export function getPrettyOS(os: OperatingSystem, locale: Locale = "en") {
   switch (os) {
     case "android": return "Android";
     case "android.meta": return "Horizon OS";
     case "android.pico": return "PICO OS";
-    case "web": return "Web Editor";
+    case "web": return messages[locale].units.webEditor;
     case "macos":
     case "darwin": return "macOS";
     case "windows": return "Windows";
@@ -185,12 +187,12 @@ export function getIconOS(os: OperatingSystem) {
   }
 }
 
-export function getPrettyArch(arch: Architecture) {
+export function getPrettyArch(arch: Architecture, locale: Locale = "en") {
   switch (arch) {
     case "64bit":
-    case "x86_64": return "64-bit";
+    case "x86_64": return messages[locale].units.bit64;
     case "32bit":
-    case "x86_32": return "32-bit";
+    case "x86_32": return messages[locale].units.bit32;
     case "arm64": return "ARM64";
     case "arm32": return "ARM32";
     default: throw new Error(`Invalid arch: ${arch satisfies never}`);

@@ -1,7 +1,6 @@
-import type { FeatureData, LabeledLink } from "~/types";
 import { LINKS } from "./links";
 
-export const featuresList: Record<string, FeatureData[]> = {
+export const featuresList = {
   "Developer Tools": [{
     img: "/images/features/editor.webp",
     title: "Visual Editor",
@@ -265,7 +264,7 @@ export const featuresList: Record<string, FeatureData[]> = {
   }],
 } as const;
 
-function linkTo(what: "gh" | "news", label: string, slug: string): LabeledLink {
+function linkTo<const L extends string>(what: "gh" | "news", label: L, slug: string) {
   return {
     label,
     url: `${what === "gh" ? LINKS.github : "/news"}/${slug}`,

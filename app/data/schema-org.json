@@ -21,7 +21,7 @@
           "@type": "ContactPoint",
           "contactType": "Community Support",
           "url": "https://blazium.app/chat",
-          "availableLanguage": "en"
+          "availableLanguage": ["en", "ja", "zh-Hans", "ko", "ru", "uk", "es-MX", "es-ES", "pt-BR", "de", "fr", "pl", "zh-Hant", "vi", "tl"]
         }
       ]
     },
