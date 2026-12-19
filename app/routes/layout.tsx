@@ -36,7 +36,7 @@ function LanguageSwitch() {
 }
 
 export const Header = () => {
-  const { m, lp } = useI18n();
+  const { m, p, lp } = useI18n();
   return (
     <header className={style["header"]}>
       <nav>
@@ -48,6 +48,7 @@ export const Header = () => {
           <NavLink to={lp("/download")} end>{m.nav.download}</NavLink>
           <NavLink to={lp("/download/hub")}>Hub</NavLink>
           <NavLink to={lp("/features")}>{m.nav.features}</NavLink>
+          <NavLink to={lp("/platform")}>{p.platform.nav}</NavLink>
           <NavLink to={lp("/news")}>{m.nav.news}</NavLink>
         </div>
       </nav>
@@ -73,6 +74,7 @@ export const Header = () => {
           <NavLink to={lp("/download")} end>{m.nav.download}</NavLink>
           <NavLink to={lp("/download/hub")}>Hub</NavLink>
           <NavLink to={lp("/features")}>{m.nav.features}</NavLink>
+          <NavLink to={lp("/platform")}>{p.platform.nav}</NavLink>
           <NavLink to={lp("/news")}>{m.nav.news}</NavLink>
         </nav>
         <hr />
@@ -101,6 +103,7 @@ export const Footer = () => {
           <Link to={lp("/download")}>{m.nav.download}</Link>
           <Link to={lp("/download/hub")}>Blazium Hub</Link>
           <Link to={lp("/features")}>{m.nav.features}</Link>
+          <Link to={lp("/platform")}>Blazium Games</Link>
           <Link to={LINKS.documentation}>{m.nav.documentation}</Link>
           <Link to={lp("/changelog")}>{m.nav.changelog}</Link>
         </div>

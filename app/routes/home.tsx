@@ -203,7 +203,8 @@ export default ({ loaderData }: Route.ComponentProps) => {
           {m.home.getInvolvedRest}
         </p>
         <p>
-          {m.home.gamesLead}<Link to="https://blazium.games">blazium.games</Link>{m.home.gamesTail}
+          {m.home.gamesLead}<Link to="https://blazium.games">blazium.games</Link>{m.home.gamesTail}{" "}
+          <Link to={lp("/platform")}>{p.platform.homeLink}</Link>
         </p>
         <ul>
           <li>

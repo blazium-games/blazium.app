@@ -1,0 +1,129 @@
+.actions {
+  margin-top: var(--spacing-m);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2xs);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2xs);
+  }
+}
+
+.operator {
+  display: block;
+  margin-top: var(--spacing-s);
+  color: var(--color-text-muted);
+}
+
+.group {
+  display: grid;
+  gap: var(--spacing-s);
+
+  >h2,
+  >p {
+    text-align: center;
+  }
+
+  >p {
+    max-width: var(--max-readable-width);
+    margin-inline: auto;
+  }
+
+  >small {
+    text-align: center;
+    color: var(--color-text-muted);
+
+    a {
+      text-decoration: underline dotted var(--color-accent);
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+.cards {
+  margin-top: var(--spacing-m);
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-m);
+
+  @media (width < 1000px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (width < 640px) {
+    grid-template-columns: 1fr;
+  }
+
+  li {
+    padding: var(--spacing-m);
+    background-image: var(--card-bg);
+    border: var(--card-border);
+    border-left-color: var(--color-accent);
+    border-radius: var(--card-border-radius);
+    scroll-margin-top: var(--spacing-5xl);
+  }
+
+  h3 {
+    font: var(--h5) !important;
+  }
+
+  p {
+    margin-top: var(--spacing-xs);
+    line-height: var(--line-h-loose);
+  }
+}
+
+.figure {
+  display: grid;
+  gap: var(--spacing-2xs);
+
+  video {
+    aspect-ratio: 16 / 10 !important;
+    object-fit: contain !important;
+  }
+
+  figcaption {
+    font: var(--small);
+    color: var(--color-text-muted);
+  }
+}
+
+.tableWrap {
+  margin-top: var(--spacing-m);
+  overflow-x: auto;
+  border: var(--card-border);
+  border-radius: var(--spacing-2xs);
+}
+
+.plans {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: var(--spacing-xs) var(--spacing-s);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    font: var(--h5);
+  }
+
+  tbody tr:nth-child(odd) {
+    background-color: var(--color-bg);
+  }
+
+  tbody th {
+    font-weight: var(--font-w-semibold);
+    width: 40%;
+  }
+
+  td {
+    color: var(--color-text-muted);
+  }
+}
