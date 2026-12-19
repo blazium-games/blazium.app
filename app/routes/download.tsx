@@ -34,7 +34,11 @@ export default ({ }: Route.ComponentProps) => {
   const options = [
     { name: "Blazium Hub", body: d.hubBody, platforms: d.hubPlatforms, to: "/download/hub", img: "/images/hub/projects.webp", primary: true },
     { name: d.editorTitle, body: d.editorBody, platforms: d.editorPlatforms, to: "/download/editor", img: "/images/editor.webp", primary: false },
-    { name: d.cliTitle, body: d.cliBody, platforms: d.cliPlatforms, to: "/download/cli", img: "/images/cli.png", primary: false },
+    { name: d.cliTitle, body: d.cliBody, platforms: d.cliPlatforms, to: "/download/cli", img: "/images/tools/poster-cli-tour.webp", primary: false },
+  ];
+  const more = [
+    { name: p.toolchain.name, body: d.toolchainBody, to: "/download/toolchain", img: "/images/tools/poster-toolchain-tour.webp" },
+    { name: p.crashReporter.name, body: d.crashBody, to: "/download/crash-reporter", img: "/images/tools/crash-sent.webp" },
   ];
   return <>
     <MetaTags
@@ -62,6 +66,24 @@ export default ({ }: Route.ComponentProps) => {
           </li>
         ))}
       </ul>
+      <section className={style["more"]} aria-labelledby="more-tools">
+        <h2 id="more-tools">{d.moreTitle}</h2>
+        <p>{d.moreIntro}</p>
+        <ul>
+          {more.map((o) => (
+            <li key={o.to}>
+              <Link to={lp(o.to)} tabIndex={-1} aria-hidden="true">
+                <img src={publicAsset(o.img)} alt="" loading="lazy" />
+              </Link>
+              <div>
+                <h3><Link to={lp(o.to)}>{o.name}</Link></h3>
+                <p>{o.body}</p>
+              </div>
+              <Link to={lp(o.to)} className="button secondary">{d.learnMore(o.name)}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   </>
 }
