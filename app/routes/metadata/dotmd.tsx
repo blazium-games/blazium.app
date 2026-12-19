@@ -8,12 +8,16 @@ import { markdown as cli_md } from "../download-cli";
 import { markdown as editor_md } from "../download-editor";
 import { markdown as developers_md } from "../developers";
 import { markdown as changelog_md } from "../changelog";
+import { markdown as download_md } from "../download";
+import { markdown as home_md } from "../home";
 
 export async function loader({pattern}: Route.LoaderArgs) {
   if (!pattern.endsWith(".md")) return new Response("Not Found", { status: 404 });
 
   const content = await (() => {
     switch (pattern) {
+      case "index.md": return home_md();
+      case "download.md": return download_md();
       case "news.md": return news_md();
       case "features.md": return features_md();
       case "sponsors.md": return sponsors_md();

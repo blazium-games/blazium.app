@@ -1,6 +1,14 @@
-import schemaorg_data from "data/schema-org.json";
+import { useRouteLoaderData } from "react-router";
 import { publicAsset } from "~/lib/publicAsset";
 import { useI18n } from "~/i18n/use-i18n";
+import { LOCALE_META, LOCALES } from "~/i18n/locale";
+import {
+  breadcrumbNode,
+  organizationNode,
+  webPageNode,
+  websiteNode,
+  type JsonLd,
+} from "~/lib/schema";
 
 type TagsData = {
   title?: string,
@@ -8,16 +16,41 @@ type TagsData = {
   keywords?: string,
   author?: string,
   image?: string,
-  cardType?: "summary_small_image" | "summary_large_image",
+  imageAlt?: string,
+  imageWidth?: number,
+  imageHeight?: number,
+  cardType?: "summary" | "summary_large_image",
+  /** "article" for news posts, "website" for everything else. */
+  type?: "website" | "article",
+  publishedTime?: string,
+  /** Keep the page out of search results (404s, error pages). */
+  noindex?: boolean,
+  /** schema.org WebPage subtype, e.g. "CollectionPage", "AboutPage", "ItemPage". */
+  pageType?: string,
+  /** The main thing the page is about (an @id from ~/lib/schema). */
+  about?: string,
+  /** Breadcrumb trail after "Home": [{ name, path }]. */
+  breadcrumbs?: { name: string, path: string }[],
+  /** Extra JSON-LD nodes for this page. */
+  jsonLd?: JsonLd[],
 }
 
-export const defaults: TagsData = {
-  title: "Blazium Game Engine",
-  description: "Blazium Engine is a free, open-source fork of Godot for building cross-platform 2D and 3D games and applications, with the tools, platform integrations, and improvements you need.",
-  keywords: "blazium, blazium engine, blazium games, godot, godot fork, game engine, open source game engine, oss, free game engine, mit license, gamedev, indie, indie game development, 2d, 3d, xr, cross platform, multiplayer, game services, networking, steam, luau, community driven, free and open source, game development tools, indie studio, blazium.app, godot alternative, open source gamedev, 2d game engine, 3d game engine",
-  author: "Blazium Games & contributors",
-  image: publicAsset("/images/social.png"),
-  cardType: "summary_large_image",
+export const defaults = {
+  title: "Blazium Engine",
+  description: "Blazium Engine is a free, open-source game engine based on Godot for making 2D and 3D games and apps, with Steam, Discord, multiplayer, AI-agent and testing tools built in. MIT licensed, no royalties.",
+  image: "/images/social.png",
+  imageWidth: 1280,
+  imageHeight: 640,
+} as const;
+
+type RootData = { url: string, origin: string, locale: string };
+
+/** Turns a site path or relative asset into an absolute URL, as social cards require. */
+export function absoluteUrl(origin: string, src: string): string {
+  if (!src) return src;
+  if (/^https?:\/\//.test(src)) return src;
+  const path = src.startsWith(import.meta.env.BASE_URL) ? src : publicAsset(src);
+  return `${origin}${encodeURI(decodeURI(path))}`;
 }
 
 export function MetaTags({
@@ -26,27 +59,84 @@ export function MetaTags({
   keywords,
   author,
   image = defaults.image,
-  cardType = defaults.cardType,
+  imageAlt,
+  imageWidth,
+  imageHeight,
+  cardType = "summary_large_image",
+  type = "website",
+  publishedTime,
+  noindex = false,
+  pageType,
+  about,
+  breadcrumbs,
+  jsonLd = [],
 }: TagsData) {
-  const { m } = useI18n();
-  const resolvedTitle = title ?? m.meta.title;
+  const { m, p, locale, lp } = useI18n();
+  const root = useRouteLoaderData("root") as RootData | undefined;
+  const origin = root?.origin ?? "https://blazium.app";
+  const url = root?.url ?? origin;
+
+  const siteName = p.seo.siteName;
+  const pageTitle = title ?? m.meta.title;
+  // Brand the tab title, but don't repeat it on pages already named after it.
+  const fullTitle = pageTitle.includes("Blazium") ? pageTitle : `${pageTitle} | ${siteName}`;
   const resolvedDescription = description ?? m.meta.description;
   const resolvedKeywords = keywords ?? m.meta.keywords;
   const resolvedAuthor = author ?? m.meta.author;
+  const imageUrl = image ? absoluteUrl(origin, image) : "";
+  const isDefaultImage = image === defaults.image;
+  const width = imageWidth ?? (isDefaultImage ? defaults.imageWidth : undefined);
+  const height = imageHeight ?? (isDefaultImage ? defaults.imageHeight : undefined);
+  const alt = imageAlt ?? (isDefaultImage ? p.seo.imageAlt : pageTitle);
+  const htmlLang = LOCALE_META[locale].htmlLang;
+
+  const crumbs = breadcrumbs?.length
+    ? [{ name: p.seo.home, url: `${origin}${lp("/")}` }, ...breadcrumbs.map((b) => ({ name: b.name, url: `${origin}${lp(b.path)}` }))]
+    : null;
+
+  const graph: JsonLd[] = noindex ? [] : [
+    organizationNode(),
+    websiteNode(LOCALES.map((code) => LOCALE_META[code].htmlLang)),
+    webPageNode({
+      url,
+      name: pageTitle,
+      description: resolvedDescription,
+      lang: htmlLang,
+      type: pageType,
+      image: imageUrl || undefined,
+      about,
+      breadcrumbId: crumbs ? `${url}#breadcrumb` : undefined,
+    }),
+    ...(crumbs ? [breadcrumbNode(url, crumbs)] : []),
+    ...jsonLd,
+  ];
 
   return (<>
-    <title>{resolvedTitle}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={resolvedDescription} />
     <meta name="author" content={resolvedAuthor} />
-    <meta property="og:title" content={resolvedTitle} />
+    {resolvedKeywords && <meta name="keywords" content={resolvedKeywords} />}
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={resolvedDescription} />
-    <meta name="twitter:title" content={resolvedTitle} />
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    {imageUrl && <meta property="og:image:alt" content={alt} />}
+    {imageUrl && width && <meta property="og:image:width" content={String(width)} />}
+    {imageUrl && height && <meta property="og:image:height" content={String(height)} />}
+    {type === "article" && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {type === "article" && author && <meta property="article:author" content={author} />}
+    <meta name="twitter:card" content={imageUrl ? cardType : "summary"} />
+    <meta name="twitter:site" content="@BlaziumGames" />
+    <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={resolvedDescription} />
-    <meta name="keywords" content={resolvedKeywords} />
-    <meta property="og:image" content={image} />
-    <meta name="twitter:image" content={image} />
-    <meta name="twitter:card" content={cardType} />
-
-    <script type="application/ld+json">{JSON.stringify(schemaorg_data)}</script>
+    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+    {imageUrl && <meta name="twitter:image:alt" content={alt} />}
+    {graph.length > 0 && (
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c") }}
+      />
+    )}
   </>);
 }

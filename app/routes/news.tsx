@@ -28,7 +28,7 @@ export function ArticleCard({ data }: { data: ArticleIndexData }) {
   return (
     <article className={style["article"]}>
       <Link to={lp(`/news/${data.slug}`)}>
-        <img src={data.cover} alt={data.slug} loading="lazy" />
+        <img src={data.cover} alt="" loading="lazy" />
       </Link>
       <Link to={lp(`/news/${data.slug}`)}><h2>{data.title}</h2></Link>
       <p>{truncateText(data.description, 120)}</p>
@@ -45,11 +45,13 @@ function truncateText(text: string, max: number): string {
 }
 
 export default ({ loaderData }: Route.ComponentProps) => {
-  const { m } = useI18n();
+  const { m, p } = useI18n();
   return <>
     <MetaTags
       title={m.news.title}
-      description={m.news.description(loaderData?.count ?? 0)}
+      description={p.seo.newsDescription(loaderData?.count ?? 0)}
+      pageType="CollectionPage"
+      breadcrumbs={[{ name: m.news.title, path: "/news" }]}
     />
     <main className={style["main"]}>
       <h1>{m.news.title}</h1>

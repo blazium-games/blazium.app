@@ -48,6 +48,8 @@ export default ({ }: Route.ComponentProps) => {
     <MetaTags
       title={m.developers.title}
       description={m.developers.description}
+      pageType="AboutPage"
+      breadcrumbs={[{ name: m.developers.title, path: "/developers" }]}
     />
     <main className={style["main"]}>
       <h1>{m.developers.heading}</h1>

@@ -23,11 +23,9 @@ export default ({ loaderData }: Route.ComponentProps) => {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="creator" content="Nicholas Santos Shiden (sshiiden)" />
         <meta name="publisher" content="Blazium Games" />
-        <meta name="robots" content="index, follow" />
         <meta name="referrer" content="no-referrer-when-downgrade" />
         <meta name="application-name" content="Blazium Game Engine" />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="blazium.app" />
+        <meta property="og:site_name" content="Blazium Engine" />
         <meta property="og:locale" content={meta.ogLocale} />
         {LOCALES.filter((code) => code !== locale).map((code) => (
           <meta key={code} property="og:locale:alternate" content={LOCALE_META[code].ogLocale} />
@@ -36,7 +34,10 @@ export default ({ loaderData }: Route.ComponentProps) => {
         <meta name="twitter:url" content={loaderData.url} />
         <meta name="twitter:creator" content="@BlaziumGames" />
         <meta name="theme-color" content="#140c25" />
-        <link rel="icon" href={publicAsset("/favicon.ico")} type="image/x-icon" />
+        <link rel="icon" href={publicAsset("/favicon.ico")} sizes="any" />
+        <link rel="icon" href={publicAsset("/images/Brand Kit/Logo/SVG/Blazium_Logo.svg")} type="image/svg+xml" />
+        <link rel="apple-touch-icon" href={publicAsset("/images/Brand Kit/Logo/PNG/Blazium_Logo.png")} />
+        <link rel="alternate" type="application/rss+xml" title="Blazium Engine news" href="https://cdn.blazium.app/articles/rss.xml" />
         <link rel="canonical" href={loaderData.url} />
         {LOCALES.map((code) => (
           <link key={code} rel="alternate" hrefLang={LOCALE_META[code].htmlLang} href={loaderData.alternates[code]} />
@@ -67,6 +68,7 @@ export function loader({ request }: Route.LoaderArgs) {
   return {
     isBot: isbot(request.headers.get("user-agent")),
     locale,
+    origin,
     url: url.href,
     alternates: Object.fromEntries(
       LOCALES.map((code) => [code, `${origin}${alternates[code]}`]),

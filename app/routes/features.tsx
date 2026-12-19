@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import type { Route } from "./+types/features";
 import style from "css/features.module.css";
 import { MetaTags } from "comps/metatags";
+import { ENGINE_ID } from "~/lib/schema";
 import { featuresList } from "data/features";
 import { publicAsset } from "~/lib/publicAsset";
 import { localizeFeatures } from "~/i18n/features";
@@ -29,12 +30,18 @@ ${feature.description}${"links" in feature ? `\n${feature.links.map(link => `- [
 }
 
 export default ({ }: Route.ComponentProps) => {
-  const { m, lp, locale } = useI18n();
+  const { m, p, lp, locale } = useI18n();
   const groups = localizeFeatures(locale);
   return <>
     <MetaTags
       title={m.featuresPage.title}
-      description={m.featuresPage.description}
+      description={p.seo.featuresDescription}
+      image="/images/editor.webp"
+      imageAlt={m.home.editorAlt}
+      imageWidth={1920}
+      imageHeight={1009}
+      about={ENGINE_ID}
+      breadcrumbs={[{ name: m.nav.features, path: "/features" }]}
     />
     <main className={style["main"]}>
       <hgroup>
@@ -42,7 +49,7 @@ export default ({ }: Route.ComponentProps) => {
         <p>
           {m.featuresPage.description}
         </p>
-        <img src={publicAsset("/images/editor.webp")} alt="" />
+        <img src={publicAsset("/images/editor.webp")} alt={m.home.editorAlt} fetchPriority="high" />
       </hgroup>
       <section>
         <aside>

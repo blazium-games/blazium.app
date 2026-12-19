@@ -1,8 +1,10 @@
 import type { Route } from "./+types/download-cli";
 import style from "css/download.module.css";
 import { MetaTags } from "comps/metatags";
+import { en as copy } from "~/i18n/pages/en";
+import { CLI_ID, toolNode } from "~/lib/schema";
 import { getLatestToolData } from "~/components/tools_data.server";
-import { Link } from "react-router";
+import { Link, useRouteLoaderData } from "react-router";
 import { getIconOS, getPrettyArch, getPrettyOS } from "~/types";
 import { Timestamp } from "comps/timestamp";
 import { LINKS } from "~/data/links";
@@ -21,18 +23,23 @@ export async function markdown() {
 
 # Download Blazium CLI
 
-Blazium CLI is a free, open-source cli tool that helps you manage your projects and engine versions.
+${copy.cli.description}
+
+${copy.cli.points.map(p => `- ${p}`).join("\n")}
 
 > Blazium CLI is still in early development, issues are expected.
 
+## Download${latest?.version ? ` (version ${latest.version})` : ""}
+
 ${latest?.downloads?.map(s => 
-`- [${s.platform} ${s.arch}](${s.download_url})`
+`- [${s.platform} ${s.arch}](${s.download_url}) (SHA-256 \`${s.sha256}\`)`
 ).join("\n")}
 
 > Last updated ${latest?.released_on}
 
 ---
 
+- [Source code](${LINKS.github}/blazium-cli)
 - [Blazium Hub](/download/hub)
 - [Standalone Editor](/download/editor)
 `;
@@ -40,10 +47,28 @@ ${latest?.downloads?.map(s =>
 }
 
 export default ({ loaderData }: Route.ComponentProps) => {
-  const { m, lp, locale } = useI18n();
+  const { m, p, lp, locale } = useI18n();
+  const origin = (useRouteLoaderData("root") as { origin?: string } | undefined)?.origin ?? "https://blazium.app";
   return <>
     <MetaTags
-      title={m.download.cliPageTitle}
+      title={p.cli.title}
+      description={p.cli.description}
+      image="/images/cli.png"
+      imageAlt={m.download.cliScreenshot}
+      pageType="ItemPage"
+      about={CLI_ID}
+      breadcrumbs={[{ name: m.nav.download, path: "/download" }, { name: "Blazium CLI", path: "/download/cli" }]}
+      jsonLd={[toolNode({
+        id: CLI_ID,
+        name: "Blazium CLI",
+        description: p.cli.description,
+        url: `${origin}${lp("/download/cli")}`,
+        repo: `${LINKS.github}/blazium-cli`,
+        version: loaderData?.version,
+        released: loaderData?.released_on,
+        operatingSystem: "Windows, Linux",
+        features: p.cli.points,
+      })]}
     />
     <main className={style["main"]}>
       <header>
@@ -51,6 +76,9 @@ export default ({ loaderData }: Route.ComponentProps) => {
         <p>
           {m.download.cliIntro}
         </p>
+        <ul className={style["points"]}>
+          {p.cli.points.map(point => <li key={point}>{point}</li>)}
+        </ul>
         <Link to={`${LINKS.github}/blazium-cli`} className="button secondary">{m.download.checkGitHub}</Link>
         <img src={publicAsset("/images/cli.png")} alt={m.download.cliScreenshot} />
       </header>
