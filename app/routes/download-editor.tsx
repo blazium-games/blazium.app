@@ -1,9 +1,10 @@
 import type { Route } from "./+types/download-editor";
 import style from "css/download-editor.module.css";
-import { MetaTags } from "comps/metatags";
+import { MetaTags, absoluteUrl } from "comps/metatags";
+import { ENGINE_ID, engineNode } from "~/lib/schema";
 import { getArchs, getBuildsData, getOsList, getVersions, hasDotnetSupport } from "~/components/builds_data.server";
 import { getIconOS, getPrettyArch, getPrettyOS, type BuildType, type VersionData } from "~/types";
-import { Link, useFetcher } from "react-router";
+import { Link, useFetcher, useRouteLoaderData } from "react-router";
 import { digitalStores } from "~/data/stores";
 import { Timestamp } from "comps/timestamp";
 import { serverOnly$ } from "vite-env-only/macros";
@@ -124,13 +125,26 @@ function SizeSpan({ bytes }: { bytes: number }) {
 export default ({ loaderData }: Route.ComponentProps) => {
   const fetcher = useFetcher<typeof action>()
   const data = fetcher.data ?? loaderData;
-  const { m, lp, locale } = useI18n();
+  const { m, p, lp, locale } = useI18n();
+  const origin = (useRouteLoaderData("root") as { origin?: string } | undefined)?.origin ?? "https://blazium.app";
   const buildLabel = data.buildType === "nightly" ? m.download.nightly : m.download.release;
 
   return <>
     <MetaTags
-      title={m.download.pageTitle}
-      description={m.download.pageDescription}
+      title={p.seo.editorTitle}
+      description={p.seo.editorDescription}
+      image="/images/editor.webp"
+      imageAlt={m.home.editorAlt}
+      imageWidth={1920}
+      imageHeight={1009}
+      pageType="ItemPage"
+      about={ENGINE_ID}
+      breadcrumbs={[{ name: m.nav.download, path: "/download" }, { name: m.download.standaloneEditor, path: "/download/editor" }]}
+      jsonLd={[engineNode({
+        description: p.seo.editorDescription,
+        version: loaderData.buildType === "release" ? loaderData.version : undefined,
+        screenshot: absoluteUrl(origin, "/images/editor.webp"),
+      })]}
     />
     <main className={style["main"]}>
       <h1>{m.download.heading}</h1>

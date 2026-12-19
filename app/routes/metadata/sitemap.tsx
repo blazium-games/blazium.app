@@ -21,22 +21,22 @@ type sitemapURL = {
 
 const urls: sitemapURL[] = [{
   loc: "/",
-  changefreq: "yearly",
+  changefreq: "weekly",
   priority: 1.0,
-}, {
-  loc: "/features",
-  changefreq: "monthly",
-  priority: 0.9,
 }, {
   loc: "/download",
   changefreq: "monthly",
   priority: 0.9,
 }, {
-  loc: "/download/editor",
-  changefreq: "weekly",
-  priority: 0.8,
-}, {
   loc: "/download/hub",
+  changefreq: "weekly",
+  priority: 0.9,
+}, {
+  loc: "/features",
+  changefreq: "monthly",
+  priority: 0.9,
+}, {
+  loc: "/download/editor",
   changefreq: "weekly",
   priority: 0.8,
 }, {
@@ -50,34 +50,22 @@ const urls: sitemapURL[] = [{
 }, {
   loc: "/changelog",
   changefreq: "weekly",
-  priority: 0.7,
+  priority: 0.6,
 }, {
   loc: "/developers",
   changefreq: "monthly",
-  priority: 0.7,
+  priority: 0.5,
 }, {
   loc: "/sponsors",
   changefreq: "yearly",
-  priority: 0.7,
+  priority: 0.4,
 }, {
   loc: "/brand-kit",
   changefreq: "yearly",
-  priority: 0.6,
-}, {
-  loc: "/llms.txt",
-  changefreq: "monthly",
-  priority: 0.9,
-}, {
-  loc: "/sitemap.xml",
-  changefreq: "monthly",
-  priority: 0.9,
-}, {
-  loc: "/humans.txt",
-  changefreq: "monthly",
-  priority: 0.9,
+  priority: 0.4,
 }];
 
-const UNLOCALIZED = new Set(["/llms.txt", "/sitemap.xml", "/humans.txt"]);
+const UNLOCALIZED = new Set<string>();
 
 function alternates(loc: string) {
   const links = LOCALES.map((locale) =>

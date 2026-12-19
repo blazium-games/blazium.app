@@ -45,7 +45,8 @@ export const Header = () => {
           <span>Blazium</span>
         </Link>
         <div>
-          <NavLink to={lp("/download")}>{m.nav.download}</NavLink>
+          <NavLink to={lp("/download")} end>{m.nav.download}</NavLink>
+          <NavLink to={lp("/download/hub")}>Hub</NavLink>
           <NavLink to={lp("/features")}>{m.nav.features}</NavLink>
           <NavLink to={lp("/news")}>{m.nav.news}</NavLink>
         </div>
@@ -69,7 +70,8 @@ export const Header = () => {
             <span>Blazium</span>
           </Link>
           <hr />
-          <NavLink to={lp("/download")}>{m.nav.download}</NavLink>
+          <NavLink to={lp("/download")} end>{m.nav.download}</NavLink>
+          <NavLink to={lp("/download/hub")}>Hub</NavLink>
           <NavLink to={lp("/features")}>{m.nav.features}</NavLink>
           <NavLink to={lp("/news")}>{m.nav.news}</NavLink>
         </nav>
@@ -77,7 +79,7 @@ export const Header = () => {
         <nav>
           <span>{m.nav.learnMore}</span>
           <Link to={LINKS.documentation}>{m.nav.documentation}</Link>
-          <Link to={lp("/chat")}>Discord</Link>
+          <Link to={LINKS.discord}>Discord</Link>
           <Link to={LINKS.twitter}>X/Twitter</Link>
           <Link to={LINKS.github}>GitHub</Link>
           <Link to={lp("/developers")}>{m.nav.developers}</Link>
@@ -97,6 +99,7 @@ export const Footer = () => {
         <div>
           <h2>{m.nav.getStarted}</h2>
           <Link to={lp("/download")}>{m.nav.download}</Link>
+          <Link to={lp("/download/hub")}>Blazium Hub</Link>
           <Link to={lp("/features")}>{m.nav.features}</Link>
           <Link to={LINKS.documentation}>{m.nav.documentation}</Link>
           <Link to={lp("/changelog")}>{m.nav.changelog}</Link>
@@ -110,7 +113,7 @@ export const Footer = () => {
         </div>
         <div>
           <h2>{m.nav.followUs}</h2>
-          <Link to="https://blazim.app/chat">Discord</Link>
+          <Link to={LINKS.discord}>Discord</Link>
           <Link to={LINKS.github}>GitHub</Link>
           <Link to={LINKS.indiedb}>IndieDB</Link>
           <Link to={LINKS.twitter}>X/Twitter</Link>

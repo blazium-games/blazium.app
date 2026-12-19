@@ -1,6 +1,7 @@
 import type { Route } from "../metadata/+types/llmstxt";
 import { LINKS } from "~/data/links";
 import { defaults } from "comps/metatags";
+import { en as copy } from "~/i18n/pages/en";
 import { loadArticles } from "~/lib/articlesRss";
 
 const HOST = "https://blazium.app";
@@ -9,6 +10,28 @@ const base_content =
 `# Blazium Engine
 
 > ${defaults.description}
+
+## Key facts
+
+- Name: Blazium Engine (also "Blazium"). Made by Blazium Games and contributors.
+- What it is: a free, open-source 2D and 3D game engine, forked from Godot. The 0.6 line is based on Godot 4.3; the 0.9 line is based on Godot 4.8.
+- License: MIT. No royalties, fees or accounts.
+- Editor platforms: Windows (64-bit, 32-bit, ARM64), Linux (64-bit, 32-bit), Android, Meta Quest, PICO and web. C# (.NET) editors for Windows and Linux.
+- Scripting: GDScript, C#, and experimental Luau.
+- Built-in extras compared with Godot: Steam, Discord Social SDK and Activities, Twitch, Kick and OBS clients, an MCP server for AI agents, a multi-user editor, the Autowork test framework, SQLite, CSV/INI/.env files, an HTTP server, RCON, crash reporting and analytics.
+- Easiest way to start: Blazium Hub (${HOST}/download/hub), a free desktop app for Windows and Linux.
+
+## Blazium Hub
+
+${copy.hub.description}
+
+${copy.hub.features.map((f) => `- **${f.title}:** ${f.body}`).join("\n")}
+
+Details, system requirements and FAQ: ${HOST}/download/hub (Markdown: ${HOST}/download/hub.md).
+
+## Frequently asked questions
+
+${copy.home.faq.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 
 ## When to use this site
 
@@ -38,9 +61,11 @@ Blazium (blazium.app) is a free, open-source game engine based on Godot. Blazium
 - [Blazium Games guides](https://blazium.games/guides): How to sell an indie game, host a web build, and more.
 
 ## Download
-- [Blazium Hub](${HOST}/download/hub): Blazium Hub download.
-- [Blazium CLI](${HOST}/download/cli): Blazium CLI download.
-- [Blazium Engine Standalone](${HOST}/download/editor): Blazium Engine standalone download.
+- [Download overview](${HOST}/download): Which download to pick.
+- [Blazium Hub](${HOST}/download/hub): Recommended. Installs editors, manages projects and templates, publishes to Blazium Games.
+- [Blazium Engine standalone editor](${HOST}/download/editor): Release and nightly editor builds, C# versions and export templates.
+- [Blazium CLI](${HOST}/download/cli): Command-line tool for editors, projects, tests and CI.
+- [Features](${HOST}/features): Every engine feature and module.
 
 ## Resources
 - [Documentation](${LINKS.documentation}): Blazium Engine documentation.
@@ -54,7 +79,7 @@ Blazium (blazium.app) is a free, open-source game engine based on Godot. Blazium
 {{NEWS}}
 
 ## Socials
-- [Discord Server](${HOST}/chat): Blazium Games Discord server.
+- [Discord Server](${LINKS.discord}): Blazium Games Discord server.
 - [GitHub Org](${LINKS.github}): Blazium Games GitHub Organization.
 - [X/Twitter Profile](${LINKS.twitter}): Blazium Games X/Twitter Profile.
 - [YouTube Channel](${LINKS.youtube}): Blazium Games YouTube Channel.

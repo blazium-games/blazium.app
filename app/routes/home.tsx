@@ -1,7 +1,11 @@
 import type { Route } from "./+types/home";
 import style from "css/home.module.css";
-import { MetaTags } from "comps/metatags";
-import { Link, redirect } from "react-router";
+import { MetaTags, absoluteUrl } from "comps/metatags";
+import { getBuildsData } from "~/components/builds_data.server";
+import { LINKS } from "~/data/links";
+import { en as copy } from "~/i18n/pages/en";
+import { ENGINE_ID, engineNode, faqNode } from "~/lib/schema";
+import { Link, redirect, useRouteLoaderData } from "react-router";
 import { showcases } from "~/data/showcases";
 import { ArticleCard } from "./news";
 import { publicAsset } from "~/lib/publicAsset";
@@ -35,30 +39,76 @@ export const middleware: Route.MiddlewareFunction[] = [
 export async function loader({ }: Route.LoaderArgs) {
   const showcase = showcases[Math.floor(Math.random() * showcases.length)];
 
-  const index = await loadArticles();
+  const [index, builds] = await Promise.all([loadArticles(), getBuildsData().catch(() => null)]);
 
   return {
     showcase,
     news: index?.items.slice(0, 4) ?? [],
+    version: builds?.release[0]?.version,
   };
 }
 
+export async function markdown() {
+  const h = copy.home;
+  return `> For an index of all blazium.app content, see [/llms.txt](/llms.txt).
+
+# Blazium Engine
+
+${h.heroTitle}
+
+${h.heroBody}
+
+- [Download](/download) · [Blazium Hub](/download/hub) · [Features](/features) · [News](/news) · [Documentation](${LINKS.documentation})
+
+## ${h.whyTitle}
+
+${h.why.map((w) => `- **${w.title}:** ${w.body}`).join("\n")}
+
+## ${h.hubTitle}
+
+${h.hubBody} [Get Blazium Hub](/download/hub).
+
+## ${h.stepsTitle}
+
+${h.steps.map((st, i) => `${i + 1}. **${st.title}:** ${st.body}`).join("\n")}
+
+## ${h.faqTitle}
+
+${h.faq.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
+`;
+}
+
 export default ({ loaderData }: Route.ComponentProps) => {
-  const { m, lp } = useI18n();
+  const { m, p, lp } = useI18n();
+  const h = p.home;
+  const origin = (useRouteLoaderData("root") as { origin?: string } | undefined)?.origin ?? "https://blazium.app";
   return <>
-    <MetaTags />
+    <MetaTags
+      title={p.seo.homeTitle}
+      description={p.seo.homeDescription}
+      about={ENGINE_ID}
+      jsonLd={[
+        engineNode({
+          description: p.seo.homeDescription,
+          version: loaderData.version,
+          screenshot: absoluteUrl(origin, "/images/editor.webp"),
+        }),
+        faqNode(`${origin}${lp("/")}`, h.faq),
+      ]}
+    />
     <main className={style["main"]} id="main-content">
       <section className={style["above-the-fold"]}>
         <div>
           <h1>
             <span>{m.home.kicker}</span>
-            <span>{m.home.heroTitle}</span>
+            <span>{h.heroTitle}</span>
           </h1>
           <p>
-            {m.home.heroBody}
+            {h.heroBody}
           </p>
           <nav>
-            <Link to={lp("/download")} className="button">{m.nav.download}</Link>
+            <Link to={lp("/download/hub")} className="button">{h.getHub}</Link>
+            <Link to={lp("/download")} className="button secondary">{m.nav.download}</Link>
             <Link to={lp("/features")} className="button secondary">{m.nav.features}</Link>
           </nav>
         </div>
@@ -82,6 +132,53 @@ export default ({ loaderData }: Route.ComponentProps) => {
             {loaderData.showcase?.link && <Link to={loaderData.showcase.link.url}>{loaderData.showcase.link.label}</Link>}
           </div>
         </div>
+      </section>
+      <section className={style["why"]}>
+        <span>{h.whyKicker}</span>
+        <h2>{h.whyTitle}</h2>
+        <ul>
+          {h.why.map((w) => (
+            <li key={w.title}>
+              <h3>{w.title}</h3>
+              <p>{w.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className={style["hub"]}>
+        <div>
+          <span>{h.hubKicker}</span>
+          <h2>{h.hubTitle}</h2>
+          <p>{h.hubBody}</p>
+          <nav>
+            <Link to={lp("/download/hub")} className="button">{h.getHub}</Link>
+            <Link to={lp("/download/hub")} className="button secondary">{h.hubMore}</Link>
+          </nav>
+        </div>
+        <video
+          src={publicAsset("/videos/hub/projects.mp4")}
+          poster={publicAsset("/images/hub/poster-projects.webp")}
+          aria-label={h.hubVideoLabel}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="none"
+          width={960}
+          height={540}
+        />
+      </section>
+      <section className={style["steps"]}>
+        <h2>{h.stepsTitle}</h2>
+        <ol>
+          {h.steps.map((st) => (
+            <li key={st.title}>
+              <h3>{st.title}</h3>
+              <p>{st.body}</p>
+            </li>
+          ))}
+        </ol>
+        <p>{h.preferEditor} <Link to={lp("/download/editor")}>{h.getEditor}</Link></p>
       </section>
       <section className={style["news"]}>
         <h2>{m.home.latestNews}</h2>
@@ -112,20 +209,29 @@ export default ({ loaderData }: Route.ComponentProps) => {
           <li>
             <h3><FaSquareGithub /> {m.home.githubTitle}</h3>
             <p>{m.home.githubBody}</p>
-            <Link to="https://github.com/blazium-games/blazium" className="button">{m.home.viewOnGitHub}</Link>
+            <Link to={LINKS.engine_repo} className="button">{m.home.viewOnGitHub}</Link>
           </li>
           <li>
             <h3><SiReadthedocs /> {m.home.docsTitle}</h3>
             <p>{m.home.docsBody}</p>
-            <Link to="https://docs.blazium.app" className="button">{m.home.readTheDocs}</Link>
+            <Link to={LINKS.documentation} className="button">{m.home.readTheDocs}</Link>
           </li>
           <li>
             <h3><IoLogoDiscord /> {m.home.discordTitle}</h3>
             <p>{m.home.discordBody}</p>
-            <Link to="https://blazium.app/chat" className="button">{m.home.joinDiscord}</Link>
+            <Link to={LINKS.discord} className="button">{m.home.joinDiscord}</Link>
           </li>
         </ul>
       </section>
-    </main >
+      <section className={style["faq"]}>
+        <h2>{h.faqTitle}</h2>
+        {h.faq.map((f) => (
+          <details key={f.q}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </section>
+    </main>
   </>
 }

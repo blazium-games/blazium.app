@@ -20,10 +20,12 @@ ${sponsors.map(s => `- [${s.name}](${s.url})`).join("\n")}
 }
 
 export default ({ }: Route.ComponentProps) => {
-  const { m } = useI18n();
+  const { m, p } = useI18n();
   return <>
     <MetaTags
       title={m.sponsors.title}
+      description={p.seo.sponsorsDescription}
+      breadcrumbs={[{ name: m.sponsors.title, path: "/sponsors" }]}
     />
     <main className={style["main"]}>
       <h1>{m.sponsors.title}</h1>

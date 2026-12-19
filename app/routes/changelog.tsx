@@ -129,15 +129,18 @@ function Commit({ data }: { data: any }) {
   )
 }
 
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
 export default ({ loaderData }: Route.ComponentProps) => {
   const fetcher = useFetcher<typeof action>()
   const data = fetcher.data ?? loaderData;
-  const { m } = useI18n();
+  const { m, p } = useI18n();
 
   return <>
     <MetaTags
-      title={m.changelog.title(data.info.buildType, data.info.version)}
-      description={m.changelog.description(data.info.totalCommits, data.info.totalContributors)}
+      title={capitalize(m.changelog.title(data.info.buildType === "nightly" ? m.changelog.nightly : m.changelog.release, data.info.version))}
+      description={p.seo.changelogDescription(data.info.version, data.info.totalCommits, data.info.totalContributors)}
+      breadcrumbs={[{ name: m.nav.changelog, path: "/changelog" }]}
     />
     <main className={style["main"]}>
       <h1>{m.changelog.heading}</h1>

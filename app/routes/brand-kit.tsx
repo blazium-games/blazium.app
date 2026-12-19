@@ -36,35 +36,51 @@ export async function markdown() {
 }
 
 export default ({ }: Route.ComponentProps) => {
-  const { m } = useI18n();
+  const { m, p } = useI18n();
+  const v = p.seo.variants;
+  const alt = (file: string) => p.seo.logoAlt(
+    file.includes("White_Outline") ? v.whiteOutline
+      : file.includes("Black_Outline") ? v.blackOutline
+      : file.includes("Light_Text") ? v.lightText
+      : file.includes("Dark_Text") ? v.darkText
+      : v.color);
   return <>
-    <MetaTags />
+    <MetaTags
+      title={p.seo.brandTitle}
+      description={p.seo.brandDescription}
+      image="/images/Brand Kit/Logo/PNG/Blazium_Logo.png"
+      imageAlt={p.seo.logoAlt(v.color)}
+      imageWidth={1024}
+      imageHeight={1024}
+      cardType="summary"
+      breadcrumbs={[{ name: m.nav.brandKit, path: "/brand-kit" }]}
+    />
     <main className={style["main"]}>
       <h1>{m.brand.title}</h1>
       <section>
         <h2>{m.brand.logo}</h2>
         <div>
-          <img src={`${PATH}/Logo/SVG/Blazium_Logo.svg`} alt="1" className={style["light_bg"]} />
-          <img src={`${PATH}/Logo/SVG/Blazium_Logo_White_Outline.svg`} alt="1" className={style["dark_bg"]} />
-          <img src={`${PATH}/Logo/SVG/Blazium_Logo_Black_Outline.svg`} alt="1" className={style["light_bg"]} />
+          <img src={`${PATH}/Logo/SVG/Blazium_Logo.svg`} alt={alt("/Logo/SVG/Blazium_Logo.svg")} className={style["light_bg"]} />
+          <img src={`${PATH}/Logo/SVG/Blazium_Logo_White_Outline.svg`} alt={alt("/Logo/SVG/Blazium_Logo_White_Outline.svg")} className={style["dark_bg"]} />
+          <img src={`${PATH}/Logo/SVG/Blazium_Logo_Black_Outline.svg`} alt={alt("/Logo/SVG/Blazium_Logo_Black_Outline.svg")} className={style["light_bg"]} />
         </div>
       </section>
       <section>
         <h2>{m.brand.horizontal}</h2>
         <div>
-          <img src={`${PATH}/Logo & Wordmark (horizontal)/SVG/Blazium_Logo_Light_Text.svg`} alt="1" className={style["dark_bg"]} />
-          <img src={`${PATH}/Logo & Wordmark (horizontal)/SVG/Blazium_Logo_Dark_Text.svg`} alt="1" className={style["light_bg"]} />
-          <img src={`${PATH}/Logo & Wordmark (horizontal)/SVG/Blazium_Logo_White_Outline.svg`} alt="1" className={style["dark_bg"]} />
-          <img src={`${PATH}/Logo & Wordmark (horizontal)/SVG/Blazium_Logo_Black_Outline.svg`} alt="1" className={style["light_bg"]} />
+          <img src={`${PATH}/Logo & Wordmark (horizontal)/SVG/Blazium_Logo_Light_Text.svg`} alt={alt("/Logo & Wordmark (horizontal)/SVG/Blazium_Logo_Light_Text.svg")} className={style["dark_bg"]} />
+          <img src={`${PATH}/Logo & Wordmark (horizontal)/SVG/Blazium_Logo_Dark_Text.svg`} alt={alt("/Logo & Wordmark (horizontal)/SVG/Blazium_Logo_Dark_Text.svg")} className={style["light_bg"]} />
+          <img src={`${PATH}/Logo & Wordmark (horizontal)/SVG/Blazium_Logo_White_Outline.svg`} alt={alt("/Logo & Wordmark (horizontal)/SVG/Blazium_Logo_White_Outline.svg")} className={style["dark_bg"]} />
+          <img src={`${PATH}/Logo & Wordmark (horizontal)/SVG/Blazium_Logo_Black_Outline.svg`} alt={alt("/Logo & Wordmark (horizontal)/SVG/Blazium_Logo_Black_Outline.svg")} className={style["light_bg"]} />
         </div>
       </section>
       <section>
         <h2>{m.brand.vertical}</h2>
         <div>
-          <img src={`${PATH}/Logo & Wordmark (vertical)/SVG/Blazium_Logo_Light_Text.svg`} alt="1" className={style["dark_bg"]} />
-          <img src={`${PATH}/Logo & Wordmark (vertical)/SVG/Blazium_Logo_Dark_Text.svg`} alt="1" className={style["light_bg"]} />
-          <img src={`${PATH}/Logo & Wordmark (vertical)/SVG/Blazium_Logo_White_Outline.svg`} alt="1" className={style["dark_bg"]} />
-          <img src={`${PATH}/Logo & Wordmark (vertical)/SVG/Blazium_Logo_Black_Outline.svg`} alt="1" className={style["light_bg"]} />
+          <img src={`${PATH}/Logo & Wordmark (vertical)/SVG/Blazium_Logo_Light_Text.svg`} alt={alt("/Logo & Wordmark (vertical)/SVG/Blazium_Logo_Light_Text.svg")} className={style["dark_bg"]} />
+          <img src={`${PATH}/Logo & Wordmark (vertical)/SVG/Blazium_Logo_Dark_Text.svg`} alt={alt("/Logo & Wordmark (vertical)/SVG/Blazium_Logo_Dark_Text.svg")} className={style["light_bg"]} />
+          <img src={`${PATH}/Logo & Wordmark (vertical)/SVG/Blazium_Logo_White_Outline.svg`} alt={alt("/Logo & Wordmark (vertical)/SVG/Blazium_Logo_White_Outline.svg")} className={style["dark_bg"]} />
+          <img src={`${PATH}/Logo & Wordmark (vertical)/SVG/Blazium_Logo_Black_Outline.svg`} alt={alt("/Logo & Wordmark (vertical)/SVG/Blazium_Logo_Black_Outline.svg")} className={style["light_bg"]} />
         </div>
       </section>
     </main>

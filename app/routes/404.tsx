@@ -1,7 +1,7 @@
 import type { Route } from "./+types/404";
 import style from "css/404.module.css";
 import { MetaTags } from "comps/metatags";
-import { Link, redirect } from "react-router";
+import { data, Link, redirect } from "react-router";
 import { LINKS } from "~/data/links";
 import { localeFromPathname, localizePath } from "~/i18n/locale";
 import { useI18n } from "~/i18n/use-i18n";
@@ -21,11 +21,6 @@ const redirectMiddleware: Route.MiddlewareFunction = async ({ request, params })
     // Discord server
     case "chat":
       return redirect(LINKS.discord, HTTPCodes["See Other"]);
-
-    // Redirect to editor download page,
-    // later will be /download/hub when ready
-    case "download":
-      return redirect(to("/download/editor"), HTTPCodes["Found"]);
 
     // permanet redirects
     case "blog":
@@ -59,14 +54,19 @@ export const middleware: Route.MiddlewareFunction[] = [
   redirectMiddleware,
 ];
 
+// Answer with a real 404 so search engines drop the URL instead of indexing this page.
+export function loader({ }: Route.LoaderArgs) {
+  return data(null, { status: 404 });
+}
+
 export default ({ }: Route.ComponentProps) => {
-  const { m, lp } = useI18n();
+  const { m, p, lp } = useI18n();
   return <>
     <MetaTags
       title={m.notFound.metaTitle}
-      description={m.notFound.metaDescription}
+      description={p.seo.notFoundDescription}
       keywords=""
-      image=""
+      noindex
     />
     <main className={style["main"]}>
       <h1>{m.notFound.heading}</h1>

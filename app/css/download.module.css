@@ -2,7 +2,7 @@
   header {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: 1fr auto 1fr;
+    grid-template-rows: 1fr auto auto auto 1fr;
     gap: var(--spacing-m);
     align-items: center;
     text-wrap-style: balance;
@@ -69,5 +69,16 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--spacing-2xs);
+  }
+
+  .points {
+    padding-left: var(--spacing-l);
+    display: grid;
+    gap: var(--spacing-2xs);
+    color: var(--color-text-muted);
+
+    li::marker {
+      color: oklch(from var(--color-accent) calc(l + 0.25) c h);
+    }
   }
 }

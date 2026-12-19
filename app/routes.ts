@@ -2,6 +2,8 @@ import { type RouteConfig, type RouteConfigEntry, index, prefix, route, layout }
 import { LOCALES } from "./i18n/locale";
 
 const markdownPaths = [
+  "index.md",
+  "download.md",
   "download/hub.md",
   "download/cli.md",
   "download/editor.md",
@@ -18,6 +20,7 @@ function pageRoutes(id: string): RouteConfigEntry[] {
     index("routes/home.tsx", { id: `${id}-home` }),
 
     ...prefix("download", [
+      index("routes/download.tsx", { id: `${id}-download` }),
       route("editor", "routes/download-editor.tsx", { id: `${id}-download-editor` }),
       route("hub", "routes/download-hub.tsx", { id: `${id}-download-hub` }),
       route("cli", "routes/download-cli.tsx", { id: `${id}-download-cli` }),
