@@ -1,7 +1,10 @@
 name: Deploy GitHub Pages
+# Optional preview build at <owner>.github.io/blazium.app/. The live site
+# (blazium.app) runs the SSR server behind Cloudflare, not GitHub Pages.
+# GitHub Pages is not enabled on this repo, so this only runs by hand:
+# enable Pages (Settings > Pages > Source: GitHub Actions) before using it.
 on:
-  push:
-    branches: [master]
+  workflow_dispatch:
 permissions:
   contents: read
   pages: write
