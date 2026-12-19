@@ -39,7 +39,9 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const indieDb = LINKS.indiedb.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const html = (await marked.parse(await contentRes.text()))
     .replace(new RegExp(`${indieDb}/(?:news|features)/([a-z0-9-]+)`, "g"), (url, slug: string) => known.has(slug) ? `/news/${slug}` : url)
-    .replaceAll("https://blazium.app", "");
+    .replaceAll("https://blazium.app", "")
+    // The page title is the only <h1>; headings inside the article start one level down.
+    .replace(/<(\/?)h1\b/g, "<$1h2");
   const content = localizeHtmlHrefs(html, locale);
 
   return {

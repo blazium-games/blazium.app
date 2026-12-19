@@ -190,6 +190,20 @@ export default ({ loaderData }: Route.ComponentProps) => {
         <small>{h.demoNote}</small>
       </section>
 
+      <section className={style["gallery"]}>
+        <h2>{h.galleryTitle}</h2>
+        <ul>
+          {h.gallery.map((g) => (
+            <li key={g.file}>
+              <a href={publicAsset(`/images/hub/${g.file}.webp`)} target="_blank" rel="noopener">
+                <img src={publicAsset(`/images/hub/${g.file}.webp`)} alt={g.caption} loading="lazy" width={1366} height={768} />
+              </a>
+              <span>{g.caption}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className={style["columns"]}>
         <div>
           <h2>{h.extrasTitle}</h2>

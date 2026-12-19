@@ -28,6 +28,8 @@ const pagesPrerender = [
   "/news",
   "/llms.txt",
   "/sitemap.xml",
+  "/index.md",
+  "/download.md",
   "/download/editor.md",
   "/download/hub.md",
   "/download/cli.md",

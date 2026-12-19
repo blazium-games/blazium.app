@@ -49,7 +49,7 @@ export default ({ }: Route.ComponentProps) => {
         <p>
           {m.featuresPage.description}
         </p>
-        <img src={publicAsset("/images/editor.webp")} alt={m.home.editorAlt} width={1920} height={1009} fetchPriority="high" />
+        <img src={publicAsset("/images/editor.webp")} alt={m.home.editorAlt} fetchPriority="high" />
       </hgroup>
       <section>
         <aside>
