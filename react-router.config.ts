@@ -8,10 +8,12 @@ const pagesBase = "/blazium.app/";
 
 const prerender = [
   "/features",
+  "/platform",
   "/sponsors",
   "/developers",
   "/brand-kit",
   "/features.md",
+  "/platform.md",
   "/sponsors.md",
   "/developers.md",
   "/brand-kit.md",

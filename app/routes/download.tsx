@@ -39,6 +39,7 @@ export default ({ }: Route.ComponentProps) => {
   const more = [
     { name: p.toolchain.name, body: d.toolchainBody, to: "/download/toolchain", img: "/images/tools/poster-toolchain-tour.webp" },
     { name: p.crashReporter.name, body: d.crashBody, to: "/download/crash-reporter", img: "/images/tools/crash-sent.webp" },
+    { name: "Blazium Games Launcher", body: p.platform.launcherCardBody, to: "/platform#launcher-app", img: "/images/platform/launcher-game.webp" },
   ];
   return <>
     <MetaTags
