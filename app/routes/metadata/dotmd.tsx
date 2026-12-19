@@ -5,6 +5,8 @@ import { markdown as sponsors_md } from "../sponsors";
 import { markdown as brandkid_md } from "../brand-kit";
 import { markdown as hub_md } from "../download-hub";
 import { markdown as cli_md } from "../download-cli";
+import { markdown as toolchain_md } from "../download-toolchain";
+import { markdown as crash_md } from "../download-crash-reporter";
 import { markdown as editor_md } from "../download-editor";
 import { markdown as developers_md } from "../developers";
 import { markdown as changelog_md } from "../changelog";
@@ -25,6 +27,8 @@ export async function loader({pattern}: Route.LoaderArgs) {
       case "developers.md": return developers_md();
       case "download/hub.md": return hub_md();
       case "download/cli.md": return cli_md();
+      case "download/toolchain.md": return toolchain_md();
+      case "download/crash-reporter.md": return crash_md();
       case "download/editor.md": return editor_md?.();
       case "changelog.md": return changelog_md?.();
       default: return null;

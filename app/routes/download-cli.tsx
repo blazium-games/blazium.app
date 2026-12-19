@@ -1,15 +1,16 @@
 import type { Route } from "./+types/download-cli";
-import style from "css/download.module.css";
+import style from "css/tools.module.css";
+import { ToolDownloads, ToolPage, ToolVideo, sortDownloads } from "comps/tool_page";
 import { MetaTags } from "comps/metatags";
 import { en as copy } from "~/i18n/pages/en";
 import { CLI_ID, toolNode } from "~/lib/schema";
 import { getLatestToolData } from "~/components/tools_data.server";
-import { Link, useRouteLoaderData } from "react-router";
-import { getIconOS, getPrettyArch, getPrettyOS } from "~/types";
-import { Timestamp } from "comps/timestamp";
 import { LINKS } from "~/data/links";
 import { publicAsset } from "~/lib/publicAsset";
 import { useI18n } from "~/i18n/use-i18n";
+import { useRouteLoaderData } from "react-router";
+
+const NPM = "npm install -g @blazium-engine/cli";
 
 export async function loader({ }: Route.LoaderArgs) {
   const latestData = await getLatestToolData("cli");
@@ -31,7 +32,7 @@ ${copy.cli.points.map(p => `- ${p}`).join("\n")}
 
 ## Download${latest?.version ? ` (version ${latest.version})` : ""}
 
-${latest?.downloads?.map(s => 
+${sortDownloads(latest?.downloads).map(s => 
 `- [${s.platform} ${s.arch}](${s.download_url}) (SHA-256 \`${s.sha256}\`)`
 ).join("\n")}
 
@@ -39,22 +40,28 @@ ${latest?.downloads?.map(s =>
 
 ---
 
+- npm: \`${NPM}\`
+- [Recorded session (MP4)](/videos/tools/cli-tour.mp4)
 - [Source code](${LINKS.github}/blazium-cli)
 - [Blazium Hub](/download/hub)
 - [Standalone Editor](/download/editor)
+- [Blazium Toolchain](/download/toolchain)
+- [Blazium Crash Reporter](/download/crash-reporter)
 `;
   return content;
 }
 
 export default ({ loaderData }: Route.ComponentProps) => {
-  const { m, p, lp, locale } = useI18n();
+  const { m, p, lp } = useI18n();
   const origin = (useRouteLoaderData("root") as { origin?: string } | undefined)?.origin ?? "https://blazium.app";
   return <>
     <MetaTags
       title={p.cli.title}
       description={p.cli.description}
-      image="/images/cli.png"
-      imageAlt={m.download.cliScreenshot}
+      image="/images/tools/social-cli.jpg"
+      imageAlt={p.cli.title}
+      imageWidth={1280}
+      imageHeight={460}
       pageType="ItemPage"
       about={CLI_ID}
       breadcrumbs={[{ name: m.nav.download, path: "/download" }, { name: "Blazium CLI", path: "/download/cli" }]}
@@ -68,39 +75,34 @@ export default ({ loaderData }: Route.ComponentProps) => {
         released: loaderData?.released_on,
         operatingSystem: "Windows, Linux",
         features: p.cli.points,
+        screenshots: [`${origin}${publicAsset("/images/tools/editor-snapshot.webp")}`],
+        video: {
+          name: p.cli.videoTitle,
+          description: p.cli.videoCaption,
+          contentUrl: `${origin}${publicAsset("/videos/tools/cli-tour.mp4")}`,
+          thumbnailUrl: `${origin}${publicAsset("/images/tools/poster-cli-tour.webp")}`,
+          uploadDate: "2026-12-19",
+        },
       })]}
     />
-    <main className={style["main"]}>
-      <header>
-        <h1>{m.download.cliTitle}</h1>
-        <p>
-          {m.download.cliIntro}
-        </p>
-        <ul className={style["points"]}>
-          {p.cli.points.map(point => <li key={point}>{point}</li>)}
-        </ul>
-        <Link to={`${LINKS.github}/blazium-cli`} className="button secondary">{m.download.checkGitHub}</Link>
-        <img src={publicAsset("/images/cli.png")} alt={m.download.cliScreenshot} />
-      </header>
-      <section>
-        <h2>{m.download.downloadHeading}</h2>
-        <small>{m.download.early(m.download.cliTitle)}</small>
-        <ul>
-          {loaderData?.downloads?.map(data => 
-            <li key={data.sha256}>
-              <Link download to={data.download_url} className="button">
-                {getIconOS(data.platform)}
-                {getPrettyOS(data.platform, locale)} {getPrettyArch(data.arch, locale)}
-              </Link>
-            </li>
-          )}
-        </ul>
-        <small>{m.download.lastUpdated} <Timestamp timestamp={loaderData?.released_on || ""} /></small>
-      </section>
-      <nav>
-        <Link to={lp("/download/hub")} className="button secondary">{m.download.hubTitle}</Link>
-        <Link to={lp("/download/editor")} className="button secondary">{m.download.standaloneEditor}</Link>
-      </nav>
-    </main>
+    <ToolPage
+      title={m.download.cliTitle}
+      intro={p.cli.description}
+      points={p.cli.points}
+      repo={`${LINKS.github}/blazium-cli`}
+      others={[
+        { to: "/download/hub", label: m.download.hubTitle },
+        { to: "/download/editor", label: m.download.standaloneEditor },
+        { to: "/download/toolchain", label: p.toolchain.name },
+        { to: "/download/crash-reporter", label: p.crashReporter.name },
+      ]}
+    >
+      <ToolVideo src="/videos/tools/cli-tour.mp4" poster="/images/tools/poster-cli-tour.webp" title={p.cli.videoTitle} caption={p.cli.videoCaption} />
+      <figure className={style["video"]}>
+        <img src={publicAsset("/images/tools/editor-snapshot.webp")} alt={p.cli.snapshotAlt} width={1280} height={678} loading="lazy" />
+        <figcaption>{p.cli.snapshotAlt}</figcaption>
+      </figure>
+      <ToolDownloads data={loaderData} npm={NPM} early={m.download.early(m.download.cliTitle)} />
+    </ToolPage>
   </>
 }

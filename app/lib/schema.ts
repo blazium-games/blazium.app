@@ -9,6 +9,8 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const ENGINE_ID = `${SITE_URL}/#engine`;
 export const HUB_ID = `${SITE_URL}/download/hub#software`;
 export const CLI_ID = `${SITE_URL}/download/cli#software`;
+export const TOOLCHAIN_ID = `${SITE_URL}/download/toolchain#software`;
+export const CRASH_REPORTER_ID = `${SITE_URL}/download/crash-reporter#software`;
 
 export type JsonLd = Record<string, unknown>;
 
@@ -135,7 +137,10 @@ export function toolNode(opts: {
   screenshots?: string[] | undefined;
   video?: { name: string; description: string; contentUrl: string; thumbnailUrl: string; uploadDate?: string | undefined } | undefined;
   features?: string[] | undefined;
+  /** SPDX licence URL; null leaves the licence and the free offer out. Default MIT. */
+  license?: string | null | undefined;
 }): JsonLd {
+  const license = opts.license === undefined ? "https://opensource.org/licenses/MIT" : opts.license;
   return {
     "@type": "SoftwareApplication",
     "@id": opts.id,
@@ -150,9 +155,7 @@ export function toolNode(opts: {
     ...(opts.screenshots?.length ? { screenshot: opts.screenshots } : {}),
     ...(opts.features?.length ? { featureList: opts.features } : {}),
     ...(opts.video ? { video: { "@type": "VideoObject", ...opts.video } } : {}),
-    isAccessibleForFree: true,
-    license: "https://opensource.org/licenses/MIT",
-    offers: FREE_OFFER,
+    ...(license ? { isAccessibleForFree: true, license, offers: FREE_OFFER } : {}),
     codeRepository: opts.repo,
     isPartOf: { "@id": ENGINE_ID },
     author: { "@id": ORG_ID },

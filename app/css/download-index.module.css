@@ -75,3 +75,35 @@
   font: var(--small);
   font-weight: var(--font-w-semibold);
 }
+
+.more {
+  margin-top: var(--spacing-4xl);
+
+  h2 {
+    font: var(--h3);
+  }
+
+  >p {
+    margin: var(--spacing-xs) auto 0;
+    max-width: var(--max-readable-width);
+    color: var(--color-text-muted);
+  }
+
+  ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: var(--spacing-l);
+
+    @media (width < 900px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  li img {
+    object-position: center;
+  }
+
+  h3 {
+    font: var(--h5);
+    margin-top: var(--spacing-2xs);
+  }
+}

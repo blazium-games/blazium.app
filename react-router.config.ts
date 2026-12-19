@@ -24,6 +24,8 @@ const pagesPrerender = [
   "/download/editor",
   "/download/hub",
   "/download/cli",
+  "/download/toolchain",
+  "/download/crash-reporter",
   "/changelog",
   "/news",
   "/llms.txt",
@@ -33,6 +35,8 @@ const pagesPrerender = [
   "/download/editor.md",
   "/download/hub.md",
   "/download/cli.md",
+  "/download/toolchain.md",
+  "/download/crash-reporter.md",
   "/changelog.md",
   "/news.md",
 ];

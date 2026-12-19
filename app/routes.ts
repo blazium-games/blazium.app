@@ -6,6 +6,8 @@ const markdownPaths = [
   "download.md",
   "download/hub.md",
   "download/cli.md",
+  "download/toolchain.md",
+  "download/crash-reporter.md",
   "download/editor.md",
   "news.md",
   "features.md",
@@ -24,6 +26,8 @@ function pageRoutes(id: string): RouteConfigEntry[] {
       route("editor", "routes/download-editor.tsx", { id: `${id}-download-editor` }),
       route("hub", "routes/download-hub.tsx", { id: `${id}-download-hub` }),
       route("cli", "routes/download-cli.tsx", { id: `${id}-download-cli` }),
+      route("toolchain", "routes/download-toolchain.tsx", { id: `${id}-download-toolchain` }),
+      route("crash-reporter", "routes/download-crash-reporter.tsx", { id: `${id}-download-crash-reporter` }),
     ]),
     ...prefix("news", [
       index("routes/news.tsx", { id: `${id}-news` }),
