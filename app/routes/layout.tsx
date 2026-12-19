@@ -94,7 +94,7 @@ export const Header = () => {
 }
 
 export const Footer = () => {
-  const { m, lp } = useI18n();
+  const { m, p, lp } = useI18n();
   return (
     <footer className={style["footer"]}>
       <nav>
@@ -110,6 +110,7 @@ export const Footer = () => {
         <div>
           <h2>{m.nav.resources}</h2>
           <Link to={lp("/news")}>{m.nav.news}</Link>
+          <Link to={lp("/ai-agents")}>{p.aiAgents.nav}</Link>
           <Link to={lp("/sponsors")}>{m.nav.sponsors}</Link>
           <Link to={lp("/developers")}>{m.nav.developers}</Link>
           <Link to={lp("/brand-kit")}>{m.nav.brandKit}</Link>

@@ -206,6 +206,9 @@ export default ({ loaderData }: Route.ComponentProps) => {
           {m.home.gamesLead}<Link to="https://blazium.games">blazium.games</Link>{m.home.gamesTail}{" "}
           <Link to={lp("/platform")}>{p.platform.homeLink}</Link>
         </p>
+        <p>
+          <Link to={lp("/ai-agents")}>{p.aiAgents.homeLink}</Link>
+        </p>
         <ul>
           <li>
             <h3><FaSquareGithub /> {m.home.githubTitle}</h3>

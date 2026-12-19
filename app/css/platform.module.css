@@ -127,3 +127,14 @@
     color: var(--color-text-muted);
   }
 }
+
+.list {
+  margin-top: var(--spacing-s);
+  display: grid;
+  gap: var(--spacing-2xs);
+  padding-left: 1.2em;
+
+  strong {
+    color: var(--color-text);
+  }
+}

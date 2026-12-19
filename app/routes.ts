@@ -12,6 +12,7 @@ const markdownPaths = [
   "news.md",
   "features.md",
   "platform.md",
+  "ai-agents.md",
   "sponsors.md",
   "developers.md",
   "changelog.md",
@@ -37,6 +38,7 @@ function pageRoutes(id: string): RouteConfigEntry[] {
 
     route("features", "routes/features.tsx", { id: `${id}-features` }),
     route("platform", "routes/platform.tsx", { id: `${id}-platform` }),
+    route("ai-agents", "routes/ai-agents.tsx", { id: `${id}-ai-agents` }),
     route("sponsors", "routes/sponsors.tsx", { id: `${id}-sponsors` }),
     route("developers", "routes/developers.tsx", { id: `${id}-developers` }),
     route("changelog", "routes/changelog.tsx", { id: `${id}-changelog` }),
