@@ -94,6 +94,9 @@ export const zhCn = {
     hubScreenshot: "Blazium Hub 的截图",
     cliScreenshot: "Blazium CLI 的截图",
     standaloneEditor: "独立编辑器",
+    verifyTitle: "验证你的下载",
+    verifyBody: "Windows 编辑器由 Divine Games 进行代码签名，macOS 编辑器已签名并经过 Apple 公证。请将文件的哈希值与下方的值，或与列出此版本所有文件的 checksum.txt 进行比对。",
+    allChecksums: "所有校验和 (checksum.txt)",
   },
   news: {
     title: "新闻",

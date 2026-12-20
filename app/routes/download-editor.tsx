@@ -49,11 +49,12 @@ export const markdown = serverOnly$(async () => {
 `### ${entry.version}
 
 - [changelog](${entry.changelog_url})
+- [checksum.txt](https://cdn.blazium.app/${entry.deploy_type}/${entry.version}/checksum.txt)
 
 #### Files
 
 ${entry.editors.map(entry => 
-`- [${getPrettyOS(entry.os)}${entry.arch ? " " + getPrettyArch(entry.arch) : ""}${entry.dotnet ? " C#" : ""}](${entry.download_url})`
+`- [${getPrettyOS(entry.os)}${entry.arch ? " " + getPrettyArch(entry.arch) : ""}${entry.dotnet ? " C#" : ""}](${entry.download_url})${entry.sha256 ? ` (SHA-256 \`${entry.sha256}\`)` : ""}`
 ).join("\n")}
 `
 ).join("\n")}`;
@@ -207,6 +208,12 @@ export default ({ loaderData }: Route.ComponentProps) => {
           </small>
         </div>
         <Link to={lp(`/changelog?v=${data.buildType}_${data.version}`)} className="button secondary">{m.download.viewChangelog}</Link>
+        <section className={style["verify-section"]}>
+          <h2>{m.download.verifyTitle}</h2>
+          <p>{m.download.verifyBody}</p>
+          {data.sha256 && <p><small>SHA-256</small> <code>{data.sha256}</code></p>}
+          <Link to={`https://cdn.blazium.app/${data.buildType}/${data.version}/checksum.txt`} className="button secondary">{m.download.allChecksums}</Link>
+        </section>
         <div>
           <div>
             <h2>{m.download.exportTemplates}</h2>

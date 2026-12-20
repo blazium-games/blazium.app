@@ -94,6 +94,9 @@ export const uk = {
     hubScreenshot: "Знімок екрана Blazium Hub",
     cliScreenshot: "Знімок екрана Blazium CLI",
     standaloneEditor: "Автономний редактор",
+    verifyTitle: "Перевірте завантаження",
+    verifyBody: "Редактори для Windows підписані Divine Games, а редактори для macOS підписані й нотаріально засвідчені Apple. Порівняйте хеш файлу з наведеним нижче або з checksum.txt, де перелічено всі файли цього випуску.",
+    allChecksums: "Усі контрольні суми (checksum.txt)",
   },
   news: {
     title: "Новини",

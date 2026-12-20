@@ -94,6 +94,9 @@ export const fr = {
     hubScreenshot: "Capture d'écran de Blazium Hub",
     cliScreenshot: "Capture d'écran de Blazium CLI",
     standaloneEditor: "Éditeur autonome",
+    verifyTitle: "Vérifier votre téléchargement",
+    verifyBody: "Les éditeurs Windows sont signés par Divine Games, et les éditeurs macOS sont signés et notarisés par Apple. Comparez l'empreinte du fichier avec celle ci-dessous, ou avec checksum.txt, qui liste tous les fichiers de cette version.",
+    allChecksums: "Toutes les sommes de contrôle (checksum.txt)",
   },
   news: {
     title: "Actualités",

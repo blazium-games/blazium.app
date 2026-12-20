@@ -168,3 +168,15 @@
     margin-top: var(--spacing-xs);
   }
 }
+.verify-section {
+  grid-column: span 2;
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-2xs);
+  margin-block: var(--spacing-s);
+
+  code {
+    font-size: 0.8em;
+    overflow-wrap: anywhere;
+  }
+}
