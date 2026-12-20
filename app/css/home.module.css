@@ -357,3 +357,17 @@
     }
   }
 }
+
+.from-godot {
+  max-width: 760px;
+  margin-inline: auto;
+
+  p {
+    margin-top: var(--spacing-xs);
+    color: var(--color-text-muted);
+  }
+
+  nav {
+    margin-top: var(--spacing-s);
+  }
+}
