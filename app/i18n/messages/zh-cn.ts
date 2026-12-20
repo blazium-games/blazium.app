@@ -57,9 +57,10 @@ export const zhCn = {
   featuresPage: {
     title: "功能",
     description: "从游戏到应用程序，Blazium Engine 提供你起步、发布、成长并脱颖而出所需的一切。",
-    videosNote: "下面有 {count} 项功能附带录像：在 Blazium 0.9.83 上真实运行的模块测试，或工具演示。",
+    videosNote: "下面的功能附有 {count} 段录像：每个模块在 Blazium 0.9.83 上的真实测试，以及工具演示。",
     videosLink: "查看全部视频",
     testRunCaption: "在 Blazium 0.9.83 上的真实测试",
+    testRunFailingCaption: "在 Blazium 0.9.83 上的真实测试。这次运行中有部分检查失败或没有完成。",
     tourCaption: "录制的演示",
   },
   download: {

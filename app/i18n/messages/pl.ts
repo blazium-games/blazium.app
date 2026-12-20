@@ -57,9 +57,10 @@ export const pl = {
   featuresPage: {
     title: "Funkcje",
     description: "Od gier po aplikacje: Blazium Engine daje ci wszystko, czego potrzebujesz, żeby zacząć, wydać, rozwijać i wyróżnić się z tłumu.",
-    videosNote: "{count} z poniższych funkcji ma nagranie: prawdziwy test modułu na Blazium 0.9.83 albo prezentację narzędzia.",
+    videosNote: "Do funkcji poniżej dołączono {count} nagrań: prawdziwy test każdego modułu na Blazium 0.9.83 oraz prezentacje narzędzi.",
     videosLink: "Zobacz wszystkie filmy",
     testRunCaption: "Prawdziwy test na Blazium 0.9.83",
+    testRunFailingCaption: "Prawdziwy test na Blazium 0.9.83. Część sprawdzeń nie przeszła albo się nie zakończyła.",
     tourCaption: "Nagrana prezentacja",
   },
   download: {

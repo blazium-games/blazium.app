@@ -1,14 +1,22 @@
 import { LINKS } from "./links";
 
-/** Commit of blazium-assets that the test-run videos are served from, through jsDelivr. */
-const ASSETS_COMMIT = "2534cdbe1c04682a682008f19855e0c7ffe33e0b";
+export type FeatureVideo = {
+  readonly src: string;
+  readonly kind: "test" | "tour";
+  /** Set when some checks in the recorded run failed or the run did not finish. */
+  readonly failing?: boolean;
+  /** Module name shown in the caption when an entry has more than one video. */
+  readonly name?: string;
+  /** Poster for a second or third video; the first one uses the entry's img. */
+  readonly poster?: string;
+};
 
-export type FeatureVideo = { readonly src: string; readonly kind: "test" | "tour" };
-
-function testRun(module: string): FeatureVideo {
+function testRun(module: string, opts: { failing?: boolean; name?: string; poster?: string } = {}): FeatureVideo {
   return {
-    src: `https://cdn.jsdelivr.net/gh/blazium-games/blazium-assets@${ASSETS_COMMIT}/Marketing/Videos/modules/module-${module}-walkthrough.mp4`,
+    // Copied from blazium-assets Marketing/Videos/modules, where catalog.json describes each run.
+    src: `/videos/modules/module-${module}-walkthrough.mp4`,
     kind: "test",
+    ...opts,
   };
 }
 
@@ -24,7 +32,7 @@ export const featuresList = {
   }, {
     img: "/images/hub/projects.webp",
     title: "Blazium Hub",
-    video: tour("/videos/hub/hub-tour.mp4"),
+    videos: [tour("/videos/hub/hub-tour.mp4")],
     description: "Blazium Hub is a free desktop app for Windows and Linux. Install and switch between editor versions, keep every project in one list with the version it opens in, start from templates, read engine news, and publish to Blazium Games with crash reports and bug tickets in the same window.",
     links: [
       { label: "Learn more", url: "/download/hub" },
@@ -32,6 +40,7 @@ export const featuresList = {
   }, {
     img: "https://cdn.blazium.app/articles/mcp-module/assets/mcp_prompts.jpg",
     title: "MCP Integration",
+    videos: [testRun("justamcp", { failing: true })],
     description: "The native JustAMCP module embeds a full Model Context Protocol (MCP) server directly into the Blazium editor. AI agents gain access to up to 308 specialized tools for inspecting and modifying scenes, scripts, resources, shaders, tilemaps, themes, documentation, and more. Streamable HTTP transport, async task support, pagination, runtime endpoints, and deep editor API integration enable seamless AI-driven project automation without external bridges.",
     links: [
       linkTo("news", "Read the article", "mcp-module"),
@@ -40,7 +49,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/multiuser-editor.webp",
     title: "Multi-User Editing",
-    video: testRun("multiuser-editor"),
+    videos: [testRun("multiuser-editor")],
     description: "Several people can edit the same project at the same time, and ghost cursors show where the others are working. Each person joins as a viewer, editor or admin, sessions can be password protected, and sign-in can use signed JWT tokens. The test run covers roles, token checks, hosting and stopping a session, and the editor dock.",
     links: [
       linkTo("gh", "Multi-user editor module tests", "multiuser_editor_module_tests"),
@@ -48,7 +57,7 @@ export const featuresList = {
   }, {
     img: "/images/tools/poster-cli-tour.webp",
     title: "Blazium CLI",
-    video: tour("/videos/tools/cli-tour.mp4"),
+    videos: [tour("/videos/tools/cli-tour.mp4")],
     description: "The official Blazium CLI is a powerful command-line companion for installing and managing editors across release, prerelease, and nightly channels, registering local projects, self-updating, and deeply remote-controlling running editor instances. It supports deep links (blazium://), template installation, Autowork test execution, GDScript/Lua evaluation, log inspection, debugger control, and instance selection, making it ideal for automation, CI pipelines, and headless workflows.",
     links: [
       { label: "Learn more", url: "/download/cli" },
@@ -57,7 +66,7 @@ export const featuresList = {
   }, {
     img: "https://cdn.blazium.app/articles/autowork-testing-framework/assets/autowork.jpg",
     title: "Autowork Framework",
-    video: testRun("autowork"),
+    videos: [testRun("autowork")],
     description: "Autowork is a native testing framework deeply integrated into the engine for fast and reliable unit, integration, simulation, and regression testing. Write automated tests for gameplay systems, validation workflows, and project verification directly inside Blazium without external tools, enabling continuous quality assurance throughout development.",
     links: [
       linkTo("news", "Read the article", "autowork-testing-framework"),
@@ -66,6 +75,7 @@ export const featuresList = {
   }, {
     img: "/images/tools/editor-snapshot.webp",
     title: "Remote Control",
+    videos: [testRun("remote-control", { failing: true })],
     description: "Remotely control the running engine or editor using the Blazium CLI and custom remote control protocols. Ideal for automation, headless servers, continuous integration pipelines, and live debugging sessions, giving developers powerful ways to interact with projects from external scripts or remote machines with instance-aware commands.",
     links: [
       linkTo("gh", "Remote Control module tests", "remote_control_module_tests"),
@@ -73,7 +83,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/assettags.webp",
     title: "Asset Tags",
-    video: testRun("assettags"),
+    videos: [testRun("assettags")],
     description: "Native hierarchical asset tagging system with a full registry, query engine, persistence layer, undo/redo stack, and sidecar file support. Organize, filter, and reverse-lookup assets by custom tags and hierarchies directly inside the editor and at runtime, enabling powerful asset management workflows, automated organization, and integration with semantic search.",
     links: [
       linkTo("gh", "Asset Tags module tests", "assettags_module_tests"),
@@ -81,7 +91,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/semanticsearch.webp",
     title: "Semantic Search",
-    video: testRun("semanticsearch"),
+    videos: [testRun("semanticsearch")],
     description: "Advanced semantic and lexical search for project assets using embeddings, BM25 ranking, rank fusion, asynchronous workers, and a bridge to the Asset Tags system. Find assets by meaning rather than exact filename matches, with support for hybrid search, filters, and persistent indexes that accelerate large-project navigation and discovery.",
     links: [
       linkTo("gh", "Semantic Search module tests", "semanticsearch_module_tests"),
@@ -89,7 +99,7 @@ export const featuresList = {
   }, {
     img: "https://cdn.blazium.app/articles/tiled-importer-module/assets/tiled.jpg",
     title: "Tiled Importer",
-    video: testRun("tiled-importer"),
+    videos: [testRun("tiled-importer")],
     description: "Easily import maps created with the popular Tiled map editor. Bring external level design workflows into Blazium projects with support for tilemaps, layers, objects, and properties, streamlining the transition from Tiled to the engine’s 2D systems.",
     links: [
       linkTo("news", "Read the article", "tiled-importer-module"),
@@ -98,15 +108,16 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/goap.webp",
     title: "GOAP System",
-    video: testRun("goap"),
+    videos: [testRun("goap")],
     description: "Native Goal-Oriented Action Planning module lets NPCs and agents select actions dynamically based on world state rather than rigid state machines. Build smarter, more flexible AI behaviors with inspectable planning, dynamic goals, and seamless integration into the scene and scripting systems.",
     links: [
       linkTo("news", "Read the article", "goap-module"),
       linkTo("gh", "GOAP module tests", "goap_module_tests"),
     ],
   }, {
-    img: "",
+    img: "/images/features/modules/justaacp.webp",
     title: "Agent Client Protocol",
+    videos: [testRun("justaacp", { failing: true })],
     description: "The JustAACP module runs AI coding agents such as Claude Code inside the editor over the Agent Client Protocol. The agent sees your project, proposes edits you can review, and asks before it touches files.",
     links: [
       linkTo("gh", "Test project", "justaacp_module_tests"),
@@ -114,7 +125,7 @@ export const featuresList = {
   }, {
     img: "/images/ai/poster-skills-tour.webp",
     title: "Skills for AI Coding Assistants",
-    video: tour("/videos/ai/skills-tour.mp4"),
+    videos: [tour("/videos/ai/skills-tour.mp4")],
     description: "Blazium Skills teaches Claude Code, Cursor, Codex and Grok how to build with Blazium: 113 tested skills in 7 packs that use the APIs that really exist on the blazium_4.8 line, with a router that loads only the few a task needs. Blazium Subagents adds a 51-agent game studio on top. Free and MIT licensed.",
     links: [
       { label: "Learn more", url: "/ai-agents" },
@@ -122,7 +133,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/coldstorage.webp",
     title: "ColdStorage Version Control",
-    video: testRun("coldstorage"),
+    videos: [testRun("coldstorage")],
     description: "A version control provider for the editor's VCS panel, backed by ColdStorage. Staging, commits, diffs, history, branches and remotes work from inside Blazium, and the provider stays responsive when the server is offline.",
     links: [
       linkTo("gh", "Test project", "coldstorage_module_tests"),
@@ -130,7 +141,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/trenchbroom.webp",
     title: "TrenchBroom Levels",
-    video: testRun("trenchbroom"),
+    videos: [testRun("trenchbroom")],
     description: "Build levels in TrenchBroom, J.A.C.K. or NetRadiant Custom and bring them into Blazium. The module writes FGD entity definitions and game configs from your project, and reads .map files, palettes and WAD textures.",
     links: [
       linkTo("gh", "Test project", "trenchbroom_module_tests"),
@@ -139,7 +150,7 @@ export const featuresList = {
   "AI in Games": [{
     img: "/images/features/modules/ai-context.webp",
     title: "AI Context",
-    video: testRun("ai-context"),
+    videos: [testRun("ai-context")],
     description: "Builds the prompt for an in-game AI each turn from the system prompt, live game state, the character's memories and recent chat, trimmed to a token budget you set. It can also log every exchange to JSONL for review or training.",
     links: [
       linkTo("gh", "Test project", "ai_context_module_tests"),
@@ -147,7 +158,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/ai-controller.webp",
     title: "AI Controller",
-    video: testRun("ai-controller"),
+    videos: [testRun("ai-controller")],
     description: "Lets an AI player act in your game through actions you declare with JSON schemas. The module validates each choice before your code runs it, speaks the Neuro Game API over WebSocket, and includes a random backend for testing.",
     links: [
       linkTo("gh", "Test project", "ai_controller_module_tests"),
@@ -155,7 +166,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/llama-cpp.webp",
     title: "Local Language Models",
-    video: testRun("llama-cpp"),
+    videos: [testRun("llama-cpp")],
     description: "Runs GGUF language models on the player's machine through llama.cpp, with no server or API key. Generate text, keep a chat session, or turn text into embeddings for search, and an export plugin ships the runtime with your game.",
     links: [
       linkTo("gh", "Test project", "llama_cpp_module_tests"),
@@ -163,7 +174,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/sherpa-onnx.webp",
     title: "Speech Recognition and Voice",
-    video: testRun("sherpa-onnx"),
+    videos: [testRun("sherpa-onnx")],
     description: "Speech to text, text to speech and voice activity detection on the player's device, through sherpa-onnx. Supports Whisper, transducer and SenseVoice models for recognition and Silero for detecting when someone is talking.",
     links: [
       linkTo("gh", "Test project", "sherpa_onnx_module_tests"),
@@ -180,7 +191,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/luau.webp",
     title: "Luau (Experimental)",
-    video: testRun("luau"),
+    videos: [testRun("luau")],
     description: "Experimental Luau scripting support enables high-performance Lua-based code for networking, server logic, and scriptable systems. Designed with future scriptable game servers in mind, this module allows developers to write networking and backend code directly inside the engine while remaining fully experimental and under active improvement.",
     links: [
       linkTo("gh", "Luau module tests", "luau_module_tests"),
@@ -202,7 +213,7 @@ export const featuresList = {
   }, {
     img: "/images/tools/poster-toolchain-tour.webp",
     title: "Blazium Toolchain",
-    video: tour("/videos/tools/toolchain-tour.mp4"),
+    videos: [tour("/videos/tools/toolchain-tour.mp4")],
     description: "The official Blazium Toolchain is a dedicated CLI that fetches console compilers into a local cache and builds products for PS1, PS2, N64, and Interactive DVD. It supports setup profiles (compile, dev, iso/rom), guest runtime stubs, sample projects, ISO/ROM mastering, emulator runs, and offline modes. Compilers and SDKs are downloaded on demand while the MIT-licensed editor only spawns the binary, enabling true legacy console and Interactive DVD exports from modern Blazium projects.",
     links: [
       { label: "Learn more", url: "/download/toolchain" },
@@ -214,11 +225,9 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/screensaver.webp",
     title: "Screensaver, Wallpaper and Autorun",
-    video: testRun("screensaver"),
+    videos: [testRun("screensaver", { name: "Screensaver" }), testRun("livewallpaper", { name: "LiveWallpaper", poster: "/images/features/modules/livewallpaper.webp" }), testRun("device-autorun", { name: "DeviceAutorun", poster: "/images/features/modules/device-autorun.webp" })],
     description: "Three Windows export targets: a .scr screensaver with its settings and unlock scenes, a live wallpaper that runs behind the desktop icons, and an autorun.inf for discs and USB sticks.",
     links: [
-      { label: "Live wallpaper test run", url: "https://github.com/blazium-games/blazium-assets/blob/main/Marketing/Videos/modules/module-livewallpaper-walkthrough.mp4" },
-      { label: "Autorun test run", url: "https://github.com/blazium-games/blazium-assets/blob/main/Marketing/Videos/modules/module-device-autorun-walkthrough.mp4" },
       linkTo("gh", "Test project", "screensaver_module_tests"),
       linkTo("gh", "Test project", "livewallpaper_module_tests"),
       linkTo("gh", "Test project", "device_autorun_module_tests"),
@@ -226,7 +235,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/inter-dvd.webp",
     title: "Interactive DVD",
-    video: testRun("inter-dvd"),
+    videos: [testRun("inter-dvd")],
     description: "Author DVD menus, buttons and chapters as scenes and export a DVD-Video image that set-top players can run. Test the navigation in the editor before you burn a disc.",
     links: [
       linkTo("gh", "Test project", "inter_dvd_module_tests"),
@@ -234,7 +243,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/dddbrowser.webp",
     title: "DDDBrowser Levels",
-    video: testRun("dddbrowser"),
+    videos: [testRun("dddbrowser")],
     description: "Build levels for DDDBrowser with nodes for spawns, portals, volumes, models, text, pictures, audio and Luau scripts. The exporter checks the scene and writes scene.json with OBJ meshes and assets, and a local preview server serves the result so you can try it in a browser.",
     links: [
       linkTo("gh", "DDDBrowser module tests", "dddbrowser_module_tests"),
@@ -242,7 +251,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/portals.webp",
     title: "Web Game Portals",
-    video: testRun("portals"),
+    videos: [testRun("portals")],
     description: "One GDScript API for the SDKs of Poki, CrazyGames, GameDistribution, Newgrounds, YouTube, TikTok, Telegram, WeChat and other web portals: ads, gameplay events and portal state. Calls are safe off the portal, so desktop testing needs no special code.",
     links: [
       linkTo("gh", "Test project", "portals_module_tests"),
@@ -250,7 +259,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/socialexports.webp",
     title: "Discord Activities and YouTube Playables",
-    video: testRun("socialexports"),
+    videos: [testRun("socialexports")],
     description: "Export targets and SDK bindings for games that run inside Discord as an Activity or on YouTube as a Playable, including the pause and resume, save data, score and language calls each host expects.",
     links: [
       linkTo("gh", "Test project", "socialexports_module_tests"),
@@ -259,7 +268,7 @@ export const featuresList = {
   "Data Handling": [{
     img: "https://cdn.blazium.app/articles/sqlite3-module/assets/sqlite_code.jpg",
     title: "SQLite Support",
-    video: testRun("sqlite3"),
+    videos: [testRun("sqlite3")],
     description: "First-Party SQLite3 module provides full database capabilities with dedicated nodes, resources, backup tools, BLOB handling, and advanced query support. Ideal for local storage, save systems, structured game data, and offline-first applications with high performance and reliability improvements in recent releases.",
     links: [
       linkTo("news", "Read the article", "sqlite3-module"),
@@ -268,7 +277,7 @@ export const featuresList = {
   }, {
     img: "https://cdn.blazium.app/articles/dotcsv-module/assets/dotcsv2.jpg",
     title: "CSV Handling",
-    video: testRun("dotcsv"),
+    videos: [testRun("dotcsv")],
     description: "The DotCSV module offers lightweight and flexible CSV parsing and writing directly inside the engine. Perfect for game data tables, configuration exports, spreadsheet imports, localization beyond simple translations, and any structured text data workflows with expanded import presets.",
     links: [
       linkTo("news", "Read the article", "dotcsv-module"),
@@ -277,7 +286,7 @@ export const featuresList = {
   }, {
     img: "https://cdn.blazium.app/articles/dotini-module/assets/dotini.jpg",
     title: "INI Configuration",
-    video: testRun("dotini"),
+    videos: [testRun("dotini")],
     description: "DotINI provides intuitive reading and writing of INI-style configuration files with custom type checking. Manage settings, structured data, and project options cleanly while keeping configuration separate from code for easier deployment and environment-specific tuning.",
     links: [
       linkTo("news", "Read the article", "dotini-module"),
@@ -286,7 +295,7 @@ export const featuresList = {
   }, {
     img: "https://cdn.blazium.app/articles/dotenv-module/assets/dotenv2.jpg",
     title: "DotENV Support",
-    video: testRun("dotenv"),
+    videos: [testRun("dotenv")],
     description: "DotENV loads environment variables and secrets from .env files located next to the executable. Keep sensitive configuration out of source control, support different deployment environments, and simplify secret management for servers and multiplayer backends without hardcoding values.",
     links: [
       linkTo("news", "Read the article", "dotenv-module"),
@@ -295,7 +304,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/gif.webp",
     title: "GIF Support",
-    video: testRun("gif"),
+    videos: [testRun("gif")],
     description: "Built-in GIF loading and handling allows seamless integration of animated GIF assets into your projects. Use them for UI elements, particle effects, cutscenes, or any visual content that benefits from lightweight animated image sequences without external dependencies.",
     links: [
       linkTo("gh", "GIF module tests", "gif_module_tests"),
@@ -303,7 +312,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/json.webp",
     title: "JSON, JSONC and JSONL",
-    video: testRun("json"),
+    videos: [testRun("json")],
     description: "JSONFile loads and saves plain JSON, JSON with comments and JSON Lines, picking the mode from the file extension, and can validate, format and query the data. The script editor highlights all three formats.",
     links: [
       linkTo("gh", "Test project", "json_module_tests"),
@@ -311,7 +320,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/clickertools.webp",
     title: "Big Numbers",
-    video: testRun("clickertools"),
+    videos: [testRun("clickertools")],
     description: "BlaziumBigNum stores numbers far beyond the range of a float, with arithmetic, comparison and scientific formatting such as 1.5e300. Made for idle and incremental games where numbers keep growing.",
     links: [
       linkTo("gh", "Test project", "clickertools_module_tests"),
@@ -320,16 +329,40 @@ export const featuresList = {
   "Networking Modules": [{
     img: "/images/features/modules/enetserver.webp",
     title: "ENet Networking",
-    video: testRun("enetserver"),
+    videos: [testRun("enetserver")],
     description: "A flexible low-level ENet implementation runs alongside the standard high-level multiplayer API. Create custom hosts, manage peers, and handle packet-level communication with full control, making it ideal for connecting to third-party ENet servers or building specialized networking architectures.",
     links: [
       linkTo("news", "Read the article", "new-enet-module"),
       linkTo("gh", "ENet module tests", "enetserver_module_tests"),
     ],
   }, {
+    img: "/images/features/modules/games-enet-webrtc.webp",
+    title: "ENet over WebRTC",
+    videos: [testRun("games-enet-webrtc", { failing: true })],
+    description: "Run ENet multiplayer traffic over WebRTC data channels inside a Blazium lobby session. A signalling client connects players through the blazium-signal server, and blazium-turn is the companion relay server.",
+    links: [
+      linkTo("gh", "ENet over WebRTC module tests", "games_enet_webrtc_module_tests"),
+    ],
+  }, {
+    img: "/images/features/modules/town-sdk.webp",
+    title: "Town SDK",
+    videos: [testRun("town-sdk", { failing: true })],
+    description: "A client that connects your game to a TownServer over ENet. The test suite covers signing in, moving between regions, battles, admin commands and reconnecting after a dropped connection.",
+    links: [
+      linkTo("gh", "Town SDK module tests", "town_sdk_module_tests"),
+    ],
+  }, {
+    img: "/images/features/modules/warcry.webp",
+    title: "Warcry Voice Chat",
+    videos: [testRun("warcry", { failing: true })],
+    description: "An Opus voice chat client that talks to a Warcry server over ENet. It handles sign-in, joining and leaving channels, mute, deafen and push-to-talk, a volume control, and live updates when people join or leave. It sets up the audio buses for capture and playback for you.",
+    links: [
+      linkTo("gh", "Warcry module tests", "warcry_module_tests"),
+    ],
+  }, {
     img: "https://cdn.blazium.app/articles/http-server-module/assets/http_demo.gif",
     title: "HTTP Server",
-    video: testRun("httpserver"),
+    videos: [testRun("httpserver")],
     description: "A complete HTTP server module supports REST APIs, static file serving, and Server-Sent Events. Host backend services, serve game assets, or create interactive web endpoints directly from your Blazium project for tools, multiplayer backends, or embedded servers.",
     links: [
       linkTo("news", "Read the article", "http-server-module"),
@@ -338,7 +371,7 @@ export const featuresList = {
   }, {
     img: "https://cdn.blazium.app/articles/rcon-module/assets/rcon_demo.gif",
     title: "RCON Protocol",
-    video: testRun("rcon"),
+    videos: [testRun("rcon")],
     description: "Full RCON client and server support implements the standard Source RCON protocol. Authenticate, execute remote commands, and receive multi-packet responses for remote administration of dedicated servers or in-game consoles with native performance and deep engine integration.",
     links: [
       linkTo("news", "Read the article", "rcon-module"),
@@ -347,7 +380,7 @@ export const featuresList = {
   }, {
     img: "https://cdn.blazium.app/articles/socketio-client-module/assets/socketio_connection.jpg",
     title: "Socket.IO Client",
-    video: testRun("socketio"),
+    videos: [testRun("socketio")],
     description: "Native Socket.IO client enables real-time bidirectional communication with any Socket.IO-compatible server. Support for namespaces, rooms, events, acknowledgments, automatic reconnection, and JSON data makes it perfect for chat, live multiplayer, or interactive web services.",
     links: [
       linkTo("news", "Read the article", "socketio-client-module"),
@@ -356,7 +389,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/irc.webp",
     title: "IRC Client",
-    video: testRun("irc"),
+    videos: [testRun("irc")],
     description: "A full-featured IRC client with Node wrapper supports RFC 1459/2812, IRCv3 extensions, SSL/TLS, SASL, and DCC transfers. Integrate real-time chat, community features, or bot functionality directly into games with automatic polling and signal-based event handling.",
     links: [
       linkTo("news", "Read the article", "irc-client-module"),
@@ -365,7 +398,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/openssl-tls.webp",
     title: "OpenSSL TLS",
-    video: testRun("openssl-tls"),
+    videos: [testRun("openssl-tls")],
     description: "Use OpenSSL instead of mbedTLS for HTTPS, secure WebSockets, DTLS and the Crypto class. Your scripts keep the same API, and OpenSSL does the work underneath.",
     links: [
       linkTo("gh", "Test project", "openssl_tls_module_tests"),
@@ -373,7 +406,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/jwttool.webp",
     title: "JWT Tokens",
-    video: testRun("jwttool"),
+    videos: [testRun("jwttool")],
     description: "Create, sign, decode and verify JSON Web Tokens from GDScript, with HS256 and RS256 signing. Useful for game servers, account systems and anything that has to check who sent a request.",
     links: [
       linkTo("gh", "Test project", "jwttool_module_tests"),
@@ -381,7 +414,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/navimesh-export.webp",
     title: "Navmesh Export for Servers",
-    video: testRun("navimesh-export"),
+    videos: [testRun("navimesh-export")],
     description: "Export 2D and 3D navigation meshes from the editor as plain data, so a game server written in another language can path-find on the same mesh as the client.",
     links: [
       linkTo("gh", "Test project", "navimesh_export_module_tests"),
@@ -390,7 +423,7 @@ export const featuresList = {
   "Streaming Tools": [{
     img: "https://cdn.blazium.app/articles/obs-client-module/assets/obs_connect.jpg",
     title: "OBS Client",
-    video: testRun("obsclient"),
+    videos: [testRun("obsclient")],
     description: "Control OBS Studio directly from within Blazium projects. Switch scenes, start and stop recordings or streams, manage sources, and react to OBS events for tight integration between game logic and streaming production workflows.",
     links: [
       linkTo("news", "Read the article", "obs-client-module"),
@@ -399,7 +432,7 @@ export const featuresList = {
   }, {
     img: "https://cdn.blazium.app/articles/crowd-control-module/assets/cc_code2.jpg",
     title: "Crowd Control",
-    video: testRun("crowdcontrol"),
+    videos: [testRun("crowdcontrol")],
     description: "Native Crowd Control integration lets streamers allow viewers to trigger real-time in-game effects. Define custom effects with parameters, organize them into game packs, and handle HTTP plus WebSocket communication for interactive livestream experiences that engage audiences directly.",
     links: [
       linkTo("news", "Read the article", "crowd-control-module"),
@@ -408,7 +441,7 @@ export const featuresList = {
   }, {
     img: "https://cdn.blazium.app/articles/twitchapi-module/assets/twitch_code2.jpg",
     title: "Twitch API",
-    video: testRun("twitchapi"),
+    videos: [testRun("twitchapi")],
     description: "Complete native access to the Twitch Helix API enables authenticated requests for stream data, chat integration, follower and subscriber information, and more. Build overlays, reward systems, live-event triggers, and community features without external SDKs or complex HTTP wrappers.",
     links: [
       linkTo("news", "Read the article", "twitchapi-module"),
@@ -417,7 +450,7 @@ export const featuresList = {
   }, {
     img: "https://cdn.blazium.app/articles/kickapi-module/assets/kick_code2.jpg",
     title: "Kick API",
-    video: testRun("kickapi"),
+    videos: [testRun("kickapi")],
     description: "Native Kick API support brings modern streaming platform integration for chat, channel data, and interactive features. Expand audience reach beyond traditional platforms with first-class support for Kick’s growing ecosystem inside your Blazium projects.",
     links: [
       linkTo("news", "Read the article", "kickapi-module"),
@@ -427,7 +460,7 @@ export const featuresList = {
   "Platform SDKs": [{
     img: "https://cdn.blazium.app/articles/steam-module/assets/steam_code.jpg",
     title: "Steamworks Support",
-    video: testRun("steam"),
+    videos: [testRun("steam")],
     description: "First-Party Steam module provides achievements, stats, inventory, web API tickets, and backend authentication after the previous GodotSteam removal. Integrate Steam features natively for PC releases with the pieces most games need from day one without external dependencies.",
     links: [
       linkTo("news", "Read the article", "steam-module"),
@@ -436,7 +469,7 @@ export const featuresList = {
   }, {
     img: "https://cdn.blazium.app/articles/discord-social-sdk-module/assets/discord_code2.jpg",
     title: "Discord Integration",
-    video: testRun("discord"),
+    videos: [testRun("discord")],
     description: "Native Discord Social SDK and Embedded App support enable rich presence, social features, and publishing games as Discord Activities. The DiscordEmbeddedAppClient node handles environment detection and seamless service integration for effortless Discord deployment.",
     links: [
       linkTo("news", "Read the article", "discord-social-sdk-module"),
@@ -445,14 +478,16 @@ export const featuresList = {
   }, {
     img: "https://cdn.blazium.app/articles/gdk-module/assets/gdk.jpg",
     title: "Microsoft GDK",
+    videos: [testRun("xbox", { failing: true })],
     description: "Full Microsoft Game Development Kit integration includes Xbox Services (XSAPI) for achievements, presence, leaderboards, and multiplayer, plus dedicated Xbox export tooling, MicrosoftGame.config packaging, and editor plugins for shipping PC and Xbox titles from Blazium.",
     links: [
       linkTo("news", "Read the article", "gdk-module"),
       linkTo("gh", "GDK module tests", "xbox_module_tests"),
     ],
   }, {
-    img: "",
+    img: "/images/features/modules/blazium-games.webp",
     title: "Blazium Games SDK",
+    videos: [testRun("blazium-games", { failing: true })],
     description: "Connects your game to the Blazium Games platform: player sign-in, lobbies, chat, stats, achievements and item transfers. The same singleton works in the editor, in exported builds and inside the Blazium Games launcher.",
     links: [
       linkTo("gh", "Test project", "blazium_games_module_tests"),
@@ -461,7 +496,7 @@ export const featuresList = {
   "Analytics Systems": [{
     img: "/images/features/modules/crash-reporter.webp",
     title: "Crash Reporting",
-    video: testRun("crash-reporter"),
+    videos: [testRun("crash-reporter")],
     description: "Native CrashReporter singleton uses Breakpad to generate minidumps on crashes, with support for in-engine HTTP upload, sidecar reporter launch, pending report management, and consent-aware workflows. Identity is shared with Analytics, and upload modes include Disabled, In-Engine, Sidecar, or Both for flexible production crash handling.",
     links: [
       linkTo("gh", "Crash Reporter module tests", "crash_reporter_module_tests"),
@@ -469,7 +504,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/analytics.webp",
     title: "General Analytics",
-    video: testRun("analytics"),
+    videos: [testRun("analytics")],
     description: "Opt-in Analytics singleton queues JSON events with automatic editor or game context and optionally POSTs them to a configurable ingest endpoint. Supports consent management, anonymous or identified modes, user identification, custom properties, session tracking, and on-disk queuing with flush signals for reliable telemetry collection.",
     links: [
       linkTo("gh", "Analytics module tests", "analytics_module_tests"),
@@ -482,7 +517,7 @@ export const featuresList = {
   "Security": [{
     img: "/images/features/modules/anticheat.webp",
     title: "Anticheat",
-    video: testRun("anticheat"),
+    videos: [testRun("anticheat")],
     description: "Loads signed anticheat runtimes shipped next to your game, carries their packets over your own netcode, and gives your server an ops channel for warnings, mutes, spectating and kicks.",
     links: [
       linkTo("gh", "Test project", "anticheat_module_tests"),
@@ -490,7 +525,7 @@ export const featuresList = {
   }, {
     img: "/images/features/modules/obfuscation.webp",
     title: "Build Watermarking",
-    video: testRun("obfuscation"),
+    videos: [testRun("obfuscation")],
     description: "Marks your exported builds with an identity and a copyright claim, and scans a file later to find that evidence. Useful when a game is leaked or re-uploaded under someone else's name.",
     links: [
       linkTo("gh", "Test project", "obfuscation_module_tests"),

@@ -52,7 +52,7 @@ export type LocalizedFeatureGroup = {
   features: {
     id: string;
     img: string;
-    video?: FeatureVideo;
+    videos?: readonly FeatureVideo[];
     title: string;
     description: string;
     links?: { url: string; label: string }[];
@@ -82,7 +82,7 @@ export function localizeFeatures(locale: Locale): LocalizedFeatureGroup[] {
         return {
           id: featureSlug(feature.title),
           img: feature.img,
-          ...("video" in feature ? { video: feature.video } : {}),
+          ...("videos" in feature ? { videos: feature.videos } : {}),
           title: translated?.title ?? feature.title,
           description: translated?.description ?? feature.description,
           ...(links ? { links } : {}),

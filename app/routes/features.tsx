@@ -8,6 +8,11 @@ import { publicAsset } from "~/lib/publicAsset";
 import { localizeFeatures } from "~/i18n/features";
 import { useI18n } from "~/i18n/use-i18n";
 
+function posterFor(img: string | undefined): string | undefined {
+  if (!img) return undefined;
+  return img.startsWith("/") ? publicAsset(img) : img;
+}
+
 const VIDEO_CATALOG = "https://github.com/blazium-games/blazium-assets/tree/main/Marketing/Videos";
 
 export async function markdown() {
@@ -21,7 +26,7 @@ ${Object.entries(featuresList).map(([title, features]) =>
 
 ${features.map(feature =>
 `### ${feature.title}
-${feature.img && `\n![](${feature.img})\n`}${"video" in feature ? `\n[${feature.video.kind === "test" ? "Watch the test run" : "Watch the tour"}](${feature.video.src})\n` : ""}
+${feature.img && `\n![](${feature.img})\n`}${"videos" in feature ? `\n${feature.videos.map(v => `- [${v.kind === "test" ? `Watch the ${v.name ? `${v.name} ` : ""}test run${v.failing ? " (some checks failed)" : ""}` : "Watch the tour"}](${v.src})`).join("\n")}\n` : ""}
 ${feature.description}${"links" in feature ? `\n${feature.links.map(link => `- [${link.label}](${link.url})`).join("\n")}` : ""}
 `
 ).join("\n")}
@@ -34,7 +39,7 @@ ${feature.description}${"links" in feature ? `\n${feature.links.map(link => `- [
 export default ({ }: Route.ComponentProps) => {
   const { m, p, lp, locale } = useI18n();
   const groups = localizeFeatures(locale);
-  const videoCount = groups.reduce((n, g) => n + g.features.filter(f => f.video).length, 0);
+  const videoCount = groups.reduce((n, g) => n + g.features.reduce((k, f) => k + (f.videos?.length ?? 0), 0), 0);
   return <>
     <MetaTags
       title={m.featuresPage.title}
@@ -89,18 +94,23 @@ export default ({ }: Route.ComponentProps) => {
             {group.features.map(feature => (
               <article key={feature.id} id={feature.id}>
                 <h3>{feature.title}</h3>
-                {feature.video ?
-                  <figure>
-                    <video
-                      src={feature.video.src.startsWith("/") ? publicAsset(feature.video.src) : feature.video.src}
-                      poster={feature.img ? (feature.img.startsWith("/") ? publicAsset(feature.img) : feature.img) : undefined}
-                      controls
-                      playsInline
-                      preload="none"
-                      aria-label={feature.title}
-                    />
-                    <figcaption>{feature.video.kind === "test" ? m.featuresPage.testRunCaption : m.featuresPage.tourCaption}</figcaption>
-                  </figure>
+                {feature.videos ?
+                  feature.videos.map((video, index) =>
+                    <figure key={video.src}>
+                      <video
+                        src={video.src.startsWith("/") ? publicAsset(video.src) : video.src}
+                        poster={posterFor(video.poster ?? (index === 0 ? feature.img : undefined))}
+                        controls
+                        playsInline
+                        preload="none"
+                        aria-label={video.name ? `${feature.title}: ${video.name}` : feature.title}
+                      />
+                      <figcaption>
+                        {video.name && <strong>{video.name}: </strong>}
+                        {video.kind === "tour" ? m.featuresPage.tourCaption : video.failing ? m.featuresPage.testRunFailingCaption : m.featuresPage.testRunCaption}
+                      </figcaption>
+                    </figure>
+                  )
                 : feature.img &&
                   <img src={feature.img.startsWith("/") ? publicAsset(feature.img) : feature.img} alt={feature.title} loading="lazy" />
                 }

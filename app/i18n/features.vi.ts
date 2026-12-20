@@ -259,6 +259,18 @@ export const features = {
     title: "Màn chơi DDDBrowser",
     description: "Dựng màn chơi cho DDDBrowser bằng các node cho điểm xuất hiện, cổng, vùng, mô hình, chữ, hình ảnh, âm thanh và script Luau. Trình xuất kiểm tra scene rồi ghi scene.json kèm mesh OBJ và tài nguyên, và một máy chủ xem trước cục bộ phục vụ kết quả để bạn thử ngay trong trình duyệt.",
   },
+  "ENet over WebRTC": {
+    title: "ENet qua WebRTC",
+    description: "Truyền lưu lượng multiplayer của ENet qua kênh dữ liệu WebRTC trong một phiên lobby Blazium. Một client tín hiệu kết nối người chơi qua máy chủ blazium-signal, và blazium-turn là máy chủ chuyển tiếp đi kèm.",
+  },
+  "Town SDK": {
+    title: "Town SDK",
+    description: "Một client kết nối game của bạn với TownServer qua ENet. Bộ kiểm thử bao gồm đăng nhập, di chuyển giữa các vùng, chiến đấu, lệnh quản trị và kết nối lại sau khi rớt mạng.",
+  },
+  "Warcry Voice Chat": {
+    title: "Chat thoại Warcry",
+    description: "Một client chat thoại Opus giao tiếp với máy chủ Warcry qua ENet. Nó xử lý đăng nhập, vào và rời kênh, tắt mic, tắt tiếng, nhấn để nói, âm lượng và cập nhật trực tiếp khi có người vào hoặc rời đi. Nó tự thiết lập các bus âm thanh để thu và phát.",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -292,9 +304,10 @@ export const featureLinkLabels = {
   "Crash Reporter module tests": "Kiểm thử mô-đun báo cáo sự cố",
   "Analytics module tests": "Kiểm thử mô-đun phân tích",
   "Test project": "Dự án kiểm thử",
-  "Live wallpaper test run": "Kiểm thử hình nền động",
-  "Autorun test run": "Kiểm thử autorun",
   "Learn more": "Tìm hiểu thêm",
   "Multi-user editor module tests": "Kiểm thử module nhiều người",
   "DDDBrowser module tests": "Kiểm thử module DDDBrowser",
+  "ENet over WebRTC module tests": "Kiểm thử module ENet qua WebRTC",
+  "Town SDK module tests": "Kiểm thử module Town SDK",
+  "Warcry module tests": "Kiểm thử module Warcry",
 } as const satisfies Record<FeatureLinkLabel, string>;

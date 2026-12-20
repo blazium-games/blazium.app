@@ -259,6 +259,18 @@ export const features = {
     title: "DDDBrowser 레벨",
     description: "스폰, 포털, 볼륨, 모델, 텍스트, 이미지, 오디오, Luau 스크립트용 노드로 DDDBrowser 레벨을 만듭니다. 익스포터가 씬을 검사해 OBJ 메시와 에셋을 담은 scene.json을 쓰고, 로컬 미리보기 서버가 결과를 제공해 브라우저에서 바로 해 볼 수 있습니다.",
   },
+  "ENet over WebRTC": {
+    title: "WebRTC 기반 ENet",
+    description: "Blazium 로비 세션 안에서 ENet 멀티플레이어 트래픽을 WebRTC 데이터 채널로 보냅니다. 시그널링 클라이언트가 blazium-signal 서버를 통해 플레이어를 연결하고, blazium-turn이 함께 쓰는 릴레이 서버입니다.",
+  },
+  "Town SDK": {
+    title: "Town SDK",
+    description: "ENet으로 게임을 TownServer에 연결하는 클라이언트입니다. 테스트는 로그인, 지역 간 이동, 전투, 관리자 명령, 연결이 끊긴 뒤 재접속을 다룹니다.",
+  },
+  "Warcry Voice Chat": {
+    title: "Warcry 음성 채팅",
+    description: "ENet으로 Warcry 서버와 통신하는 Opus 음성 채팅 클라이언트입니다. 로그인, 채널 입장과 퇴장, 음소거, 헤드셋 음소거, 눌러서 말하기, 볼륨, 누가 들어오거나 나갈 때의 실시간 업데이트를 처리하고, 녹음과 재생용 오디오 버스도 알아서 설정합니다.",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -292,9 +304,10 @@ export const featureLinkLabels = {
   "Crash Reporter module tests": "크래시 리포터 모듈 테스트",
   "Analytics module tests": "분석 모듈 테스트",
   "Test project": "테스트 프로젝트",
-  "Live wallpaper test run": "라이브 배경화면 테스트",
-  "Autorun test run": "자동 실행 테스트",
   "Learn more": "자세히 보기",
   "Multi-user editor module tests": "다중 사용자 모듈 테스트",
   "DDDBrowser module tests": "DDDBrowser 모듈 테스트",
+  "ENet over WebRTC module tests": "WebRTC 기반 ENet 모듈 테스트",
+  "Town SDK module tests": "Town SDK 모듈 테스트",
+  "Warcry module tests": "Warcry 모듈 테스트",
 } as const satisfies Record<FeatureLinkLabel, string>;

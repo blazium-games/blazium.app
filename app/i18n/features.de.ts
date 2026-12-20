@@ -259,6 +259,18 @@ export const features = {
     title: "DDDBrowser-Level",
     description: "Baue Level für DDDBrowser mit Nodes für Spawns, Portale, Volumen, Modelle, Text, Bilder, Audio und Luau-Skripte. Der Exporter prüft die Szene und schreibt scene.json mit OBJ-Meshes und Assets, und ein lokaler Vorschau-Server liefert das Ergebnis aus, damit du es im Browser ausprobieren kannst.",
   },
+  "ENet over WebRTC": {
+    title: "ENet über WebRTC",
+    description: "Leite ENet-Multiplayer-Verkehr über WebRTC-Datenkanäle innerhalb einer Blazium-Lobby-Sitzung. Ein Signalisierungs-Client verbindet die Spieler über den Server blazium-signal, und blazium-turn ist der zugehörige Relay-Server.",
+  },
+  "Town SDK": {
+    title: "Town SDK",
+    description: "Ein Client, der dein Spiel über ENet mit einem TownServer verbindet. Die Testsuite deckt Anmeldung, Wechsel zwischen Regionen, Kämpfe, Admin-Befehle und das erneute Verbinden nach einem Verbindungsabbruch ab.",
+  },
+  "Warcry Voice Chat": {
+    title: "Warcry-Sprachchat",
+    description: "Ein Opus-Sprachchat-Client, der über ENet mit einem Warcry-Server spricht. Er übernimmt Anmeldung, Betreten und Verlassen von Kanälen, Stummschalten, Taubschalten und Push-to-Talk, eine Lautstärkeregelung und Live-Updates, wenn Leute kommen oder gehen. Die Audio-Busse für Aufnahme und Wiedergabe richtet er selbst ein.",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -292,9 +304,10 @@ export const featureLinkLabels = {
   "Crash Reporter module tests": "Tests für das Crash-Reporter-Modul",
   "Analytics module tests": "Tests für das Analytics-Modul",
   "Test project": "Testprojekt",
-  "Live wallpaper test run": "Testlauf Live-Hintergrund",
-  "Autorun test run": "Testlauf Autorun",
   "Learn more": "Mehr erfahren",
   "Multi-user editor module tests": "Tests für das Multi-User-Modul",
   "DDDBrowser module tests": "Tests für das DDDBrowser-Modul",
+  "ENet over WebRTC module tests": "Tests für das ENet-über-WebRTC-Modul",
+  "Town SDK module tests": "Tests für das Town-SDK-Modul",
+  "Warcry module tests": "Tests für das Warcry-Modul",
 } as const satisfies Record<FeatureLinkLabel, string>;

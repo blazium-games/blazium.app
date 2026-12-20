@@ -259,6 +259,18 @@ export const features = {
     title: "Mga level ng DDDBrowser",
     description: "Gumawa ng mga level para sa DDDBrowser gamit ang mga node para sa spawn, portal, volume, model, text, larawan, audio at Luau script. Sinusuri ng exporter ang scene at isinusulat ang scene.json kasama ang mga OBJ mesh at asset, at may lokal na preview server para masubukan mo ito sa browser.",
   },
+  "ENet over WebRTC": {
+    title: "ENet sa WebRTC",
+    description: "Ipadaan ang multiplayer traffic ng ENet sa mga WebRTC data channel sa loob ng isang Blazium lobby session. Ikinokonekta ng signalling client ang mga player sa pamamagitan ng blazium-signal server, at ang blazium-turn ang kasamang relay server.",
+  },
+  "Town SDK": {
+    title: "Town SDK",
+    description: "Isang client na nagkokonekta ng iyong laro sa isang TownServer gamit ang ENet. Saklaw ng mga test ang pag-sign in, paglipat sa pagitan ng mga region, mga laban, mga admin command at muling pagkonekta pagkatapos maputol ang koneksyon.",
+  },
+  "Warcry Voice Chat": {
+    title: "Warcry voice chat",
+    description: "Isang Opus voice chat client na nakikipag-usap sa isang Warcry server gamit ang ENet. Hinahawakan nito ang pag-sign in, pagpasok at pag-alis sa mga channel, mute, deafen at push-to-talk, volume, at live na update kapag may pumapasok o umaalis. Ito na rin ang nagse-set up ng mga audio bus para sa pag-record at pag-play.",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -292,9 +304,10 @@ export const featureLinkLabels = {
   "Crash Reporter module tests": "Mga test ng module ng Crash Reporter",
   "Analytics module tests": "Mga test ng module ng Analytics",
   "Test project": "Test project",
-  "Live wallpaper test run": "Test run ng live wallpaper",
-  "Autorun test run": "Test run ng autorun",
   "Learn more": "Alamin pa",
   "Multi-user editor module tests": "Mga test ng multi-user module",
   "DDDBrowser module tests": "Mga test ng DDDBrowser module",
+  "ENet over WebRTC module tests": "Mga test ng ENet over WebRTC module",
+  "Town SDK module tests": "Mga test ng Town SDK module",
+  "Warcry module tests": "Mga test ng Warcry module",
 } as const satisfies Record<FeatureLinkLabel, string>;

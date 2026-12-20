@@ -259,6 +259,18 @@ export const features = {
     title: "DDDBrowser 关卡",
     description: "用出生点、传送门、区域、模型、文字、图片、音频和 Luau 脚本节点为 DDDBrowser 制作关卡。导出器会检查场景，写出包含 OBJ 网格和资源的 scene.json，本地预览服务器会提供结果，方便在浏览器里试玩。",
   },
+  "ENet over WebRTC": {
+    title: "基于 WebRTC 的 ENet",
+    description: "在 Blazium 大厅会话中通过 WebRTC 数据通道传输 ENet 多人游戏流量。信令客户端通过 blazium-signal 服务器连接玩家，blazium-turn 是配套的中继服务器。",
+  },
+  "Town SDK": {
+    title: "Town SDK",
+    description: "通过 ENet 把游戏连接到 TownServer 的客户端。测试覆盖登录、在区域间移动、战斗、管理命令以及断线后重连。",
+  },
+  "Warcry Voice Chat": {
+    title: "Warcry 语音聊天",
+    description: "通过 ENet 与 Warcry 服务器通信的 Opus 语音聊天客户端。它处理登录、加入和离开频道、静音、闭听和按键说话、音量，以及有人加入或离开时的实时更新，还会自动设置录音和播放用的音频总线。",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -292,9 +304,10 @@ export const featureLinkLabels = {
   "Crash Reporter module tests": "崩溃报告模块测试",
   "Analytics module tests": "数据分析模块测试",
   "Test project": "测试项目",
-  "Live wallpaper test run": "动态壁纸测试",
-  "Autorun test run": "自动运行测试",
   "Learn more": "了解更多",
   "Multi-user editor module tests": "多人编辑模块测试",
   "DDDBrowser module tests": "DDDBrowser 模块测试",
+  "ENet over WebRTC module tests": "基于 WebRTC 的 ENet 模块测试",
+  "Town SDK module tests": "Town SDK 模块测试",
+  "Warcry module tests": "Warcry 模块测试",
 } as const satisfies Record<FeatureLinkLabel, string>;

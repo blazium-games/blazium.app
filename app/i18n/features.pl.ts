@@ -259,6 +259,18 @@ export const features = {
     title: "Poziomy DDDBrowser",
     description: "Twórz poziomy dla DDDBrowser z węzłami dla punktów startu, portali, obszarów, modeli, tekstu, obrazów, dźwięku i skryptów Luau. Eksporter sprawdza scenę i zapisuje scene.json z siatkami OBJ i zasobami, a lokalny serwer podglądu udostępnia wynik, by wypróbować go w przeglądarce.",
   },
+  "ENet over WebRTC": {
+    title: "ENet przez WebRTC",
+    description: "Przesyłaj ruch multiplayer ENet kanałami danych WebRTC w ramach sesji lobby Blazium. Klient sygnalizacyjny łączy graczy przez serwer blazium-signal, a blazium-turn to towarzyszący mu serwer przekaźnikowy.",
+  },
+  "Town SDK": {
+    title: "Town SDK",
+    description: "Klient, który łączy grę z TownServerem przez ENet. Testy obejmują logowanie, przechodzenie między regionami, walki, polecenia administratora i ponowne łączenie po zerwaniu połączenia.",
+  },
+  "Warcry Voice Chat": {
+    title: "Czat głosowy Warcry",
+    description: "Klient czatu głosowego Opus, który komunikuje się z serwerem Warcry przez ENet. Obsługuje logowanie, wchodzenie i wychodzenie z kanałów, wyciszanie, ogłuszanie i push-to-talk, głośność oraz bieżące informacje, gdy ktoś dołącza lub wychodzi. Sam konfiguruje magistrale audio do nagrywania i odtwarzania.",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -292,9 +304,10 @@ export const featureLinkLabels = {
   "Crash Reporter module tests": "Testy modułu raportowania awarii",
   "Analytics module tests": "Testy modułu analityki",
   "Test project": "Projekt testowy",
-  "Live wallpaper test run": "Test animowanej tapety",
-  "Autorun test run": "Test autorun",
   "Learn more": "Dowiedz się więcej",
   "Multi-user editor module tests": "Testy modułu wspólnej edycji",
   "DDDBrowser module tests": "Testy modułu DDDBrowser",
+  "ENet over WebRTC module tests": "Testy modułu ENet przez WebRTC",
+  "Town SDK module tests": "Testy modułu Town SDK",
+  "Warcry module tests": "Testy modułu Warcry",
 } as const satisfies Record<FeatureLinkLabel, string>;

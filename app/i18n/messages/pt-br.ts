@@ -57,9 +57,10 @@ export const ptBr = {
   featuresPage: {
     title: "Recursos",
     description: "De jogos a aplicativos, o Blazium Engine oferece tudo o que você precisa para começar, lançar, crescer e se destacar.",
-    videosNote: "{count} dos recursos abaixo têm uma gravação: um teste real do módulo no Blazium 0.9.83 ou um tour pela ferramenta.",
+    videosNote: "Os recursos abaixo têm {count} gravações: um teste real no Blazium 0.9.83 de cada módulo e tours pelas ferramentas.",
     videosLink: "Ver todos os vídeos",
     testRunCaption: "Teste real no Blazium 0.9.83",
+    testRunFailingCaption: "Teste real no Blazium 0.9.83. Algumas verificações falharam ou não terminaram.",
     tourCaption: "Tour gravado",
   },
   download: {
