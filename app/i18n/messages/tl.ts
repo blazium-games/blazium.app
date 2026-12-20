@@ -94,6 +94,9 @@ export const tl = {
     hubScreenshot: "Screenshot ng Blazium Hub",
     cliScreenshot: "Screenshot ng Blazium CLI",
     standaloneEditor: "Editor na nakapag-iisa",
+    verifyTitle: "I-verify ang download mo",
+    verifyBody: "Ang mga Windows editor ay naka-code-sign ng Divine Games, at ang mga macOS editor ay naka-sign at notarized ng Apple. Ihambing ang hash ng file sa nasa ibaba, o sa checksum.txt na naglilista ng bawat file sa release na ito.",
+    allChecksums: "Lahat ng checksum (checksum.txt)",
   },
   news: {
     title: "Balita",

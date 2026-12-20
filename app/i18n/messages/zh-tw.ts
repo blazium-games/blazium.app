@@ -94,6 +94,9 @@ export const zhTw = {
     hubScreenshot: "Blazium Hub 的螢幕截圖",
     cliScreenshot: "Blazium CLI 的螢幕截圖",
     standaloneEditor: "獨立版編輯器",
+    verifyTitle: "驗證你的下載",
+    verifyBody: "Windows 編輯器由 Divine Games 進行程式碼簽署，macOS 編輯器已簽署並經過 Apple 公證。請將檔案的雜湊值與下方的值，或與列出此版本所有檔案的 checksum.txt 進行比對。",
+    allChecksums: "所有校驗碼 (checksum.txt)",
   },
   news: {
     title: "新聞",
