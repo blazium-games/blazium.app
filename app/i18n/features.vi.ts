@@ -18,6 +18,8 @@ export const featureCategories = {
   "Streaming Tools": "Công cụ phát trực tiếp",
   "Platform SDKs": "SDK nền tảng",
   "Analytics Systems": "Hệ thống phân tích",
+  "AI in Games": "AI trong trò chơi",
+  "Security": "Bảo mật",
 } as const satisfies Record<FeatureCategory, string>;
 
 export const features = {
@@ -165,6 +167,82 @@ export const features = {
     title: "Tích hợp POGR",
     description: "Nút POGRClient tích hợp sẵn giúp việc tích hợp với nền tảng phân tích POGR trở nên đơn giản. Bạn có thể gửi sự kiện và nhận các nhận định một cách hiệu quả về mức độ gắn bó của người chơi, về khả năng giữ chân, và cho các quyết định thiết kế dựa trên dữ liệu, chỉ với rất ít bước chuẩn bị.",
   },
+  "Agent Client Protocol": {
+    title: "Agent Client Protocol",
+    description: "Mô-đun JustAACP chạy các tác tử lập trình AI như Claude Code ngay trong trình chỉnh sửa qua Agent Client Protocol. Tác tử thấy dự án của bạn, đề xuất thay đổi để bạn xem lại và hỏi trước khi đụng vào tệp.",
+  },
+  "ColdStorage Version Control": {
+    title: "Quản lý phiên bản ColdStorage",
+    description: "Một nhà cung cấp quản lý phiên bản cho bảng VCS của trình chỉnh sửa, dựa trên ColdStorage. Staging, commit, diff, lịch sử, nhánh và remote đều dùng được trong Blazium, và nhà cung cấp vẫn phản hồi khi máy chủ ngoại tuyến.",
+  },
+  "TrenchBroom Levels": {
+    title: "Màn chơi từ TrenchBroom",
+    description: "Dựng màn chơi trong TrenchBroom, J.A.C.K. hoặc NetRadiant Custom rồi đưa vào Blazium. Mô-đun tạo định nghĩa thực thể FGD và cấu hình trò chơi từ dự án của bạn, đồng thời đọc tệp .map, bảng màu và texture WAD.",
+  },
+  "AI Context": {
+    title: "Ngữ cảnh AI",
+    description: "Mỗi lượt, dựng prompt cho AI trong game từ system prompt, trạng thái game hiện tại, ký ức của nhân vật và cuộc trò chuyện gần đây, cắt gọn theo ngân sách token bạn đặt. Có thể ghi mọi lượt trao đổi ra JSONL để xem lại hoặc huấn luyện.",
+  },
+  "AI Controller": {
+    title: "Bộ điều khiển AI",
+    description: "Cho phép người chơi AI hành động trong game qua các hành động bạn khai báo bằng JSON schema. Mô-đun kiểm tra từng lựa chọn trước khi code của bạn thực thi, hỗ trợ Neuro Game API qua WebSocket và có backend ngẫu nhiên để kiểm thử.",
+  },
+  "Local Language Models": {
+    title: "Mô hình ngôn ngữ cục bộ",
+    description: "Chạy mô hình ngôn ngữ GGUF trên máy của người chơi bằng llama.cpp, không cần máy chủ hay khóa API. Sinh văn bản, giữ một phiên trò chuyện hoặc chuyển văn bản thành embedding để tìm kiếm. Một plugin xuất bản sẽ đóng gói runtime cùng game.",
+  },
+  "Speech Recognition and Voice": {
+    title: "Nhận dạng và tổng hợp giọng nói",
+    description: "Chuyển giọng nói thành văn bản, văn bản thành giọng nói và phát hiện hoạt động giọng nói trên thiết bị của người chơi, qua sherpa-onnx. Hỗ trợ mô hình Whisper, transducer và SenseVoice để nhận dạng, và Silero để biết khi nào có người nói.",
+  },
+  "JSON, JSONC and JSONL": {
+    title: "JSON, JSONC và JSONL",
+    description: "JSONFile tải và lưu JSON thường, JSON có chú thích và JSON Lines, chọn chế độ theo phần mở rộng của tệp, đồng thời kiểm tra, định dạng và truy vấn dữ liệu. Trình soạn script tô màu cả ba định dạng.",
+  },
+  "Big Numbers": {
+    title: "Số lớn",
+    description: "BlaziumBigNum lưu các số vượt xa phạm vi của float, với phép tính, so sánh và định dạng khoa học như 1.5e300. Dành cho game idle và incremental, nơi các con số không ngừng tăng.",
+  },
+  "OpenSSL TLS": {
+    title: "OpenSSL TLS",
+    description: "Dùng OpenSSL thay cho mbedTLS cho HTTPS, WebSocket bảo mật, DTLS và lớp Crypto. Script của bạn giữ nguyên API, còn OpenSSL làm việc bên dưới.",
+  },
+  "JWT Tokens": {
+    title: "Token JWT",
+    description: "Tạo, ký, giải mã và xác minh JSON Web Token từ GDScript, với chữ ký HS256 và RS256. Hữu ích cho máy chủ game, hệ thống tài khoản và mọi thứ cần kiểm tra ai đã gửi yêu cầu.",
+  },
+  "Navmesh Export for Servers": {
+    title: "Xuất navmesh cho máy chủ",
+    description: "Xuất lưới điều hướng 2D và 3D từ trình chỉnh sửa thành dữ liệu đơn giản, để máy chủ game viết bằng ngôn ngữ khác tìm đường trên cùng lưới với client.",
+  },
+  "Screensaver, Wallpaper and Autorun": {
+    title: "Trình bảo vệ màn hình, hình nền và autorun",
+    description: "Ba đích xuất cho Windows: trình bảo vệ màn hình .scr kèm cảnh cài đặt và mở khóa, hình nền động chạy phía sau biểu tượng desktop, và tệp autorun.inf cho đĩa và USB.",
+  },
+  "Interactive DVD": {
+    title: "DVD tương tác",
+    description: "Thiết kế menu, nút và chương DVD dưới dạng cảnh và xuất ảnh DVD-Video mà đầu đĩa có thể phát. Thử điều hướng trong trình chỉnh sửa trước khi ghi đĩa.",
+  },
+  "Web Game Portals": {
+    title: "Cổng game web",
+    description: "Một API GDScript cho SDK của Poki, CrazyGames, GameDistribution, Newgrounds, YouTube, TikTok, Telegram, WeChat và các cổng khác: quảng cáo, sự kiện gameplay và trạng thái cổng. Các lệnh gọi an toàn khi không ở trên cổng, nên kiểm thử trên máy tính không cần code riêng.",
+  },
+  "Discord Activities and YouTube Playables": {
+    title: "Discord Activities và YouTube Playables",
+    description: "Đích xuất và liên kết SDK cho game chạy trong Discord dưới dạng Activity hoặc trên YouTube dưới dạng Playable, gồm cả các lệnh tạm dừng và tiếp tục, dữ liệu lưu, điểm số và ngôn ngữ mà mỗi nền tảng yêu cầu.",
+  },
+  "Blazium Games SDK": {
+    title: "SDK Blazium Games",
+    description: "Kết nối game với nền tảng Blazium Games: đăng nhập người chơi, sảnh chờ, trò chuyện, chỉ số, thành tựu và chuyển vật phẩm. Cùng một singleton chạy trong trình chỉnh sửa, trong bản build đã xuất và trong launcher Blazium Games.",
+  },
+  "Anticheat": {
+    title: "Chống gian lận",
+    description: "Nạp các runtime chống gian lận đã ký đi kèm game, chuyển gói tin của chúng qua mã mạng của chính bạn và cho máy chủ một kênh vận hành để cảnh cáo, tắt tiếng, theo dõi và đuổi người chơi.",
+  },
+  "Build Watermarking": {
+    title: "Đánh dấu bản build",
+    description: "Đánh dấu bản build đã xuất bằng danh tính và tuyên bố bản quyền, rồi sau này quét tệp để tìm lại bằng chứng đó. Hữu ích khi game bị rò rỉ hoặc bị đăng lại dưới tên người khác.",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -197,4 +275,6 @@ export const featureLinkLabels = {
   "GDK module tests": "Kiểm thử mô-đun GDK",
   "Crash Reporter module tests": "Kiểm thử mô-đun báo cáo sự cố",
   "Analytics module tests": "Kiểm thử mô-đun phân tích",
+  "Watch the test run": "Xem lượt chạy kiểm thử",
+  "Test project": "Dự án kiểm thử",
 } as const satisfies Record<FeatureLinkLabel, string>;

@@ -18,6 +18,8 @@ export const featureCategories = {
   "Streaming Tools": "配信ツール",
   "Platform SDKs": "プラットフォーム SDK",
   "Analytics Systems": "アナリティクス",
+  "AI in Games": "ゲームの AI",
+  "Security": "セキュリティ",
 } as const satisfies Record<FeatureCategory, string>;
 
 export const features = {
@@ -165,6 +167,82 @@ export const features = {
     title: "POGR 連携",
     description: "ネイティブの POGRClient ノードが、POGR のアナリティクス基盤との連携を簡単にします。少ない準備でイベントを送り、プレイヤーの参加や継続の分析、データに基づく設計判断に使える知見を受け取れます。",
   },
+  "Agent Client Protocol": {
+    title: "Agent Client Protocol",
+    description: "JustAACP モジュールは、Claude Code などの AI コーディングエージェントを Agent Client Protocol でエディター内で動かします。エージェントはプロジェクトを読み、確認できる形で変更を提案し、ファイルに触れる前に許可を求めます。",
+  },
+  "ColdStorage Version Control": {
+    title: "ColdStorage バージョン管理",
+    description: "ColdStorage を使った、エディターの VCS パネル向けバージョン管理プロバイダーです。ステージ、コミット、差分、履歴、ブランチ、リモートを Blazium の中で扱え、サーバーがオフラインでも固まりません。",
+  },
+  "TrenchBroom Levels": {
+    title: "TrenchBroom のレベル",
+    description: "TrenchBroom、J.A.C.K.、NetRadiant Custom でレベルを作り、Blazium に取り込めます。プロジェクトから FGD エンティティ定義とゲーム設定を書き出し、.map ファイル、パレット、WAD テクスチャを読み込みます。",
+  },
+  "AI Context": {
+    title: "AI コンテキスト",
+    description: "システムプロンプト、現在のゲーム状態、キャラクターの記憶、直近の会話から、ゲーム内 AI 用のプロンプトを毎ターン組み立て、指定したトークン予算に収めます。やり取りを JSONL に記録して、確認や学習に使うこともできます。",
+  },
+  "AI Controller": {
+    title: "AI コントローラー",
+    description: "JSON スキーマで宣言したアクションを通じて、AI プレイヤーがゲームを操作できるようにします。選択はコードが実行する前に検証され、WebSocket で Neuro Game API を話し、テスト用のランダムなバックエンドも付いています。",
+  },
+  "Local Language Models": {
+    title: "ローカル言語モデル",
+    description: "llama.cpp で GGUF 言語モデルをプレイヤーのマシン上で動かします。サーバーも API キーも不要です。テキスト生成、チャットセッション、検索用の埋め込みに対応し、エクスポートプラグインがランタイムをゲームに同梱します。",
+  },
+  "Speech Recognition and Voice": {
+    title: "音声認識と音声合成",
+    description: "sherpa-onnx により、音声のテキスト化、テキストの読み上げ、発話検出をプレイヤーの端末上で行います。認識には Whisper、transducer、SenseVoice のモデル、発話検出には Silero を使えます。",
+  },
+  "JSON, JSONC and JSONL": {
+    title: "JSON、JSONC、JSONL",
+    description: "JSONFile は通常の JSON、コメント付き JSON、JSON Lines を読み書きし、拡張子でモードを選び、データの検証、整形、クエリもできます。スクリプトエディターは 3 つの形式すべてを色分けします。",
+  },
+  "Big Numbers": {
+    title: "巨大な数値",
+    description: "BlaziumBigNum は float の範囲をはるかに超える数値を扱い、四則演算、比較、1.5e300 のような指数表記に対応します。数値が増え続ける放置ゲームやインクリメンタルゲーム向けです。",
+  },
+  "OpenSSL TLS": {
+    title: "OpenSSL TLS",
+    description: "HTTPS、セキュア WebSocket、DTLS、Crypto クラスで mbedTLS の代わりに OpenSSL を使えます。スクリプトの API は変わらず、処理は OpenSSL が担います。",
+  },
+  "JWT Tokens": {
+    title: "JWT トークン",
+    description: "GDScript から JSON Web Token の作成、署名、デコード、検証ができます。署名は HS256 と RS256 に対応。ゲームサーバー、アカウント管理、リクエストの送信元を確かめる処理に役立ちます。",
+  },
+  "Navmesh Export for Servers": {
+    title: "サーバー向けナビメッシュ書き出し",
+    description: "エディターから 2D と 3D のナビゲーションメッシュを単純なデータとして書き出します。別の言語で書かれたゲームサーバーでも、クライアントと同じメッシュで経路探索できます。",
+  },
+  "Screensaver, Wallpaper and Autorun": {
+    title: "スクリーンセーバー、壁紙、自動実行",
+    description: "Windows 向けのエクスポート先が 3 つ。設定とロック解除のシーンを持つ .scr スクリーンセーバー、デスクトップアイコンの後ろで動くライブ壁紙、ディスクや USB メモリ用の autorun.inf です。",
+  },
+  "Interactive DVD": {
+    title: "インタラクティブ DVD",
+    description: "DVD のメニュー、ボタン、チャプターをシーンとして作り、家庭用プレーヤーで再生できる DVD-Video イメージを書き出します。ディスクに焼く前にエディターで操作を確認できます。",
+  },
+  "Web Game Portals": {
+    title: "Web ゲームポータル",
+    description: "Poki、CrazyGames、GameDistribution、Newgrounds、YouTube、TikTok、Telegram、WeChat などの SDK を 1 つの GDScript API で扱えます。広告、ゲームプレイイベント、ポータルの状態に対応。ポータル外では呼び出しが安全に何もしないので、デスクトップでのテストに特別なコードは不要です。",
+  },
+  "Discord Activities and YouTube Playables": {
+    title: "Discord Activities と YouTube Playables",
+    description: "Discord の Activity や YouTube の Playable として動くゲーム向けのエクスポート先と SDK バインディングです。一時停止と再開、セーブデータ、スコア、言語など、各プラットフォームが求める呼び出しを含みます。",
+  },
+  "Blazium Games SDK": {
+    title: "Blazium Games SDK",
+    description: "ゲームを Blazium Games プラットフォームにつなぎます。ログイン、ロビー、チャット、統計、実績、アイテムの受け渡しに対応。同じシングルトンがエディター、書き出したビルド、Blazium Games ランチャーの中で動きます。",
+  },
+  "Anticheat": {
+    title: "アンチチート",
+    description: "ゲームと一緒に配布する署名付きアンチチートランタイムを読み込み、そのパケットを自前のネットコードで運び、警告、ミュート、観戦、キックのための運用チャネルをサーバーに提供します。",
+  },
+  "Build Watermarking": {
+    title: "ビルドの透かし",
+    description: "書き出したビルドに身元と著作権の主張を埋め込み、あとでファイルをスキャンしてその証拠を見つけます。ゲームが流出したり、他人の名前で再アップロードされたりしたときに役立ちます。",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -197,4 +275,6 @@ export const featureLinkLabels = {
   "GDK module tests": "GDK モジュールのテスト",
   "Crash Reporter module tests": "クラッシュレポーターモジュールのテスト",
   "Analytics module tests": "アナリティクスモジュールのテスト",
+  "Watch the test run": "テスト実行を見る",
+  "Test project": "テストプロジェクト",
 } as const satisfies Record<FeatureLinkLabel, string>;

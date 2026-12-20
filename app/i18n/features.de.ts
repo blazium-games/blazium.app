@@ -18,6 +18,8 @@ export const featureCategories = {
   "Streaming Tools": "Streaming-Werkzeuge",
   "Platform SDKs": "Plattform-SDKs",
   "Analytics Systems": "Analytics-Systeme",
+  "AI in Games": "KI in Spielen",
+  "Security": "Sicherheit",
 } as const satisfies Record<FeatureCategory, string>;
 
 export const features = {
@@ -165,6 +167,82 @@ export const features = {
     title: "POGR-Integration",
     description: "Der native Node POGRClient vereinfacht die Anbindung an die Analyseplattform POGR. Sende Ereignisse und erhalte effizient Erkenntnisse zum Engagement der Spieler, zur Verbleibsanalyse und zu datenbasierten Entscheidungen im Spieldesign, bei minimalem Einrichtungsaufwand.",
   },
+  "Agent Client Protocol": {
+    title: "Agent Client Protocol",
+    description: "Das Modul JustAACP führt KI-Coding-Agenten wie Claude Code über das Agent Client Protocol direkt im Editor aus. Der Agent sieht dein Projekt, schlägt Änderungen vor, die du prüfen kannst, und fragt, bevor er Dateien anfasst.",
+  },
+  "ColdStorage Version Control": {
+    title: "ColdStorage-Versionsverwaltung",
+    description: "Ein Versionsverwaltungs-Anbieter für das VCS-Panel des Editors, gestützt auf ColdStorage. Stagen, Commits, Diffs, Verlauf, Branches und Remotes funktionieren direkt in Blazium, und der Anbieter reagiert auch dann, wenn der Server offline ist.",
+  },
+  "TrenchBroom Levels": {
+    title: "TrenchBroom-Level",
+    description: "Baue Level in TrenchBroom, J.A.C.K. oder NetRadiant Custom und hole sie nach Blazium. Das Modul erzeugt FGD-Entitätsdefinitionen und Spielkonfigurationen aus deinem Projekt und liest .map-Dateien, Paletten und WAD-Texturen.",
+  },
+  "AI Context": {
+    title: "KI-Kontext",
+    description: "Baut in jeder Runde den Prompt für eine Spiel-KI aus Systemprompt, aktuellem Spielzustand, den Erinnerungen der Figur und dem letzten Chat, gekürzt auf ein Token-Budget, das du festlegst. Jeder Austausch kann zur Prüfung oder fürs Training als JSONL protokolliert werden.",
+  },
+  "AI Controller": {
+    title: "KI-Controller",
+    description: "Lässt einen KI-Spieler über Aktionen handeln, die du mit JSON-Schemas festlegst. Das Modul prüft jede Wahl, bevor dein Code sie ausführt, spricht die Neuro Game API über WebSocket und bringt ein Zufalls-Backend zum Testen mit.",
+  },
+  "Local Language Models": {
+    title: "Lokale Sprachmodelle",
+    description: "Führt GGUF-Sprachmodelle über llama.cpp auf dem Rechner des Spielers aus, ohne Server und ohne API-Schlüssel. Erzeuge Text, führe eine Chat-Sitzung oder wandle Text in Embeddings für die Suche um. Ein Export-Plugin liefert die Laufzeit mit deinem Spiel aus.",
+  },
+  "Speech Recognition and Voice": {
+    title: "Spracherkennung und Sprachausgabe",
+    description: "Sprache zu Text, Text zu Sprache und Sprachaktivitätserkennung auf dem Gerät des Spielers, über sherpa-onnx. Unterstützt Whisper-, Transducer- und SenseVoice-Modelle für die Erkennung und Silero, um zu erkennen, wann jemand spricht.",
+  },
+  "JSON, JSONC and JSONL": {
+    title: "JSON, JSONC und JSONL",
+    description: "JSONFile lädt und speichert reines JSON, JSON mit Kommentaren und JSON Lines, wählt den Modus anhand der Dateiendung und kann die Daten validieren, formatieren und abfragen. Der Skripteditor hebt alle drei Formate hervor.",
+  },
+  "Big Numbers": {
+    title: "Große Zahlen",
+    description: "BlaziumBigNum speichert Zahlen weit über den Bereich eines Float hinaus, mit Arithmetik, Vergleichen und wissenschaftlicher Formatierung wie 1.5e300. Gemacht für Idle- und Incremental-Spiele, in denen Zahlen immer weiter wachsen.",
+  },
+  "OpenSSL TLS": {
+    title: "OpenSSL TLS",
+    description: "Nutze OpenSSL statt mbedTLS für HTTPS, sichere WebSockets, DTLS und die Klasse Crypto. Deine Skripte behalten dieselbe API, und OpenSSL erledigt die Arbeit darunter.",
+  },
+  "JWT Tokens": {
+    title: "JWT-Tokens",
+    description: "Erstelle, signiere, dekodiere und prüfe JSON Web Tokens aus GDScript, mit HS256- und RS256-Signaturen. Nützlich für Spielserver, Kontosysteme und alles, was prüfen muss, wer eine Anfrage geschickt hat.",
+  },
+  "Navmesh Export for Servers": {
+    title: "Navmesh-Export für Server",
+    description: "Exportiere 2D- und 3D-Navigationsnetze aus dem Editor als einfache Daten, damit ein Spielserver in einer anderen Sprache auf demselben Netz Wege findet wie der Client.",
+  },
+  "Screensaver, Wallpaper and Autorun": {
+    title: "Bildschirmschoner, Hintergrund und Autorun",
+    description: "Drei Windows-Exportziele: ein .scr-Bildschirmschoner mit Einstellungs- und Entsperrszenen, ein Live-Hintergrund, der hinter den Desktopsymbolen läuft, und eine autorun.inf für Discs und USB-Sticks.",
+  },
+  "Interactive DVD": {
+    title: "Interaktive DVD",
+    description: "Gestalte DVD-Menüs, Schaltflächen und Kapitel als Szenen und exportiere ein DVD-Video-Abbild, das DVD-Player abspielen können. Teste die Navigation im Editor, bevor du eine Disc brennst.",
+  },
+  "Web Game Portals": {
+    title: "Webspiel-Portale",
+    description: "Eine GDScript-API für die SDKs von Poki, CrazyGames, GameDistribution, Newgrounds, YouTube, TikTok, Telegram, WeChat und weiteren Webportalen: Werbung, Spielereignisse und Portalzustand. Aufrufe sind außerhalb des Portals sicher, Tests am Desktop brauchen also keinen Sondercode.",
+  },
+  "Discord Activities and YouTube Playables": {
+    title: "Discord Activities und YouTube Playables",
+    description: "Exportziele und SDK-Anbindungen für Spiele, die in Discord als Activity oder auf YouTube als Playable laufen, einschließlich der Aufrufe für Pause und Fortsetzen, Speicherdaten, Punktestand und Sprache, die jede Plattform erwartet.",
+  },
+  "Blazium Games SDK": {
+    title: "Blazium Games SDK",
+    description: "Verbindet dein Spiel mit der Plattform Blazium Games: Anmeldung, Lobbys, Chat, Statistiken, Erfolge und Gegenstandsübertragungen. Dasselbe Singleton funktioniert im Editor, in exportierten Builds und im Blazium-Games-Launcher.",
+  },
+  "Anticheat": {
+    title: "Anticheat",
+    description: "Lädt signierte Anticheat-Laufzeiten, die neben deinem Spiel ausgeliefert werden, transportiert ihre Pakete über deinen eigenen Netzcode und gibt deinem Server einen Ops-Kanal für Verwarnungen, Stummschaltungen, Zuschauen und Kicks.",
+  },
+  "Build Watermarking": {
+    title: "Wasserzeichen für Builds",
+    description: "Markiert deine exportierten Builds mit einer Identität und einem Urheberrechtsanspruch und durchsucht eine Datei später nach diesem Nachweis. Nützlich, wenn ein Spiel geleakt oder unter fremdem Namen erneut hochgeladen wird.",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -197,4 +275,6 @@ export const featureLinkLabels = {
   "GDK module tests": "Tests für das GDK-Modul",
   "Crash Reporter module tests": "Tests für das Crash-Reporter-Modul",
   "Analytics module tests": "Tests für das Analytics-Modul",
+  "Watch the test run": "Testlauf ansehen",
+  "Test project": "Testprojekt",
 } as const satisfies Record<FeatureLinkLabel, string>;
