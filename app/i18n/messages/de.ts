@@ -57,6 +57,10 @@ export const de = {
   featuresPage: {
     title: "Funktionen",
     description: "Von Spielen bis zu Anwendungen gibt dir Blazium Engine alles, was du brauchst, um zu starten, zu veröffentlichen, zu wachsen und aus der Menge herauszustechen.",
+    videosNote: "{count} der Funktionen unten haben eine Aufnahme: einen echten Modul-Testlauf auf Blazium 0.9.83 oder eine Tour durch das Werkzeug.",
+    videosLink: "Alle Videos ansehen",
+    testRunCaption: "Echter Testlauf auf Blazium 0.9.83",
+    tourCaption: "Aufgezeichnete Tour",
   },
   download: {
     pageTitle: "Blazium Engine herunterladen",

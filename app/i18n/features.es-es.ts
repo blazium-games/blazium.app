@@ -243,6 +243,22 @@ export const features = {
     title: "Marcado de compilaciones",
     description: "Marca tus compilaciones exportadas con una identidad y una reclamación de derechos de autor, y luego analiza un archivo para encontrar esa prueba. Útil cuando un juego se filtra o se vuelve a subir con el nombre de otra persona.",
   },
+  "Blazium Hub": {
+    title: "Blazium Hub",
+    description: "Blazium Hub es una aplicación de escritorio gratuita para Windows y Linux. Instala versiones del editor y cambia entre ellas, ten todos tus proyectos en una lista con la versión con la que se abren, empieza desde plantillas, lee las noticias del motor y publica en Blazium Games, con informes de fallos y tickets de errores en la misma ventana.",
+  },
+  "Multi-User Editing": {
+    title: "Edición multiusuario",
+    description: "Varias personas pueden editar el mismo proyecto a la vez, y unos cursores fantasma muestran dónde trabajan los demás. Cada persona entra como lector, editor o administrador, las sesiones pueden protegerse con contraseña y el acceso puede usar tokens JWT firmados. La prueba cubre los roles, la comprobación de tokens, iniciar y detener una sesión y el panel del editor.",
+  },
+  "Skills for AI Coding Assistants": {
+    title: "Skills para asistentes de código con IA",
+    description: "Blazium Skills enseña a Claude Code, Cursor, Codex y Grok a crear con Blazium: 113 skills probadas en 7 paquetes que usan las API que existen de verdad en la línea blazium_4.8, con un router que carga solo las pocas que necesita cada tarea. Blazium Subagents añade un estudio de juegos de 51 agentes. Gratis y con licencia MIT.",
+  },
+  "DDDBrowser Levels": {
+    title: "Niveles de DDDBrowser",
+    description: "Crea niveles para DDDBrowser con nodos para puntos de aparición, portales, volúmenes, modelos, textos, imágenes, audio y scripts de Luau. El exportador revisa la escena y genera scene.json con mallas OBJ y recursos, y un servidor de vista previa local sirve el resultado para probarlo en el navegador.",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -275,6 +291,10 @@ export const featureLinkLabels = {
   "GDK module tests": "Pruebas del módulo GDK",
   "Crash Reporter module tests": "Pruebas del módulo de informes de fallos",
   "Analytics module tests": "Pruebas del módulo de analítica",
-  "Watch the test run": "Ver la ejecución de las pruebas",
   "Test project": "Proyecto de pruebas",
+  "Live wallpaper test run": "Prueba del fondo animado",
+  "Autorun test run": "Prueba del autorun",
+  "Learn more": "Más información",
+  "Multi-user editor module tests": "Pruebas del módulo multiusuario",
+  "DDDBrowser module tests": "Pruebas del módulo DDDBrowser",
 } as const satisfies Record<FeatureLinkLabel, string>;

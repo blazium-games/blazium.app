@@ -8,6 +8,8 @@ import { publicAsset } from "~/lib/publicAsset";
 import { localizeFeatures } from "~/i18n/features";
 import { useI18n } from "~/i18n/use-i18n";
 
+const VIDEO_CATALOG = "https://github.com/blazium-games/blazium-assets/tree/main/Marketing/Videos";
+
 export async function markdown() {
   const content = 
 `> For an index of all blazium.app content, see [/llms.txt](/llms.txt).
@@ -19,7 +21,7 @@ ${Object.entries(featuresList).map(([title, features]) =>
 
 ${features.map(feature =>
 `### ${feature.title}
-${feature.img && `\n![](${feature.img})\n`}
+${feature.img && `\n![](${feature.img})\n`}${"video" in feature ? `\n[${feature.video.kind === "test" ? "Watch the test run" : "Watch the tour"}](${feature.video.src})\n` : ""}
 ${feature.description}${"links" in feature ? `\n${feature.links.map(link => `- [${link.label}](${link.url})`).join("\n")}` : ""}
 `
 ).join("\n")}
@@ -32,6 +34,7 @@ ${feature.description}${"links" in feature ? `\n${feature.links.map(link => `- [
 export default ({ }: Route.ComponentProps) => {
   const { m, p, lp, locale } = useI18n();
   const groups = localizeFeatures(locale);
+  const videoCount = groups.reduce((n, g) => n + g.features.filter(f => f.video).length, 0);
   return <>
     <MetaTags
       title={m.featuresPage.title}
@@ -46,9 +49,16 @@ export default ({ }: Route.ComponentProps) => {
     <main className={style["main"]}>
       <hgroup>
         <h1>{m.featuresPage.title}</h1>
-        <p>
-          {m.featuresPage.description}
-        </p>
+        <div>
+          <p>
+            {m.featuresPage.description}
+          </p>
+          <p className={style["videos-note"]}>
+            {m.featuresPage.videosNote.replace("{count}", String(videoCount))}
+            {" "}
+            <Link to={VIDEO_CATALOG}>{m.featuresPage.videosLink}</Link>
+          </p>
+        </div>
         <img src={publicAsset("/images/editor.webp")} alt={m.home.editorAlt} fetchPriority="high" />
       </hgroup>
       <section>
@@ -79,8 +89,20 @@ export default ({ }: Route.ComponentProps) => {
             {group.features.map(feature => (
               <article key={feature.id} id={feature.id}>
                 <h3>{feature.title}</h3>
-                {feature.img &&
-                  <img src={feature.img || publicAsset("/images/social.png")} alt={feature.title} loading="lazy" />
+                {feature.video ?
+                  <figure>
+                    <video
+                      src={feature.video.src.startsWith("/") ? publicAsset(feature.video.src) : feature.video.src}
+                      poster={feature.img ? (feature.img.startsWith("/") ? publicAsset(feature.img) : feature.img) : undefined}
+                      controls
+                      playsInline
+                      preload="none"
+                      aria-label={feature.title}
+                    />
+                    <figcaption>{feature.video.kind === "test" ? m.featuresPage.testRunCaption : m.featuresPage.tourCaption}</figcaption>
+                  </figure>
+                : feature.img &&
+                  <img src={feature.img.startsWith("/") ? publicAsset(feature.img) : feature.img} alt={feature.title} loading="lazy" />
                 }
                 <p>{feature.description}</p>
                 {feature.links &&

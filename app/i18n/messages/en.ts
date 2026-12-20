@@ -53,6 +53,10 @@ export const en = {
   featuresPage: {
     title: "Features",
     description: "From games to applications, Blazium Engine gives you everything you need to start, ship, grow and stand out from the crowd.",
+    videosNote: "{count} of the features below come with a recording: a real module test run on Blazium 0.9.83, or a tour of the tool.",
+    videosLink: "See every video",
+    testRunCaption: "Real test run on Blazium 0.9.83",
+    tourCaption: "Recorded tour",
   },
   download: {
     pageTitle: "Download Blazium Engine",

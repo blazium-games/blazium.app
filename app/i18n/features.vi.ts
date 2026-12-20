@@ -243,6 +243,22 @@ export const features = {
     title: "Đánh dấu bản build",
     description: "Đánh dấu bản build đã xuất bằng danh tính và tuyên bố bản quyền, rồi sau này quét tệp để tìm lại bằng chứng đó. Hữu ích khi game bị rò rỉ hoặc bị đăng lại dưới tên người khác.",
   },
+  "Blazium Hub": {
+    title: "Blazium Hub",
+    description: "Blazium Hub là ứng dụng desktop miễn phí cho Windows và Linux. Cài và chuyển giữa các phiên bản editor, giữ mọi dự án trong một danh sách cùng phiên bản dùng để mở, bắt đầu từ template, đọc tin tức về engine và phát hành lên Blazium Games, với báo cáo sự cố và ticket lỗi trong cùng một cửa sổ.",
+  },
+  "Multi-User Editing": {
+    title: "Chỉnh sửa nhiều người",
+    description: "Nhiều người có thể chỉnh sửa cùng một dự án cùng lúc, và con trỏ bóng mờ cho thấy người khác đang làm ở đâu. Mỗi người tham gia với vai trò người xem, biên tập viên hoặc quản trị viên, phiên có thể đặt mật khẩu và đăng nhập có thể dùng token JWT đã ký. Bài kiểm thử bao gồm vai trò, kiểm tra token, mở và dừng phiên, và dock của editor.",
+  },
+  "Skills for AI Coding Assistants": {
+    title: "Skill cho trợ lý lập trình AI",
+    description: "Blazium Skills dạy Claude Code, Cursor, Codex và Grok cách làm game với Blazium: 113 skill đã kiểm thử trong 7 gói, chỉ dùng các API thật sự có trên nhánh blazium_4.8, cùng một router chỉ nạp vài skill mà tác vụ cần. Blazium Subagents thêm một studio game gồm 51 agent. Miễn phí, giấy phép MIT.",
+  },
+  "DDDBrowser Levels": {
+    title: "Màn chơi DDDBrowser",
+    description: "Dựng màn chơi cho DDDBrowser bằng các node cho điểm xuất hiện, cổng, vùng, mô hình, chữ, hình ảnh, âm thanh và script Luau. Trình xuất kiểm tra scene rồi ghi scene.json kèm mesh OBJ và tài nguyên, và một máy chủ xem trước cục bộ phục vụ kết quả để bạn thử ngay trong trình duyệt.",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -275,6 +291,10 @@ export const featureLinkLabels = {
   "GDK module tests": "Kiểm thử mô-đun GDK",
   "Crash Reporter module tests": "Kiểm thử mô-đun báo cáo sự cố",
   "Analytics module tests": "Kiểm thử mô-đun phân tích",
-  "Watch the test run": "Xem lượt chạy kiểm thử",
   "Test project": "Dự án kiểm thử",
+  "Live wallpaper test run": "Kiểm thử hình nền động",
+  "Autorun test run": "Kiểm thử autorun",
+  "Learn more": "Tìm hiểu thêm",
+  "Multi-user editor module tests": "Kiểm thử module nhiều người",
+  "DDDBrowser module tests": "Kiểm thử module DDDBrowser",
 } as const satisfies Record<FeatureLinkLabel, string>;

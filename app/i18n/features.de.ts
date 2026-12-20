@@ -243,6 +243,22 @@ export const features = {
     title: "Wasserzeichen für Builds",
     description: "Markiert deine exportierten Builds mit einer Identität und einem Urheberrechtsanspruch und durchsucht eine Datei später nach diesem Nachweis. Nützlich, wenn ein Spiel geleakt oder unter fremdem Namen erneut hochgeladen wird.",
   },
+  "Blazium Hub": {
+    title: "Blazium Hub",
+    description: "Blazium Hub ist eine kostenlose Desktop-App für Windows und Linux. Installiere Editor-Versionen und wechsle zwischen ihnen, führe alle Projekte in einer Liste mit der Version, in der sie sich öffnen, starte mit Vorlagen, lies Engine-News und veröffentliche auf Blazium Games, mit Absturzberichten und Bug-Tickets im selben Fenster.",
+  },
+  "Multi-User Editing": {
+    title: "Gemeinsames Bearbeiten",
+    description: "Mehrere Personen können dasselbe Projekt gleichzeitig bearbeiten, und Geister-Cursor zeigen, wo die anderen gerade arbeiten. Jede Person tritt als Betrachter, Bearbeiter oder Admin bei, Sitzungen lassen sich mit einem Passwort schützen, und die Anmeldung kann signierte JWT-Tokens verwenden. Der Testlauf prüft Rollen, Token-Prüfungen, das Starten und Beenden einer Sitzung und das Editor-Dock.",
+  },
+  "Skills for AI Coding Assistants": {
+    title: "Skills für KI-Coding-Assistenten",
+    description: "Blazium Skills bringt Claude Code, Cursor, Codex und Grok bei, mit Blazium zu entwickeln: 113 getestete Skills in 7 Paketen, die nur APIs verwenden, die es auf der blazium_4.8-Linie wirklich gibt, mit einem Router, der nur die wenigen lädt, die eine Aufgabe braucht. Blazium Subagents ergänzt ein Spielestudio aus 51 Agenten. Kostenlos und unter MIT-Lizenz.",
+  },
+  "DDDBrowser Levels": {
+    title: "DDDBrowser-Level",
+    description: "Baue Level für DDDBrowser mit Nodes für Spawns, Portale, Volumen, Modelle, Text, Bilder, Audio und Luau-Skripte. Der Exporter prüft die Szene und schreibt scene.json mit OBJ-Meshes und Assets, und ein lokaler Vorschau-Server liefert das Ergebnis aus, damit du es im Browser ausprobieren kannst.",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -275,6 +291,10 @@ export const featureLinkLabels = {
   "GDK module tests": "Tests für das GDK-Modul",
   "Crash Reporter module tests": "Tests für das Crash-Reporter-Modul",
   "Analytics module tests": "Tests für das Analytics-Modul",
-  "Watch the test run": "Testlauf ansehen",
   "Test project": "Testprojekt",
+  "Live wallpaper test run": "Testlauf Live-Hintergrund",
+  "Autorun test run": "Testlauf Autorun",
+  "Learn more": "Mehr erfahren",
+  "Multi-user editor module tests": "Tests für das Multi-User-Modul",
+  "DDDBrowser module tests": "Tests für das DDDBrowser-Modul",
 } as const satisfies Record<FeatureLinkLabel, string>;

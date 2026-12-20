@@ -57,6 +57,10 @@ export const uk = {
   featuresPage: {
     title: "Можливості",
     description: "Від ігор до застосунків: Blazium Engine дає вам усе, щоб почати, випустити, розвивати й вирізнитися з-поміж інших.",
+    videosNote: "{count} можливостей нижче мають запис: справжній прогін тестів модуля на Blazium 0.9.83 або огляд інструмента.",
+    videosLink: "Усі відео",
+    testRunCaption: "Справжній прогін тестів на Blazium 0.9.83",
+    tourCaption: "Записаний огляд",
   },
   download: {
     pageTitle: "Завантажити Blazium Engine",

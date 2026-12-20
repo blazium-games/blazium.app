@@ -243,6 +243,22 @@ export const features = {
     title: "Marcação de builds",
     description: "Marca suas builds exportadas com uma identidade e uma reivindicação de direitos autorais e depois analisa um arquivo para encontrar essa prova. Útil quando um jogo vaza ou é republicado com o nome de outra pessoa.",
   },
+  "Blazium Hub": {
+    title: "Blazium Hub",
+    description: "O Blazium Hub é um app de desktop gratuito para Windows e Linux. Instale versões do editor e alterne entre elas, mantenha todos os projetos em uma lista com a versão em que abrem, comece a partir de templates, leia as notícias do motor e publique no Blazium Games, com relatórios de falhas e tickets de bugs na mesma janela.",
+  },
+  "Multi-User Editing": {
+    title: "Edição multiusuário",
+    description: "Várias pessoas podem editar o mesmo projeto ao mesmo tempo, e cursores fantasmas mostram onde os outros estão trabalhando. Cada pessoa entra como leitor, editor ou admin, as sessões podem ter senha e o login pode usar tokens JWT assinados. O teste cobre papéis, verificação de tokens, iniciar e encerrar uma sessão e o painel do editor.",
+  },
+  "Skills for AI Coding Assistants": {
+    title: "Skills para assistentes de código com IA",
+    description: "O Blazium Skills ensina Claude Code, Cursor, Codex e Grok a criar com o Blazium: 113 skills testadas em 7 pacotes que usam as APIs que realmente existem na linha blazium_4.8, com um roteador que carrega só as poucas que cada tarefa precisa. O Blazium Subagents adiciona um estúdio de jogos com 51 agentes. Gratuito e com licença MIT.",
+  },
+  "DDDBrowser Levels": {
+    title: "Níveis do DDDBrowser",
+    description: "Crie níveis para o DDDBrowser com nós para spawns, portais, volumes, modelos, textos, imagens, áudio e scripts Luau. O exportador verifica a cena e gera scene.json com malhas OBJ e assets, e um servidor de prévia local serve o resultado para você testar no navegador.",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -275,6 +291,10 @@ export const featureLinkLabels = {
   "GDK module tests": "Testes do módulo GDK",
   "Crash Reporter module tests": "Testes do módulo de relatório de falhas",
   "Analytics module tests": "Testes do módulo de análise",
-  "Watch the test run": "Ver a execução dos testes",
   "Test project": "Projeto de testes",
+  "Live wallpaper test run": "Teste do papel de parede animado",
+  "Autorun test run": "Teste do autorun",
+  "Learn more": "Saiba mais",
+  "Multi-user editor module tests": "Testes do módulo multiusuário",
+  "DDDBrowser module tests": "Testes do módulo DDDBrowser",
 } as const satisfies Record<FeatureLinkLabel, string>;

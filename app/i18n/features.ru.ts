@@ -243,6 +243,22 @@ export const features = {
     title: "Маркировка сборок",
     description: "Помечает экспортированные сборки идентификатором и заявлением об авторских правах, а позже сканирует файл, чтобы найти это доказательство. Полезно, если игра утекла или её перезалили под чужим именем.",
   },
+  "Blazium Hub": {
+    title: "Blazium Hub",
+    description: "Blazium Hub — бесплатное настольное приложение для Windows и Linux. Устанавливайте версии редактора и переключайтесь между ними, держите все проекты в одном списке вместе с версией, в которой они открываются, начинайте с шаблонов, читайте новости движка и публикуйте игры в Blazium Games, с отчётами о сбоях и баг-тикетами в том же окне.",
+  },
+  "Multi-User Editing": {
+    title: "Совместное редактирование",
+    description: "Несколько человек могут одновременно редактировать один проект, а курсоры-призраки показывают, где работают остальные. Каждый подключается как зритель, редактор или админ, сессию можно защитить паролем, а для входа можно использовать подписанные JWT-токены. Тесты проверяют роли, проверку токенов, запуск и остановку сессии и панель редактора.",
+  },
+  "Skills for AI Coding Assistants": {
+    title: "Скиллы для ИИ-ассистентов",
+    description: "Blazium Skills учит Claude Code, Cursor, Codex и Grok работать с Blazium: 113 проверенных скиллов в 7 пакетах используют только API, которые реально есть в линейке blazium_4.8, а роутер загружает лишь те, что нужны задаче. Blazium Subagents добавляет игровую студию из 51 агента. Бесплатно, лицензия MIT.",
+  },
+  "DDDBrowser Levels": {
+    title: "Уровни DDDBrowser",
+    description: "Собирайте уровни для DDDBrowser из узлов для точек появления, порталов, объёмов, моделей, текста, картинок, звука и скриптов Luau. Экспортёр проверяет сцену и записывает scene.json с OBJ-мешами и ресурсами, а локальный сервер предпросмотра отдаёт результат, чтобы опробовать его в браузере.",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -275,6 +291,10 @@ export const featureLinkLabels = {
   "GDK module tests": "Тесты модуля GDK",
   "Crash Reporter module tests": "Тесты модуля отчётов о сбоях",
   "Analytics module tests": "Тесты модуля аналитики",
-  "Watch the test run": "Смотреть прогон тестов",
   "Test project": "Тестовый проект",
+  "Live wallpaper test run": "Тесты живых обоев",
+  "Autorun test run": "Тесты автозапуска",
+  "Learn more": "Подробнее",
+  "Multi-user editor module tests": "Тесты модуля совместного редактирования",
+  "DDDBrowser module tests": "Тесты модуля DDDBrowser",
 } as const satisfies Record<FeatureLinkLabel, string>;

@@ -57,6 +57,10 @@ export const vi = {
   featuresPage: {
     title: "Tính năng",
     description: "Từ trò chơi đến ứng dụng, Blazium Engine mang đến mọi thứ bạn cần để bắt đầu, phát hành, lớn mạnh và nổi bật giữa đám đông.",
+    videosNote: "{count} tính năng bên dưới có video: một lần chạy kiểm thử module thật trên Blazium 0.9.83, hoặc một video giới thiệu công cụ.",
+    videosLink: "Xem tất cả video",
+    testRunCaption: "Chạy kiểm thử thật trên Blazium 0.9.83",
+    tourCaption: "Video giới thiệu",
   },
   download: {
     pageTitle: "Tải xuống Blazium Engine",

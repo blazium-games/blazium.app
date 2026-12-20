@@ -243,6 +243,22 @@ export const features = {
     title: "Marquage des builds",
     description: "Marque vos builds exportés avec une identité et une revendication de droits d'auteur, et analyse plus tard un fichier pour retrouver cette preuve. Utile quand un jeu fuite ou est remis en ligne sous le nom de quelqu'un d'autre.",
   },
+  "Blazium Hub": {
+    title: "Blazium Hub",
+    description: "Blazium Hub est une application de bureau gratuite pour Windows et Linux. Installez des versions de l'éditeur et passez de l'une à l'autre, gardez tous vos projets dans une liste avec la version qui les ouvre, partez d'un modèle, lisez les actualités du moteur et publiez sur Blazium Games, avec rapports de plantage et tickets de bug dans la même fenêtre.",
+  },
+  "Multi-User Editing": {
+    title: "Édition à plusieurs",
+    description: "Plusieurs personnes peuvent modifier le même projet en même temps, et des curseurs fantômes montrent où travaillent les autres. Chacun rejoint la session comme lecteur, éditeur ou admin, les sessions peuvent être protégées par mot de passe et la connexion peut utiliser des jetons JWT signés. Le test couvre les rôles, la vérification des jetons, le lancement et l'arrêt d'une session et le dock de l'éditeur.",
+  },
+  "Skills for AI Coding Assistants": {
+    title: "Skills pour assistants de code IA",
+    description: "Blazium Skills apprend à Claude Code, Cursor, Codex et Grok à créer avec Blazium : 113 skills testés en 7 packs qui utilisent les API qui existent vraiment sur la ligne blazium_4.8, avec un routeur qui ne charge que ceux dont une tâche a besoin. Blazium Subagents ajoute un studio de jeu de 51 agents. Gratuit et sous licence MIT.",
+  },
+  "DDDBrowser Levels": {
+    title: "Niveaux DDDBrowser",
+    description: "Créez des niveaux pour DDDBrowser avec des nœuds pour les points d'apparition, portails, volumes, modèles, textes, images, sons et scripts Luau. L'exportateur vérifie la scène et écrit scene.json avec les maillages OBJ et les ressources, et un serveur d'aperçu local sert le résultat pour l'essayer dans un navigateur.",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -275,6 +291,10 @@ export const featureLinkLabels = {
   "GDK module tests": "Tests du module GDK",
   "Crash Reporter module tests": "Tests du module de rapports de plantage",
   "Analytics module tests": "Tests du module d'analytique",
-  "Watch the test run": "Voir l'exécution des tests",
   "Test project": "Projet de test",
+  "Live wallpaper test run": "Test du fond d'écran animé",
+  "Autorun test run": "Test de l'autorun",
+  "Learn more": "En savoir plus",
+  "Multi-user editor module tests": "Tests du module multi-utilisateur",
+  "DDDBrowser module tests": "Tests du module DDDBrowser",
 } as const satisfies Record<FeatureLinkLabel, string>;
