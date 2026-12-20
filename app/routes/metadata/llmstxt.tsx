@@ -69,6 +69,7 @@ Blazium (blazium.app) is a free, open-source game engine based on Godot. Blazium
 - [Blazium CLI](${HOST}/download/cli): Command-line tool for editors, starters, projects, remote control of a running editor, tests, AI agents (skills, MCP) and Steam and itch.io uploads. Also on npm as @blazium-engine/cli.
 - [Blazium Toolchain](${HOST}/download/toolchain): Builds Blazium games for PlayStation 1, 2 and 3, PSP, Nintendo 64, GameCube, Wii, Wii U, Switch and Interactive DVD, and runs them in emulators. GPL-3.0-or-later; on npm as @blazium-engine/toolchain.
 - [Blazium Crash Reporter](${HOST}/download/crash-reporter): Window that lets players send crash reports from Blazium games, the editor and the Hub, only after they confirm.
+- [Blazium for AI coding assistants](${HOST}/ai-agents): Blazium Skills (113 skills in 7 packs; npm @blazium-engine/skills; https://github.com/blazium-games/blazium-skills) and Blazium Subagents (a 51-agent studio; npm @blazium-engine/subagents; https://github.com/blazium-games/blazium-subagents) for Claude Code, Cursor, Codex and Grok, plus the editor MCP server (port 6506), game MCP (6507), remote control (6508), ACP via blazium-cli acp, and Autowork tests. Markdown: ${HOST}/ai-agents.md
 - [Features](${HOST}/features): Every engine feature and module.
 
 ## Resources

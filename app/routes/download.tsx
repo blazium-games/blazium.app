@@ -8,6 +8,7 @@ import { en as copy } from "~/i18n/pages/en";
 
 export async function markdown() {
   const d = copy.downloadIndex;
+  const p = copy;
   return `> For an index of all blazium.app content, see [/llms.txt](/llms.txt).
 
 # ${d.title}
@@ -25,6 +26,13 @@ ${d.editorBody} ${d.editorPlatforms}.
 ## [${d.cliTitle}](/download/cli)
 
 ${d.cliBody} ${d.cliPlatforms}.
+
+## ${d.moreTitle}
+
+- [${p.toolchain.name}](/download/toolchain): ${d.toolchainBody}
+- [${p.crashReporter.name}](/download/crash-reporter): ${d.crashBody}
+- [Blazium Games Launcher](/platform#launcher-app): ${p.platform.launcherCardBody}
+- [${p.aiAgents.nav}](/ai-agents): ${p.aiAgents.cardBody}
 `;
 }
 
@@ -40,6 +48,7 @@ export default ({ }: Route.ComponentProps) => {
     { name: p.toolchain.name, body: d.toolchainBody, to: "/download/toolchain", img: "/images/tools/poster-toolchain-tour.webp" },
     { name: p.crashReporter.name, body: d.crashBody, to: "/download/crash-reporter", img: "/images/tools/crash-sent.webp" },
     { name: "Blazium Games Launcher", body: p.platform.launcherCardBody, to: "/platform#launcher-app", img: "/images/platform/launcher-game.webp" },
+    { name: p.aiAgents.nav, body: p.aiAgents.cardBody, to: "/ai-agents", img: "/images/ai/how-subagents-work.webp" },
   ];
   return <>
     <MetaTags

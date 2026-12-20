@@ -2,6 +2,7 @@ import type { Route } from "./+types/dotmd";
 import { markdown as news_md } from "../news";
 import { markdown as features_md } from "../features";
 import { markdown as platform_md } from "../platform";
+import { markdown as ai_agents_md } from "../ai-agents";
 import { markdown as sponsors_md } from "../sponsors";
 import { markdown as brandkid_md } from "../brand-kit";
 import { markdown as hub_md } from "../download-hub";
@@ -24,6 +25,7 @@ export async function loader({pattern}: Route.LoaderArgs) {
       case "news.md": return news_md();
       case "features.md": return features_md();
       case "platform.md": return platform_md();
+      case "ai-agents.md": return ai_agents_md();
       case "sponsors.md": return sponsors_md();
       case "brand-kit.md": return brandkid_md();
       case "developers.md": return developers_md();
