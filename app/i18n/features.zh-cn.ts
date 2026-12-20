@@ -18,6 +18,8 @@ export const featureCategories = {
   "Streaming Tools": "直播工具",
   "Platform SDKs": "平台 SDK",
   "Analytics Systems": "数据分析",
+  "AI in Games": "游戏中的 AI",
+  "Security": "安全",
 } as const satisfies Record<FeatureCategory, string>;
 
 export const features = {
@@ -165,6 +167,82 @@ export const features = {
     title: "POGR 集成",
     description: "原生 POGRClient 节点简化了与 POGR 数据分析平台的集成。只需极少的配置，就能发送事件并高效接收洞察，用于玩家参与度、留存分析，以及由数据驱动的设计决策。",
   },
+  "Agent Client Protocol": {
+    title: "Agent Client Protocol",
+    description: "JustAACP 模块通过 Agent Client Protocol 在编辑器中运行 Claude Code 等 AI 编程代理。代理能看到你的项目，提出可供审阅的修改，并在改动文件前征求同意。",
+  },
+  "ColdStorage Version Control": {
+    title: "ColdStorage 版本控制",
+    description: "基于 ColdStorage 的编辑器 VCS 面板版本控制提供程序。暂存、提交、差异、历史、分支和远程仓库都可在 Blazium 中操作，服务器离线时也不会卡住。",
+  },
+  "TrenchBroom Levels": {
+    title: "TrenchBroom 关卡",
+    description: "在 TrenchBroom、J.A.C.K. 或 NetRadiant Custom 中制作关卡，再导入 Blazium。模块会根据项目生成 FGD 实体定义和游戏配置，并读取 .map 文件、调色板和 WAD 贴图。",
+  },
+  "AI Context": {
+    title: "AI 上下文",
+    description: "每一轮都用系统提示词、当前游戏状态、角色记忆和最近对话为游戏内 AI 组装提示词，并控制在你设定的 token 预算内。还可以把每次对话记录为 JSONL，供审阅或训练使用。",
+  },
+  "AI Controller": {
+    title: "AI 控制器",
+    description: "让 AI 玩家通过你用 JSON Schema 声明的动作来玩游戏。模块会在你的代码执行前校验每个选择，支持基于 WebSocket 的 Neuro Game API，并带有用于测试的随机后端。",
+  },
+  "Local Language Models": {
+    title: "本地语言模型",
+    description: "通过 llama.cpp 在玩家电脑上运行 GGUF 语言模型，无需服务器或 API 密钥。可以生成文本、保持聊天会话，或把文本转成用于搜索的嵌入向量。导出插件会把运行时随游戏一起打包。",
+  },
+  "Speech Recognition and Voice": {
+    title: "语音识别与语音合成",
+    description: "通过 sherpa-onnx 在玩家设备上完成语音转文字、文字转语音和语音活动检测。识别支持 Whisper、transducer 和 SenseVoice 模型，并用 Silero 判断是否有人在说话。",
+  },
+  "JSON, JSONC and JSONL": {
+    title: "JSON、JSONC 与 JSONL",
+    description: "JSONFile 可读写普通 JSON、带注释的 JSON 和 JSON Lines，按文件扩展名选择模式，还能校验、格式化和查询数据。脚本编辑器会为这三种格式提供语法高亮。",
+  },
+  "Big Numbers": {
+    title: "大数",
+    description: "BlaziumBigNum 能存储远超 float 范围的数字，支持算术、比较和 1.5e300 这样的科学计数法。专为数字不断增长的放置类和增量类游戏设计。",
+  },
+  "OpenSSL TLS": {
+    title: "OpenSSL TLS",
+    description: "在 HTTPS、安全 WebSocket、DTLS 和 Crypto 类中使用 OpenSSL 代替 mbedTLS。脚本 API 保持不变，底层由 OpenSSL 完成。",
+  },
+  "JWT Tokens": {
+    title: "JWT 令牌",
+    description: "在 GDScript 中创建、签名、解码和验证 JSON Web Token，支持 HS256 和 RS256 签名。适用于游戏服务器、账号系统以及任何需要确认请求来源的场景。",
+  },
+  "Navmesh Export for Servers": {
+    title: "为服务器导出导航网格",
+    description: "从编辑器把 2D 和 3D 导航网格导出为简单数据，让用其他语言编写的游戏服务器能在与客户端相同的网格上寻路。",
+  },
+  "Screensaver, Wallpaper and Autorun": {
+    title: "屏幕保护程序、动态壁纸与自动运行",
+    description: "三个 Windows 导出目标：带设置和解锁场景的 .scr 屏幕保护程序、在桌面图标后运行的动态壁纸，以及用于光盘和 U 盘的 autorun.inf。",
+  },
+  "Interactive DVD": {
+    title: "交互式 DVD",
+    description: "把 DVD 菜单、按钮和章节做成场景，导出可在家用播放器上运行的 DVD-Video 镜像。刻录之前可以先在编辑器里测试导航。",
+  },
+  "Web Game Portals": {
+    title: "网页游戏平台",
+    description: "用一套 GDScript API 调用 Poki、CrazyGames、GameDistribution、Newgrounds、YouTube、TikTok、Telegram、微信等平台的 SDK：广告、游戏事件和平台状态。不在平台上时调用是安全的，所以桌面测试无需额外代码。",
+  },
+  "Discord Activities and YouTube Playables": {
+    title: "Discord Activities 与 YouTube Playables",
+    description: "为在 Discord 中作为 Activity 或在 YouTube 上作为 Playable 运行的游戏提供导出目标和 SDK 绑定，包括各平台要求的暂停与恢复、存档、分数和语言调用。",
+  },
+  "Blazium Games SDK": {
+    title: "Blazium Games SDK",
+    description: "把游戏接入 Blazium Games 平台：玩家登录、大厅、聊天、统计、成就和物品转移。同一个单例可在编辑器、导出的构建和 Blazium Games 启动器中使用。",
+  },
+  "Anticheat": {
+    title: "反作弊",
+    description: "加载随游戏一起分发的已签名反作弊运行时，通过你自己的网络代码传递其数据包，并为服务器提供用于警告、禁言、观战和踢出的运维通道。",
+  },
+  "Build Watermarking": {
+    title: "构建水印",
+    description: "为导出的构建打上身份和版权声明标记，之后可扫描文件找回这些证据。适用于游戏泄露或被他人冒名重新上传的情况。",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -197,4 +275,6 @@ export const featureLinkLabels = {
   "GDK module tests": "GDK 模块测试",
   "Crash Reporter module tests": "崩溃报告模块测试",
   "Analytics module tests": "数据分析模块测试",
+  "Watch the test run": "观看测试运行",
+  "Test project": "测试项目",
 } as const satisfies Record<FeatureLinkLabel, string>;

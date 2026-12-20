@@ -18,6 +18,8 @@ export const featureCategories = {
   "Streaming Tools": "Mga Kagamitan sa Streaming",
   "Platform SDKs": "Mga SDK ng Platform",
   "Analytics Systems": "Mga Sistema ng Analytics",
+  "AI in Games": "AI sa mga laro",
+  "Security": "Seguridad",
 } as const satisfies Record<FeatureCategory, string>;
 
 export const features = {
@@ -165,6 +167,82 @@ export const features = {
     title: "Integrasyon ng POGR",
     description: "Ang nakapaloob na node na POGRClient ay nagpapasimple ng integrasyon sa analytics platform ng POGR. Magpadala ng mga event at tumanggap ng mga insight nang mahusay para sa pakikilahok ng mga manlalaro, pagsusuri ng retention, at mga desisyon sa disenyo na batay sa data, nang kaunti lang ang kailangang i-setup.",
   },
+  "Agent Client Protocol": {
+    title: "Agent Client Protocol",
+    description: "Pinapatakbo ng module na JustAACP ang mga AI coding agent gaya ng Claude Code sa loob ng editor gamit ang Agent Client Protocol. Nakikita ng agent ang project mo, nagmumungkahi ng mga pagbabagong masusuri mo, at nagtatanong bago galawin ang mga file.",
+  },
+  "ColdStorage Version Control": {
+    title: "ColdStorage version control",
+    description: "Isang version control provider para sa VCS panel ng editor, na gumagamit ng ColdStorage. Gumagana sa loob ng Blazium ang staging, commit, diff, history, branch at remote, at hindi nagha-hang ang provider kapag offline ang server.",
+  },
+  "TrenchBroom Levels": {
+    title: "Mga level mula sa TrenchBroom",
+    description: "Gumawa ng mga level sa TrenchBroom, J.A.C.K. o NetRadiant Custom at dalhin ang mga ito sa Blazium. Gumagawa ang module ng FGD entity definitions at game config mula sa project mo, at nagbabasa ng .map file, palette at WAD texture.",
+  },
+  "AI Context": {
+    title: "AI Context",
+    description: "Binubuo bawat turn ang prompt para sa AI sa laro mula sa system prompt, kasalukuyang estado ng laro, mga alaala ng karakter at huling usapan, na pinaiikli sa token budget na itinakda mo. Kaya rin nitong i-log ang bawat palitan sa JSONL para sa review o training.",
+  },
+  "AI Controller": {
+    title: "AI Controller",
+    description: "Hinahayaan ang isang AI player na kumilos sa laro mo sa pamamagitan ng mga action na idinedeklara mo gamit ang JSON schema. Sinusuri ng module ang bawat pili bago ito patakbuhin ng code mo, gumagamit ng Neuro Game API sa WebSocket, at may random na backend para sa testing.",
+  },
+  "Local Language Models": {
+    title: "Mga lokal na language model",
+    description: "Pinapatakbo ang mga GGUF language model sa computer ng player gamit ang llama.cpp, nang walang server o API key. Gumawa ng text, magpatuloy ng chat session, o gawing embeddings ang text para sa paghahanap. Isinasama ng isang export plugin ang runtime sa laro mo.",
+  },
+  "Speech Recognition and Voice": {
+    title: "Speech recognition at boses",
+    description: "Speech to text, text to speech at voice activity detection sa device ng player, gamit ang sherpa-onnx. Sinusuportahan ang Whisper, transducer at SenseVoice na model para sa recognition, at Silero para malaman kung may nagsasalita.",
+  },
+  "JSON, JSONC and JSONL": {
+    title: "JSON, JSONC at JSONL",
+    description: "Naglo-load at nagse-save ang JSONFile ng karaniwang JSON, JSON na may comment at JSON Lines, pinipili ang mode batay sa file extension, at kaya nitong i-validate, i-format at i-query ang data. Hina-highlight ng script editor ang tatlong format.",
+  },
+  "Big Numbers": {
+    title: "Malalaking numero",
+    description: "Nag-iimbak ang BlaziumBigNum ng mga numerong lampas sa kaya ng float, na may arithmetic, paghahambing at scientific na format gaya ng 1.5e300. Ginawa para sa mga idle at incremental na laro kung saan patuloy na lumalaki ang mga numero.",
+  },
+  "OpenSSL TLS": {
+    title: "OpenSSL TLS",
+    description: "Gamitin ang OpenSSL sa halip na mbedTLS para sa HTTPS, secure WebSocket, DTLS at ang Crypto class. Pareho pa rin ang API ng mga script mo, at OpenSSL ang gumagawa ng trabaho sa ilalim.",
+  },
+  "JWT Tokens": {
+    title: "Mga JWT token",
+    description: "Gumawa, pumirma, mag-decode at mag-verify ng JSON Web Token mula sa GDScript, gamit ang HS256 at RS256 na pirma. Kapaki-pakinabang para sa game server, account system at anumang kailangang tiyakin kung sino ang nagpadala ng request.",
+  },
+  "Navmesh Export for Servers": {
+    title: "Navmesh export para sa server",
+    description: "I-export ang 2D at 3D navigation mesh mula sa editor bilang simpleng data, para makahanap ng daan ang game server na nakasulat sa ibang wika gamit ang parehong mesh ng client.",
+  },
+  "Screensaver, Wallpaper and Autorun": {
+    title: "Screensaver, wallpaper at autorun",
+    description: "Tatlong export target para sa Windows: isang .scr screensaver na may settings at unlock na scene, isang live wallpaper na tumatakbo sa likod ng mga desktop icon, at isang autorun.inf para sa disc at USB stick.",
+  },
+  "Interactive DVD": {
+    title: "Interactive DVD",
+    description: "Gumawa ng mga DVD menu, button at chapter bilang mga scene at mag-export ng DVD-Video image na kayang patakbuhin ng mga DVD player. Subukan ang navigation sa editor bago mag-burn ng disc.",
+  },
+  "Web Game Portals": {
+    title: "Mga web game portal",
+    description: "Iisang GDScript API para sa SDK ng Poki, CrazyGames, GameDistribution, Newgrounds, YouTube, TikTok, Telegram, WeChat at iba pang portal: ads, gameplay event at estado ng portal. Ligtas ang mga tawag kahit wala sa portal, kaya walang espesyal na code para mag-test sa desktop.",
+  },
+  "Discord Activities and YouTube Playables": {
+    title: "Discord Activities at YouTube Playables",
+    description: "Mga export target at SDK binding para sa mga larong tumatakbo sa Discord bilang Activity o sa YouTube bilang Playable, kasama ang mga tawag para sa pause at resume, save data, score at wika na hinihingi ng bawat host.",
+  },
+  "Blazium Games SDK": {
+    title: "Blazium Games SDK",
+    description: "Ikinokonekta ang laro mo sa Blazium Games platform: pag-sign in ng player, lobby, chat, stats, achievement at paglilipat ng item. Gumagana ang parehong singleton sa editor, sa mga exported build at sa loob ng Blazium Games launcher.",
+  },
+  "Anticheat": {
+    title: "Anticheat",
+    description: "Naglo-load ng mga pirmadong anticheat runtime na kasama ng laro mo, dinadala ang mga packet nito sa sarili mong netcode, at binibigyan ang server mo ng ops channel para sa babala, mute, spectate at kick.",
+  },
+  "Build Watermarking": {
+    title: "Pagmamarka ng build",
+    description: "Minamarkahan ang mga exported build mo ng pagkakakilanlan at copyright claim, at sinusuri ang isang file sa ibang pagkakataon para mahanap ang ebidensyang iyon. Kapaki-pakinabang kapag na-leak ang laro o in-upload muli sa pangalan ng iba.",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -197,4 +275,6 @@ export const featureLinkLabels = {
   "GDK module tests": "Mga test ng module ng GDK",
   "Crash Reporter module tests": "Mga test ng module ng Crash Reporter",
   "Analytics module tests": "Mga test ng module ng Analytics",
+  "Watch the test run": "Panoorin ang takbo ng mga test",
+  "Test project": "Test project",
 } as const satisfies Record<FeatureLinkLabel, string>;

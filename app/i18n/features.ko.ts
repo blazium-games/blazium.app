@@ -18,6 +18,8 @@ export const featureCategories = {
   "Streaming Tools": "스트리밍 도구",
   "Platform SDKs": "플랫폼 SDK",
   "Analytics Systems": "분석 시스템",
+  "AI in Games": "게임 속 AI",
+  "Security": "보안",
 } as const satisfies Record<FeatureCategory, string>;
 
 export const features = {
@@ -165,6 +167,82 @@ export const features = {
     title: "POGR 연동",
     description: "네이티브 POGRClient 노드는 POGR 분석 플랫폼과의 연동을 간단하게 합니다. 최소한의 설정으로 이벤트를 보내고, 플레이어 참여, 잔존 분석, 데이터 기반 설계 결정에 쓸 수 있는 인사이트를 효율적으로 받습니다.",
   },
+  "Agent Client Protocol": {
+    title: "Agent Client Protocol",
+    description: "JustAACP 모듈은 Claude Code 같은 AI 코딩 에이전트를 Agent Client Protocol로 에디터 안에서 실행합니다. 에이전트는 프로젝트를 보고, 검토할 수 있는 변경을 제안하며, 파일을 건드리기 전에 먼저 묻습니다.",
+  },
+  "ColdStorage Version Control": {
+    title: "ColdStorage 버전 관리",
+    description: "ColdStorage 기반의 에디터 VCS 패널용 버전 관리 공급자입니다. 스테이징, 커밋, 차이 비교, 기록, 브랜치, 원격 저장소를 Blazium 안에서 다루며, 서버가 오프라인이어도 멈추지 않습니다.",
+  },
+  "TrenchBroom Levels": {
+    title: "TrenchBroom 레벨",
+    description: "TrenchBroom, J.A.C.K., NetRadiant Custom에서 레벨을 만들고 Blazium으로 가져옵니다. 프로젝트에서 FGD 엔티티 정의와 게임 설정을 만들어 주고, .map 파일, 팔레트, WAD 텍스처를 읽습니다.",
+  },
+  "AI Context": {
+    title: "AI 컨텍스트",
+    description: "시스템 프롬프트, 현재 게임 상태, 캐릭터의 기억, 최근 대화로 매 턴 게임 AI의 프롬프트를 만들고, 지정한 토큰 예산에 맞게 줄입니다. 모든 대화를 JSONL로 기록해 검토하거나 학습에 쓸 수도 있습니다.",
+  },
+  "AI Controller": {
+    title: "AI 컨트롤러",
+    description: "JSON 스키마로 선언한 액션을 통해 AI 플레이어가 게임을 플레이하게 합니다. 코드가 실행하기 전에 모든 선택을 검증하고, WebSocket으로 Neuro Game API를 지원하며, 테스트용 무작위 백엔드도 포함합니다.",
+  },
+  "Local Language Models": {
+    title: "로컬 언어 모델",
+    description: "llama.cpp로 GGUF 언어 모델을 플레이어의 컴퓨터에서 실행합니다. 서버도 API 키도 필요 없습니다. 텍스트 생성, 채팅 세션, 검색용 임베딩을 지원하며, 내보내기 플러그인이 런타임을 게임에 함께 넣어 줍니다.",
+  },
+  "Speech Recognition and Voice": {
+    title: "음성 인식과 음성 합성",
+    description: "sherpa-onnx로 음성-텍스트 변환, 텍스트 읽기, 음성 활동 감지를 플레이어의 기기에서 처리합니다. 인식에는 Whisper, transducer, SenseVoice 모델을, 말하는지 감지하는 데는 Silero를 씁니다.",
+  },
+  "JSON, JSONC and JSONL": {
+    title: "JSON, JSONC, JSONL",
+    description: "JSONFile은 일반 JSON, 주석이 있는 JSON, JSON Lines를 읽고 저장하며, 파일 확장자로 모드를 고르고, 데이터를 검증하고 정리하고 조회할 수 있습니다. 스크립트 에디터가 세 형식 모두 강조 표시합니다.",
+  },
+  "Big Numbers": {
+    title: "아주 큰 수",
+    description: "BlaziumBigNum은 float 범위를 훨씬 넘는 수를 저장하고, 사칙연산, 비교, 1.5e300 같은 지수 표기를 지원합니다. 숫자가 계속 커지는 방치형, 증분형 게임을 위해 만들었습니다.",
+  },
+  "OpenSSL TLS": {
+    title: "OpenSSL TLS",
+    description: "HTTPS, 보안 WebSocket, DTLS, Crypto 클래스에 mbedTLS 대신 OpenSSL을 씁니다. 스크립트의 API는 그대로이고 실제 처리는 OpenSSL이 맡습니다.",
+  },
+  "JWT Tokens": {
+    title: "JWT 토큰",
+    description: "GDScript에서 JSON Web Token을 만들고, 서명하고, 디코딩하고, 검증합니다. HS256과 RS256 서명을 지원합니다. 게임 서버, 계정 시스템, 요청을 보낸 쪽을 확인해야 하는 곳에 유용합니다.",
+  },
+  "Navmesh Export for Servers": {
+    title: "서버용 내비메시 내보내기",
+    description: "에디터에서 2D와 3D 내비게이션 메시를 단순한 데이터로 내보냅니다. 다른 언어로 작성한 게임 서버도 클라이언트와 같은 메시로 길을 찾을 수 있습니다.",
+  },
+  "Screensaver, Wallpaper and Autorun": {
+    title: "화면 보호기, 배경화면, 자동 실행",
+    description: "Windows용 내보내기 대상 세 가지: 설정과 잠금 해제 장면이 있는 .scr 화면 보호기, 바탕화면 아이콘 뒤에서 도는 라이브 배경화면, 디스크와 USB용 autorun.inf입니다.",
+  },
+  "Interactive DVD": {
+    title: "인터랙티브 DVD",
+    description: "DVD 메뉴, 버튼, 챕터를 장면으로 만들고 일반 DVD 플레이어에서 재생되는 DVD-Video 이미지를 내보냅니다. 디스크를 굽기 전에 에디터에서 탐색을 시험할 수 있습니다.",
+  },
+  "Web Game Portals": {
+    title: "웹 게임 포털",
+    description: "Poki, CrazyGames, GameDistribution, Newgrounds, YouTube, TikTok, Telegram, WeChat 등의 SDK를 하나의 GDScript API로 씁니다. 광고, 게임플레이 이벤트, 포털 상태를 다룹니다. 포털 밖에서는 호출이 안전하게 무시되므로 데스크톱 테스트에 별도 코드가 필요 없습니다.",
+  },
+  "Discord Activities and YouTube Playables": {
+    title: "Discord Activities와 YouTube Playables",
+    description: "Discord의 Activity나 YouTube의 Playable로 실행되는 게임을 위한 내보내기 대상과 SDK 바인딩입니다. 각 플랫폼이 요구하는 일시정지와 재개, 저장 데이터, 점수, 언어 호출을 포함합니다.",
+  },
+  "Blazium Games SDK": {
+    title: "Blazium Games SDK",
+    description: "게임을 Blazium Games 플랫폼에 연결합니다. 로그인, 로비, 채팅, 통계, 업적, 아이템 전송을 지원합니다. 같은 싱글톤이 에디터, 내보낸 빌드, Blazium Games 런처 안에서 동작합니다.",
+  },
+  "Anticheat": {
+    title: "안티치트",
+    description: "게임과 함께 배포하는 서명된 안티치트 런타임을 불러오고, 그 패킷을 직접 만든 네트워크 코드로 전달하며, 서버에 경고, 음소거, 관전, 추방을 위한 운영 채널을 제공합니다.",
+  },
+  "Build Watermarking": {
+    title: "빌드 워터마크",
+    description: "내보낸 빌드에 신원과 저작권 주장을 표시해 두고, 나중에 파일을 검사해 그 증거를 찾습니다. 게임이 유출되거나 다른 사람 이름으로 다시 올라왔을 때 유용합니다.",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -197,4 +275,6 @@ export const featureLinkLabels = {
   "GDK module tests": "GDK 모듈 테스트",
   "Crash Reporter module tests": "크래시 리포터 모듈 테스트",
   "Analytics module tests": "분석 모듈 테스트",
+  "Watch the test run": "테스트 실행 보기",
+  "Test project": "테스트 프로젝트",
 } as const satisfies Record<FeatureLinkLabel, string>;

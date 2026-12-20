@@ -18,6 +18,8 @@ export const featureCategories = {
   "Streaming Tools": "Інструменти трансляцій",
   "Platform SDKs": "SDK платформ",
   "Analytics Systems": "Системи аналітики",
+  "AI in Games": "ШІ в іграх",
+  "Security": "Безпека",
 } as const satisfies Record<FeatureCategory, string>;
 
 export const features = {
@@ -165,6 +167,82 @@ export const features = {
     title: "Інтеграція POGR",
     description: "Вбудований вузол POGRClient спрощує інтеграцію з аналітичною платформою POGR. Надсилайте події й ефективно отримуйте висновки про залученість гравців, аналіз утримання та дизайнерські рішення на основі даних — із мінімальним налаштуванням.",
   },
+  "Agent Client Protocol": {
+    title: "Agent Client Protocol",
+    description: "Модуль JustAACP запускає ШІ-агентів для програмування, як-от Claude Code, просто в редакторі через Agent Client Protocol. Агент бачить ваш проєкт, пропонує зміни, які можна переглянути, і питає дозволу, перш ніж змінювати файли.",
+  },
+  "ColdStorage Version Control": {
+    title: "Контроль версій ColdStorage",
+    description: "Провайдер контролю версій для панелі VCS у редакторі на основі ColdStorage. Індексація, коміти, порівняння, історія, гілки та віддалені репозиторії працюють у Blazium, а провайдер не зависає, коли сервер недоступний.",
+  },
+  "TrenchBroom Levels": {
+    title: "Рівні з TrenchBroom",
+    description: "Будуйте рівні в TrenchBroom, J.A.C.K. або NetRadiant Custom і переносьте їх у Blazium. Модуль створює FGD-описи сутностей та ігрові конфігурації з вашого проєкту і читає файли .map, палітри й текстури WAD.",
+  },
+  "AI Context": {
+    title: "Контекст ШІ",
+    description: "Щоходу збирає промпт для ігрового ШІ із системного промпту, поточного стану гри, спогадів персонажа та нещодавньої розмови, вкладаючись у заданий вами бюджет токенів. Також може записувати кожен обмін у JSONL для перегляду чи навчання.",
+  },
+  "AI Controller": {
+    title: "Контролер ШІ",
+    description: "Дає ШІ-гравцеві діяти у вашій грі через дії, описані JSON-схемами. Модуль перевіряє кожен вибір, перш ніж його виконає ваш код, підтримує Neuro Game API через WebSocket і має випадковий бекенд для тестів.",
+  },
+  "Local Language Models": {
+    title: "Локальні мовні моделі",
+    description: "Запускає мовні моделі GGUF на комп'ютері гравця через llama.cpp, без сервера й ключа API. Генеруйте текст, ведіть чат-сесію або перетворюйте текст на ембедінги для пошуку. Плагін експорту додає середовище виконання до збірки гри.",
+  },
+  "Speech Recognition and Voice": {
+    title: "Розпізнавання та синтез мовлення",
+    description: "Мовлення в текст, текст у мовлення та виявлення голосової активності на пристрої гравця за допомогою sherpa-onnx. Підтримує моделі Whisper, transducer і SenseVoice для розпізнавання та Silero, щоб визначати, коли хтось говорить.",
+  },
+  "JSON, JSONC and JSONL": {
+    title: "JSON, JSONC і JSONL",
+    description: "JSONFile завантажує та зберігає звичайний JSON, JSON із коментарями та JSON Lines, обирає режим за розширенням файлу, а також уміє перевіряти, форматувати й запитувати дані. Редактор скриптів підсвічує всі три формати.",
+  },
+  "Big Numbers": {
+    title: "Великі числа",
+    description: "BlaziumBigNum зберігає числа далеко за межами діапазону float, з арифметикою, порівнянням і науковим записом на кшталт 1.5e300. Створено для idle- та інкрементальних ігор, де числа постійно ростуть.",
+  },
+  "OpenSSL TLS": {
+    title: "OpenSSL TLS",
+    description: "Використовуйте OpenSSL замість mbedTLS для HTTPS, захищених WebSocket, DTLS і класу Crypto. API у ваших скриптах не змінюється, а роботу виконує OpenSSL.",
+  },
+  "JWT Tokens": {
+    title: "Токени JWT",
+    description: "Створюйте, підписуйте, декодуйте й перевіряйте JSON Web Token із GDScript з підписами HS256 і RS256. Знадобиться для ігрових серверів, систем акаунтів і всього, що має перевіряти відправника запиту.",
+  },
+  "Navmesh Export for Servers": {
+    title: "Експорт навмешу для серверів",
+    description: "Експортуйте 2D- і 3D-навігаційні сітки з редактора як прості дані, щоб ігровий сервер іншою мовою прокладав шляхи по тій самій сітці, що й клієнт.",
+  },
+  "Screensaver, Wallpaper and Autorun": {
+    title: "Заставка, шпалери та автозапуск",
+    description: "Три цілі експорту для Windows: заставка .scr зі сценами налаштувань і розблокування, живі шпалери, що працюють за значками робочого столу, і autorun.inf для дисків і флешок.",
+  },
+  "Interactive DVD": {
+    title: "Інтерактивний DVD",
+    description: "Створюйте меню, кнопки та розділи DVD як сцени й експортуйте образ DVD-Video, який відтворять побутові програвачі. Перевірте навігацію в редакторі до запису диска.",
+  },
+  "Web Game Portals": {
+    title: "Портали веб-ігор",
+    description: "Єдиний API на GDScript для SDK Poki, CrazyGames, GameDistribution, Newgrounds, YouTube, TikTok, Telegram, WeChat та інших порталів: реклама, ігрові події та стан порталу. Поза порталом виклики безпечні, тож для тестів на комп'ютері не потрібен окремий код.",
+  },
+  "Discord Activities and YouTube Playables": {
+    title: "Discord Activities і YouTube Playables",
+    description: "Цілі експорту та прив'язки SDK для ігор, що працюють у Discord як Activity або на YouTube як Playable, зокрема виклики паузи й відновлення, збережень, рахунку та мови, яких очікує кожна платформа.",
+  },
+  "Blazium Games SDK": {
+    title: "SDK Blazium Games",
+    description: "Під'єднує гру до платформи Blazium Games: вхід гравця, лобі, чат, статистика, досягнення та передавання предметів. Той самий синглтон працює в редакторі, в експортованих збірках і в лаунчері Blazium Games.",
+  },
+  "Anticheat": {
+    title: "Античит",
+    description: "Завантажує підписані середовища античиту, що постачаються поруч із грою, передає їхні пакети вашим власним мережевим кодом і дає серверу операційний канал для попереджень, вимкнення голосу, спостереження та вилучення гравців.",
+  },
+  "Build Watermarking": {
+    title: "Маркування збірок",
+    description: "Позначає експортовані збірки ідентифікатором і заявою про авторські права, а згодом сканує файл, щоб знайти цей доказ. Корисно, якщо гра витекла або її перезалили під чужим іменем.",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -197,4 +275,6 @@ export const featureLinkLabels = {
   "GDK module tests": "Тести модуля GDK",
   "Crash Reporter module tests": "Тести модуля звітів про збої",
   "Analytics module tests": "Тести модуля аналітики",
+  "Watch the test run": "Переглянути прогін тестів",
+  "Test project": "Тестовий проєкт",
 } as const satisfies Record<FeatureLinkLabel, string>;

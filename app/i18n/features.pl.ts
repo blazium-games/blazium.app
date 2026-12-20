@@ -18,6 +18,8 @@ export const featureCategories = {
   "Streaming Tools": "Narzędzia transmisji",
   "Platform SDKs": "SDK platform",
   "Analytics Systems": "Systemy analityki",
+  "AI in Games": "SI w grach",
+  "Security": "Bezpieczeństwo",
 } as const satisfies Record<FeatureCategory, string>;
 
 export const features = {
@@ -165,6 +167,82 @@ export const features = {
     title: "Integracja POGR",
     description: "Natywny węzeł POGRClient upraszcza integrację z platformą analityczną POGR. Przy niewielkiej konfiguracji sprawnie wysyłaj zdarzenia i odbieraj wnioski potrzebne do analizy zaangażowania graczy, ich utrzymania oraz decyzji projektowych opartych na danych.",
   },
+  "Agent Client Protocol": {
+    title: "Agent Client Protocol",
+    description: "Moduł JustAACP uruchamia agentów SI do programowania, takich jak Claude Code, w edytorze przez Agent Client Protocol. Agent widzi twój projekt, proponuje zmiany do przejrzenia i pyta, zanim dotknie plików.",
+  },
+  "ColdStorage Version Control": {
+    title: "Kontrola wersji ColdStorage",
+    description: "Dostawca kontroli wersji dla panelu VCS edytora, oparty na ColdStorage. Przygotowanie zmian, commity, różnice, historia, gałęzie i zdalne repozytoria działają w Blazium, a dostawca odpowiada także wtedy, gdy serwer jest offline.",
+  },
+  "TrenchBroom Levels": {
+    title: "Poziomy z TrenchBroom",
+    description: "Buduj poziomy w TrenchBroom, J.A.C.K. lub NetRadiant Custom i przenoś je do Blazium. Moduł tworzy definicje encji FGD i konfiguracje gry z twojego projektu oraz wczytuje pliki .map, palety i tekstury WAD.",
+  },
+  "AI Context": {
+    title: "Kontekst SI",
+    description: "W każdej turze buduje prompt dla SI w grze z promptu systemowego, bieżącego stanu gry, wspomnień postaci i ostatniej rozmowy, przycięty do ustalonego przez ciebie budżetu tokenów. Każdą wymianę może też zapisać do JSONL do przeglądu lub trenowania.",
+  },
+  "AI Controller": {
+    title: "Kontroler SI",
+    description: "Pozwala graczowi SI działać w grze przez akcje, które opisujesz schematami JSON. Moduł sprawdza każdy wybór, zanim twój kod go wykona, obsługuje Neuro Game API przez WebSocket i ma losowy backend do testów.",
+  },
+  "Local Language Models": {
+    title: "Lokalne modele językowe",
+    description: "Uruchamia modele językowe GGUF na komputerze gracza przez llama.cpp, bez serwera i klucza API. Generuj tekst, prowadź sesję czatu lub zamieniaj tekst na embeddingi do wyszukiwania. Wtyczka eksportu dołącza środowisko uruchomieniowe do gry.",
+  },
+  "Speech Recognition and Voice": {
+    title: "Rozpoznawanie i synteza mowy",
+    description: "Zamiana mowy na tekst, tekstu na mowę i wykrywanie aktywności głosowej na urządzeniu gracza, przez sherpa-onnx. Obsługuje modele Whisper, transducer i SenseVoice do rozpoznawania oraz Silero do wykrywania, kiedy ktoś mówi.",
+  },
+  "JSON, JSONC and JSONL": {
+    title: "JSON, JSONC i JSONL",
+    description: "JSONFile wczytuje i zapisuje zwykły JSON, JSON z komentarzami i JSON Lines, wybiera tryb na podstawie rozszerzenia pliku oraz potrafi walidować, formatować i odpytywać dane. Edytor skryptów podświetla wszystkie trzy formaty.",
+  },
+  "Big Numbers": {
+    title: "Duże liczby",
+    description: "BlaziumBigNum przechowuje liczby daleko poza zakresem typu float, z arytmetyką, porównaniami i zapisem naukowym, na przykład 1.5e300. Stworzony dla gier idle i inkrementalnych, w których liczby stale rosną.",
+  },
+  "OpenSSL TLS": {
+    title: "OpenSSL TLS",
+    description: "Używaj OpenSSL zamiast mbedTLS dla HTTPS, bezpiecznych WebSocketów, DTLS i klasy Crypto. Skrypty zachowują to samo API, a pracę wykonuje OpenSSL.",
+  },
+  "JWT Tokens": {
+    title: "Tokeny JWT",
+    description: "Twórz, podpisuj, dekoduj i weryfikuj JSON Web Tokens z poziomu GDScript, z podpisami HS256 i RS256. Przydatne dla serwerów gier, systemów kont i wszystkiego, co musi sprawdzić nadawcę żądania.",
+  },
+  "Navmesh Export for Servers": {
+    title: "Eksport navmesh dla serwerów",
+    description: "Eksportuj siatki nawigacyjne 2D i 3D z edytora jako proste dane, aby serwer gry napisany w innym języku wyznaczał ścieżki na tej samej siatce co klient.",
+  },
+  "Screensaver, Wallpaper and Autorun": {
+    title: "Wygaszacz, tapeta i autorun",
+    description: "Trzy cele eksportu dla Windows: wygaszacz .scr ze scenami ustawień i odblokowania, animowana tapeta działająca za ikonami pulpitu oraz plik autorun.inf dla płyt i pendrive'ów.",
+  },
+  "Interactive DVD": {
+    title: "Interaktywne DVD",
+    description: "Twórz menu, przyciski i rozdziały DVD jako sceny i eksportuj obraz DVD-Video, który odtworzą zwykłe odtwarzacze. Przetestuj nawigację w edytorze, zanim wypalisz płytę.",
+  },
+  "Web Game Portals": {
+    title: "Portale gier przeglądarkowych",
+    description: "Jedno API GDScript dla SDK Poki, CrazyGames, GameDistribution, Newgrounds, YouTube, TikTok, Telegram, WeChat i innych portali: reklamy, zdarzenia rozgrywki i stan portalu. Wywołania są bezpieczne poza portalem, więc testy na komputerze nie wymagają specjalnego kodu.",
+  },
+  "Discord Activities and YouTube Playables": {
+    title: "Discord Activities i YouTube Playables",
+    description: "Cele eksportu i powiązania SDK dla gier działających w Discordzie jako Activity lub na YouTube jako Playable, w tym wywołania pauzy i wznowienia, zapisu danych, wyniku i języka, których oczekuje każda platforma.",
+  },
+  "Blazium Games SDK": {
+    title: "SDK Blazium Games",
+    description: "Łączy grę z platformą Blazium Games: logowanie gracza, lobby, czat, statystyki, osiągnięcia i przekazywanie przedmiotów. Ten sam singleton działa w edytorze, w wyeksportowanych buildach i w launcherze Blazium Games.",
+  },
+  "Anticheat": {
+    title: "Anticheat",
+    description: "Wczytuje podpisane środowiska anticheat dostarczane obok gry, przesyła ich pakiety twoim własnym kodem sieciowym i daje serwerowi kanał operacyjny do ostrzeżeń, wyciszeń, obserwacji i wyrzucania graczy.",
+  },
+  "Build Watermarking": {
+    title: "Znakowanie buildów",
+    description: "Oznacza wyeksportowane buildy tożsamością i roszczeniem praw autorskich, a później skanuje plik, aby odnaleźć ten dowód. Przydatne, gdy gra wycieknie lub zostanie ponownie opublikowana pod cudzym nazwiskiem.",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -197,4 +275,6 @@ export const featureLinkLabels = {
   "GDK module tests": "Testy modułu GDK",
   "Crash Reporter module tests": "Testy modułu raportowania awarii",
   "Analytics module tests": "Testy modułu analityki",
+  "Watch the test run": "Zobacz przebieg testów",
+  "Test project": "Projekt testowy",
 } as const satisfies Record<FeatureLinkLabel, string>;
