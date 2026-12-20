@@ -145,6 +145,14 @@ export default ({ loaderData }: Route.ComponentProps) => {
           ))}
         </ul>
       </section>
+      <section className={`${style["why"]} ${style["from-godot"]}`} aria-labelledby="from-godot">
+        <span>{p.migrate.homeKicker}</span>
+        <h2 id="from-godot">{p.migrate.homeTitle}</h2>
+        <p>{p.migrate.homeBody}</p>
+        <nav>
+          <Link to={lp("/migrate")} className="button">{p.migrate.homeLink}</Link>
+        </nav>
+      </section>
       <section className={style["hub"]}>
         <div>
           <span>{h.hubKicker}</span>

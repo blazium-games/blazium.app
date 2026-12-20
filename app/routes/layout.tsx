@@ -48,6 +48,7 @@ export const Header = () => {
           <NavLink to={lp("/download")} end>{m.nav.download}</NavLink>
           <NavLink to={lp("/download/hub")}>Hub</NavLink>
           <NavLink to={lp("/features")}>{m.nav.features}</NavLink>
+          <NavLink to={lp("/migrate")}>{p.migrate.nav}</NavLink>
           <NavLink to={lp("/platform")}>{p.platform.nav}</NavLink>
           <NavLink to={lp("/news")}>{m.nav.news}</NavLink>
         </div>
@@ -74,6 +75,7 @@ export const Header = () => {
           <NavLink to={lp("/download")} end>{m.nav.download}</NavLink>
           <NavLink to={lp("/download/hub")}>Hub</NavLink>
           <NavLink to={lp("/features")}>{m.nav.features}</NavLink>
+          <NavLink to={lp("/migrate")}>{p.migrate.nav}</NavLink>
           <NavLink to={lp("/platform")}>{p.platform.nav}</NavLink>
           <NavLink to={lp("/news")}>{m.nav.news}</NavLink>
         </nav>
@@ -111,6 +113,7 @@ export const Footer = () => {
           <h2>{m.nav.resources}</h2>
           <Link to={lp("/news")}>{m.nav.news}</Link>
           <Link to={lp("/ai-agents")}>{p.aiAgents.nav}</Link>
+          <Link to={lp("/migrate")}>{p.migrate.nav}</Link>
           <Link to={lp("/sponsors")}>{m.nav.sponsors}</Link>
           <Link to={lp("/developers")}>{m.nav.developers}</Link>
           <Link to={lp("/brand-kit")}>{m.nav.brandKit}</Link>
