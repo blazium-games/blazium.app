@@ -1,6 +1,7 @@
 import type { Route } from "./+types/migrate";
 import style from "css/hub.module.css";
 import own from "css/platform.module.css";
+import mig from "css/migrate.module.css";
 import { Link, useRouteLoaderData } from "react-router";
 import { MetaTags } from "comps/metatags";
 import { publicAsset } from "~/lib/publicAsset";
@@ -22,6 +23,16 @@ ${t.intro}
 ## ${t.whyTitle}
 
 ${t.why.map(x => `- **${x.title}**: ${x.body}`).join("\n")}
+
+## ${t.compareTitle}
+
+${t.compareIntro}
+
+| ${t.compareHeaders.join(" | ")} |
+|---|---|---|---|
+${t.compareRows.map(r => `| ${r.feature} | ${r.godot} | ${r.redot} | ${r.blazium} |`).join("\n")}
+
+${t.compareNote}
 
 ## ${t.lineTitle}
 
@@ -93,6 +104,29 @@ export default ({ }: Route.ComponentProps) => {
         <ul className={own["cards"]}>
           {t.why.map(x => <li key={x.title}><h3>{x.title}</h3><p>{x.body}</p></li>)}
         </ul>
+      </section>
+
+      <section className={own["group"]} aria-labelledby="compare">
+        <h2 id="compare">{t.compareTitle}</h2>
+        <p>{t.compareIntro}</p>
+        <div className={own["tableWrap"]}>
+          <table className={`${own["plans"]} ${mig["compare"]}`}>
+            <thead>
+              <tr>{t.compareHeaders.map(h => <th scope="col" key={h}>{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {t.compareRows.map(r => (
+                <tr key={r.feature}>
+                  <th scope="row">{r.feature}</th>
+                  <td>{r.godot}</td>
+                  <td>{r.redot}</td>
+                  <td>{r.blazium}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className={mig["note"]}>{t.compareNote}</p>
       </section>
 
       <section className={own["group"]} aria-labelledby="lines">
