@@ -1,7 +1,31 @@
 .main {
-  img {
+  img,
+  video {
     border: var(--card-border);
     border-radius: var(--spacing-3xs);
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: var(--color-bg);
+  }
+
+  figcaption {
+    margin-top: var(--spacing-3xs);
+    color: var(--color-text-muted);
+    font-size: 0.875em;
+  }
+
+  .videos-note {
+    margin-top: var(--spacing-xs);
+    color: var(--color-text-muted);
+
+    a {
+      color: var(--color-accent);
+      text-decoration: underline;
+    }
   }
 
   hgroup {

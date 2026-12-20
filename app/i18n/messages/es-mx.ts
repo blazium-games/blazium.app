@@ -57,6 +57,10 @@ export const esMx = {
   featuresPage: {
     title: "Funciones",
     description: "De los juegos a las aplicaciones, Blazium Engine te da todo lo que necesitas para empezar, publicar, crecer y destacar entre la multitud.",
+    videosNote: "{count} de las funciones de abajo tienen una grabación: una prueba real del módulo en Blazium 0.9.83 o un recorrido por la herramienta.",
+    videosLink: "Ver todos los videos",
+    testRunCaption: "Prueba real en Blazium 0.9.83",
+    tourCaption: "Recorrido grabado",
   },
   download: {
     pageTitle: "Descargar Blazium Engine",

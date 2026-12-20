@@ -57,6 +57,10 @@ export const zhTw = {
   featuresPage: {
     title: "功能",
     description: "從遊戲到應用程式，Blazium Engine 給你起步、推出、成長到脫穎而出所需要的一切。",
+    videosNote: "下面有 {count} 項功能附有錄影：在 Blazium 0.9.83 上實際執行的模組測試，或工具導覽。",
+    videosLink: "查看所有影片",
+    testRunCaption: "在 Blazium 0.9.83 上的實際測試",
+    tourCaption: "錄製的導覽",
   },
   download: {
     pageTitle: "下載 Blazium Engine",

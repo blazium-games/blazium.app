@@ -57,6 +57,10 @@ export const tl = {
   featuresPage: {
     title: "Mga Tampok",
     description: "Mula sa mga laro hanggang sa mga aplikasyon, ibinibigay ng Blazium Engine ang lahat ng kailangan mo para magsimula, mailabas, lumago, at hindi mawala sa karamihan.",
+    videosNote: "{count} sa mga feature sa ibaba ang may recording: isang totoong test run ng module sa Blazium 0.9.83, o isang tour ng tool.",
+    videosLink: "Tingnan ang lahat ng video",
+    testRunCaption: "Totoong test run sa Blazium 0.9.83",
+    tourCaption: "Naka-record na tour",
   },
   download: {
     pageTitle: "I-download ang Blazium Engine",

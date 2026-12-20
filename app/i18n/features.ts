@@ -1,4 +1,4 @@
-import { featuresList } from "~/data/features";
+import { featuresList, type FeatureVideo } from "~/data/features";
 import type { Locale } from "./locale";
 import * as de from "./features.de";
 import * as esEs from "./features.es-es";
@@ -52,6 +52,7 @@ export type LocalizedFeatureGroup = {
   features: {
     id: string;
     img: string;
+    video?: FeatureVideo;
     title: string;
     description: string;
     links?: { url: string; label: string }[];
@@ -81,6 +82,7 @@ export function localizeFeatures(locale: Locale): LocalizedFeatureGroup[] {
         return {
           id: featureSlug(feature.title),
           img: feature.img,
+          ...("video" in feature ? { video: feature.video } : {}),
           title: translated?.title ?? feature.title,
           description: translated?.description ?? feature.description,
           ...(links ? { links } : {}),

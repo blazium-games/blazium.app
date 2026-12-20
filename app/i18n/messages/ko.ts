@@ -57,6 +57,10 @@ export const ko = {
   featuresPage: {
     title: "기능",
     description: "게임부터 애플리케이션까지, Blazium Engine은 시작하고, 출시하고, 키우고, 사람들 사이에서 돋보이는 데 필요한 모든 것을 제공합니다.",
+    videosNote: "아래 기능 중 {count}개에는 영상이 있습니다. Blazium 0.9.83에서 실제로 돌린 모듈 테스트나 도구 둘러보기입니다.",
+    videosLink: "모든 영상 보기",
+    testRunCaption: "Blazium 0.9.83에서 실제 테스트",
+    tourCaption: "녹화한 둘러보기",
   },
   download: {
     pageTitle: "Blazium Engine 다운로드",

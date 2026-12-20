@@ -243,6 +243,22 @@ export const features = {
     title: "빌드 워터마크",
     description: "내보낸 빌드에 신원과 저작권 주장을 표시해 두고, 나중에 파일을 검사해 그 증거를 찾습니다. 게임이 유출되거나 다른 사람 이름으로 다시 올라왔을 때 유용합니다.",
   },
+  "Blazium Hub": {
+    title: "Blazium Hub",
+    description: "Blazium Hub는 Windows와 Linux용 무료 데스크톱 앱입니다. 에디터 버전을 설치하고 전환하며, 모든 프로젝트를 여는 버전과 함께 한 목록에서 관리하고, 템플릿으로 시작하고, 엔진 소식을 읽고, Blazium Games에 게시할 수 있습니다. 크래시 리포트와 버그 티켓도 같은 창에서 다룹니다.",
+  },
+  "Multi-User Editing": {
+    title: "다중 사용자 편집",
+    description: "여러 사람이 같은 프로젝트를 동시에 편집할 수 있고, 고스트 커서로 다른 사람이 어디서 작업 중인지 보입니다. 각자 뷰어, 편집자, 관리자로 참여하며, 세션에 비밀번호를 걸 수 있고 로그인에 서명된 JWT 토큰을 쓸 수 있습니다. 테스트는 역할, 토큰 검증, 세션 시작과 종료, 에디터 독을 다룹니다.",
+  },
+  "Skills for AI Coding Assistants": {
+    title: "AI 코딩 어시스턴트용 스킬",
+    description: "Blazium Skills는 Claude Code, Cursor, Codex, Grok에게 Blazium으로 개발하는 법을 알려 줍니다. blazium_4.8 라인에 실제로 있는 API만 쓰는 7개 팩, 113개의 테스트된 스킬과 작업에 필요한 것만 불러오는 라우터가 있습니다. Blazium Subagents는 51개 에이전트로 된 게임 스튜디오를 더합니다. 무료이며 MIT 라이선스입니다.",
+  },
+  "DDDBrowser Levels": {
+    title: "DDDBrowser 레벨",
+    description: "스폰, 포털, 볼륨, 모델, 텍스트, 이미지, 오디오, Luau 스크립트용 노드로 DDDBrowser 레벨을 만듭니다. 익스포터가 씬을 검사해 OBJ 메시와 에셋을 담은 scene.json을 쓰고, 로컬 미리보기 서버가 결과를 제공해 브라우저에서 바로 해 볼 수 있습니다.",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -275,6 +291,10 @@ export const featureLinkLabels = {
   "GDK module tests": "GDK 모듈 테스트",
   "Crash Reporter module tests": "크래시 리포터 모듈 테스트",
   "Analytics module tests": "분석 모듈 테스트",
-  "Watch the test run": "테스트 실행 보기",
   "Test project": "테스트 프로젝트",
+  "Live wallpaper test run": "라이브 배경화면 테스트",
+  "Autorun test run": "자동 실행 테스트",
+  "Learn more": "자세히 보기",
+  "Multi-user editor module tests": "다중 사용자 모듈 테스트",
+  "DDDBrowser module tests": "DDDBrowser 모듈 테스트",
 } as const satisfies Record<FeatureLinkLabel, string>;

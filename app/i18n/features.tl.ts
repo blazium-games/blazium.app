@@ -243,6 +243,22 @@ export const features = {
     title: "Pagmamarka ng build",
     description: "Minamarkahan ang mga exported build mo ng pagkakakilanlan at copyright claim, at sinusuri ang isang file sa ibang pagkakataon para mahanap ang ebidensyang iyon. Kapaki-pakinabang kapag na-leak ang laro o in-upload muli sa pangalan ng iba.",
   },
+  "Blazium Hub": {
+    title: "Blazium Hub",
+    description: "Ang Blazium Hub ay libreng desktop app para sa Windows at Linux. Mag-install at magpalit ng bersyon ng editor, ilagay ang lahat ng project sa iisang listahan kasama ang bersyong nagbubukas dito, magsimula sa template, magbasa ng balita tungkol sa engine, at mag-publish sa Blazium Games, kasama ang crash report at bug ticket sa parehong window.",
+  },
+  "Multi-User Editing": {
+    title: "Sabayang pag-edit",
+    description: "Puwedeng sabay-sabay na i-edit ng ilang tao ang iisang project, at ipinapakita ng ghost cursor kung saan nagtatrabaho ang iba. Sumasali ang bawat isa bilang viewer, editor o admin, puwedeng lagyan ng password ang session, at puwedeng gumamit ng signed JWT token sa pag-sign in. Saklaw ng test ang mga role, pag-check ng token, pagsisimula at paghinto ng session, at ang dock ng editor.",
+  },
+  "Skills for AI Coding Assistants": {
+    title: "Skills para sa mga AI coding assistant",
+    description: "Tinuturuan ng Blazium Skills ang Claude Code, Cursor, Codex at Grok kung paano gumawa gamit ang Blazium: 113 na nasubok na skill sa 7 pack na gumagamit lang ng mga API na talagang nasa blazium_4.8 line, at isang router na naglo-load lang ng iilang kailangan ng isang task. Nagdadagdag ang Blazium Subagents ng game studio na may 51 agent. Libre at MIT licensed.",
+  },
+  "DDDBrowser Levels": {
+    title: "Mga level ng DDDBrowser",
+    description: "Gumawa ng mga level para sa DDDBrowser gamit ang mga node para sa spawn, portal, volume, model, text, larawan, audio at Luau script. Sinusuri ng exporter ang scene at isinusulat ang scene.json kasama ang mga OBJ mesh at asset, at may lokal na preview server para masubukan mo ito sa browser.",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -275,6 +291,10 @@ export const featureLinkLabels = {
   "GDK module tests": "Mga test ng module ng GDK",
   "Crash Reporter module tests": "Mga test ng module ng Crash Reporter",
   "Analytics module tests": "Mga test ng module ng Analytics",
-  "Watch the test run": "Panoorin ang takbo ng mga test",
   "Test project": "Test project",
+  "Live wallpaper test run": "Test run ng live wallpaper",
+  "Autorun test run": "Test run ng autorun",
+  "Learn more": "Alamin pa",
+  "Multi-user editor module tests": "Mga test ng multi-user module",
+  "DDDBrowser module tests": "Mga test ng DDDBrowser module",
 } as const satisfies Record<FeatureLinkLabel, string>;

@@ -243,6 +243,22 @@ export const features = {
     title: "构建水印",
     description: "为导出的构建打上身份和版权声明标记，之后可扫描文件找回这些证据。适用于游戏泄露或被他人冒名重新上传的情况。",
   },
+  "Blazium Hub": {
+    title: "Blazium Hub",
+    description: "Blazium Hub 是一款免费的 Windows 和 Linux 桌面应用。安装并切换编辑器版本，把所有项目连同打开它们的版本放在一个列表里，从模板开始，阅读引擎新闻，并发布到 Blazium Games，崩溃报告和缺陷工单也在同一个窗口里处理。",
+  },
+  "Multi-User Editing": {
+    title: "多人协同编辑",
+    description: "多人可以同时编辑同一个项目，幽灵光标会显示其他人正在哪里工作。每个人以查看者、编辑者或管理员身份加入，会话可以设置密码，登录可以使用签名的 JWT 令牌。测试覆盖角色、令牌校验、启动和停止会话以及编辑器面板。",
+  },
+  "Skills for AI Coding Assistants": {
+    title: "面向 AI 编程助手的技能",
+    description: "Blazium Skills 教 Claude Code、Cursor、Codex 和 Grok 如何用 Blazium 开发：7 个包共 113 个经过测试的技能，只使用 blazium_4.8 线上真实存在的 API，并由一个路由器只加载任务需要的那几个。Blazium Subagents 还提供一个由 51 个智能体组成的游戏工作室。免费，MIT 许可。",
+  },
+  "DDDBrowser Levels": {
+    title: "DDDBrowser 关卡",
+    description: "用出生点、传送门、区域、模型、文字、图片、音频和 Luau 脚本节点为 DDDBrowser 制作关卡。导出器会检查场景，写出包含 OBJ 网格和资源的 scene.json，本地预览服务器会提供结果，方便在浏览器里试玩。",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -275,6 +291,10 @@ export const featureLinkLabels = {
   "GDK module tests": "GDK 模块测试",
   "Crash Reporter module tests": "崩溃报告模块测试",
   "Analytics module tests": "数据分析模块测试",
-  "Watch the test run": "观看测试运行",
   "Test project": "测试项目",
+  "Live wallpaper test run": "动态壁纸测试",
+  "Autorun test run": "自动运行测试",
+  "Learn more": "了解更多",
+  "Multi-user editor module tests": "多人编辑模块测试",
+  "DDDBrowser module tests": "DDDBrowser 模块测试",
 } as const satisfies Record<FeatureLinkLabel, string>;

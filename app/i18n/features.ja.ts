@@ -243,6 +243,22 @@ export const features = {
     title: "ビルドの透かし",
     description: "書き出したビルドに身元と著作権の主張を埋め込み、あとでファイルをスキャンしてその証拠を見つけます。ゲームが流出したり、他人の名前で再アップロードされたりしたときに役立ちます。",
   },
+  "Blazium Hub": {
+    title: "Blazium Hub",
+    description: "Blazium HubはWindowsとLinux向けの無料デスクトップアプリです。エディターのバージョンをインストールして切り替え、すべてのプロジェクトを開くバージョンと一緒に一覧で管理し、テンプレートから始め、エンジンのニュースを読み、Blazium Gamesに公開できます。クラッシュレポートやバグチケットも同じウィンドウで扱えます。",
+  },
+  "Multi-User Editing": {
+    title: "複数人での同時編集",
+    description: "複数の人が同じプロジェクトを同時に編集でき、ゴーストカーソルで他の人の作業場所がわかります。参加者は閲覧者、編集者、管理者のいずれかとして参加し、セッションにはパスワードを設定でき、サインインには署名付きJWTトークンを使えます。テストではロール、トークンの検証、セッションの開始と終了、エディターのドックを確認しています。",
+  },
+  "Skills for AI Coding Assistants": {
+    title: "AIコーディングアシスタント向けスキル",
+    description: "Blazium Skillsは、Claude Code、Cursor、Codex、GrokにBlaziumでの開発方法を教えます。blazium_4.8系に実在するAPIだけを使う、7パック・113個のテスト済みスキルと、タスクに必要なものだけを読み込むルーターがあります。Blazium Subagentsは51エージェントのゲームスタジオを追加します。無料、MITライセンスです。",
+  },
+  "DDDBrowser Levels": {
+    title: "DDDBrowserのレベル",
+    description: "スポーン、ポータル、ボリューム、モデル、テキスト、画像、音声、Luauスクリプト用のノードでDDDBrowserのレベルを作れます。エクスポーターはシーンを検証してOBJメッシュやアセットと一緒にscene.jsonを書き出し、ローカルのプレビューサーバーで結果をブラウザで試せます。",
+  },
 } as const satisfies Record<FeatureTitle, { readonly title: string; readonly description: string }>;
 
 export const featureLinkLabels = {
@@ -275,6 +291,10 @@ export const featureLinkLabels = {
   "GDK module tests": "GDK モジュールのテスト",
   "Crash Reporter module tests": "クラッシュレポーターモジュールのテスト",
   "Analytics module tests": "アナリティクスモジュールのテスト",
-  "Watch the test run": "テスト実行を見る",
   "Test project": "テストプロジェクト",
+  "Live wallpaper test run": "ライブ壁紙のテスト",
+  "Autorun test run": "自動実行のテスト",
+  "Learn more": "詳しく見る",
+  "Multi-user editor module tests": "同時編集モジュールのテスト",
+  "DDDBrowser module tests": "DDDBrowserモジュールのテスト",
 } as const satisfies Record<FeatureLinkLabel, string>;

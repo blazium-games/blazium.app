@@ -57,6 +57,10 @@ export const ja = {
   featuresPage: {
     title: "機能",
     description: "ゲームからアプリケーションまで、作り始め、出荷し、育て、埋もれないために必要なものを Blazium Engine が提供します。",
+    videosNote: "以下の機能のうち{count}件には録画があります。Blazium 0.9.83での実際のモジュールテスト、またはツールの紹介です。",
+    videosLink: "すべての動画を見る",
+    testRunCaption: "Blazium 0.9.83での実際のテスト",
+    tourCaption: "録画した紹介",
   },
   download: {
     pageTitle: "Blazium Engine をダウンロード",
