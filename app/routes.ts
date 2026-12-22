@@ -24,6 +24,7 @@ function pageRoutes(id: string): RouteConfigEntry[] {
     route("features", "routes/features.tsx", { id: `${id}-features` }),
     route("platform", "routes/platform.tsx", { id: `${id}-platform` }),
     route("ai-agents", "routes/ai-agents.tsx", { id: `${id}-ai-agents` }),
+    route("connectors", "routes/connectors.tsx", { id: `${id}-connectors` }),
     route("migrate", "routes/migrate.tsx", { id: `${id}-migrate` }),
     route("sponsors", "routes/sponsors.tsx", { id: `${id}-sponsors` }),
     route("developers", "routes/developers.tsx", { id: `${id}-developers` }),

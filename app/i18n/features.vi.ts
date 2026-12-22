@@ -253,7 +253,7 @@ export const features = {
   },
   "Skills for AI Coding Assistants": {
     title: "Skill cho trợ lý lập trình AI",
-    description: "Blazium Skills dạy Claude Code, Cursor, Codex và Grok cách làm game với Blazium: 113 skill đã kiểm thử trong 7 gói, chỉ dùng các API thật sự có trên nhánh blazium_4.8, cùng một router chỉ nạp vài skill mà tác vụ cần. Blazium Subagents thêm một studio game gồm 51 agent. Miễn phí, giấy phép MIT.",
+    description: "Blazium Skills dạy Claude Code, Cursor, Codex và Grok cách làm game với Blazium: 114 skill đã kiểm thử trong 7 gói, chỉ dùng các API thật sự có trên nhánh blazium_4.8, cùng một router chỉ nạp vài skill mà tác vụ cần. Blazium Subagents thêm một studio game gồm 51 agent. Miễn phí, giấy phép MIT.",
   },
   "DDDBrowser Levels": {
     title: "Màn chơi DDDBrowser",
@@ -295,6 +295,7 @@ export const featureLinkLabels = {
   "Live wallpaper test run": "Kiểm thử hình nền động",
   "Autorun test run": "Kiểm thử autorun",
   "Learn more": "Tìm hiểu thêm",
+  "Connectors": "Trình kết nối",
   "Multi-user editor module tests": "Kiểm thử module nhiều người",
   "DDDBrowser module tests": "Kiểm thử module DDDBrowser",
 } as const satisfies Record<FeatureLinkLabel, string>;

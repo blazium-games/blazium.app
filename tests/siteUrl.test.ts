@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { LOCALES, localePath } from "../app/i18n/locale.ts";
 import {
   findLocalUrls,
+  findPublicationLeaks,
   normalizeBasePath,
   pageUrls,
   SITE_ORIGIN,
@@ -194,4 +195,11 @@ test("findLocalUrls ignores public URLs and look-alike hosts", () => {
     <a href="https://mylocalhost.dev/">y</a>
     <p>Run it on localhost.</p>`;
   assert.deepEqual(findLocalUrls(html), []);
+});
+
+test("only the literal inline code example may point at the local editor", () => {
+  const endpoint = "http://127.0.0.1:6506/mcp";
+  assert.deepEqual(findPublicationLeaks("<code>" + endpoint + "</code> `" + endpoint + "`"), []);
+  assert.deepEqual(findPublicationLeaks('<link rel="canonical" href="' + endpoint + '" />'), [endpoint]);
+  assert.deepEqual(findPublicationLeaks("<code>" + endpoint + "/other</code>"), [endpoint + "/other"]);
 });

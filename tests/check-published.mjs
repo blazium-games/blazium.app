@@ -3,7 +3,7 @@ import { setTimeout as wait } from "node:timers/promises";
 import { createHash } from "node:crypto";
 import { localeFromPathname } from "../app/i18n/locale.ts";
 import { markdownPaths } from "../app/lib/markdownPaths.ts";
-import { findLocalUrls } from "../app/lib/siteUrl.ts";
+import { findPublicationLeaks } from "../app/lib/siteUrl.ts";
 const origin = "https://blazium.app";
 const checkAll = process.argv.includes("--all");
 const local = process.argv.includes("--local");
@@ -35,7 +35,7 @@ function inspect(html, url) {
   const alternates = [...html.matchAll(/<link\b(?=[^>]*rel="alternate")(?=[^>]*type="text\/markdown")[^>]*\bhref="([^"]+)"/gi)];
   if (alternates.length !== 1) throw new Error(url + " must link to exactly one Markdown page");
   markdown.add(alternates[0][1]);
-  if (findLocalUrls(html).length) throw new Error(url + " contains a local address");
+  if (findPublicationLeaks(html).length) throw new Error(url + " contains a local address");
   for (const [key, re] of [
     ["canonical", /<link\b(?=[^>]*\brel="canonical")[^>]*\bhref="([^"]+)"/gi],
     ["og:url", /<meta\b(?=[^>]*\bproperty="og:url")[^>]*\bcontent="([^"]+)"/gi],
@@ -49,7 +49,7 @@ if (!robots.includes(origin + "/sitemap.xml")) throw new Error("robots.txt does 
 const xml = await read("/sitemap.xml", "text/xml");
 const short = await read("/llms.txt", "text/plain");
 const full = await read("/llms-full.txt", "text/plain");
-if (!short.includes(origin + "/llms-full.txt") || findLocalUrls(short + full).length) {
+if (!short.includes(origin + "/llms-full.txt") || findPublicationLeaks(short + full).length) {
   throw new Error("Missing discovery link or local address in agent pages");
 }
 for (const name of markdownPaths) {
@@ -92,6 +92,6 @@ for (const name of markdownPaths) {
 }
 await each(markdown, async url => {
   const source = await read(url, "text/markdown");
-  if (findLocalUrls(source).length) throw new Error("Local address in " + url);
+  if (findPublicationLeaks(source).length) throw new Error("Local address in " + url);
 });
 console.log("Verified " + selected.length + " pages, " + markdown.size + " Markdown documents and both discovery indexes.");

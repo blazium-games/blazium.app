@@ -253,7 +253,7 @@ export const features = {
   },
   "Skills for AI Coding Assistants": {
     title: "Skills für KI-Coding-Assistenten",
-    description: "Blazium Skills bringt Claude Code, Cursor, Codex und Grok bei, mit Blazium zu entwickeln: 113 getestete Skills in 7 Paketen, die nur APIs verwenden, die es auf der blazium_4.8-Linie wirklich gibt, mit einem Router, der nur die wenigen lädt, die eine Aufgabe braucht. Blazium Subagents ergänzt ein Spielestudio aus 51 Agenten. Kostenlos und unter MIT-Lizenz.",
+    description: "Blazium Skills bringt Claude Code, Cursor, Codex und Grok bei, mit Blazium zu entwickeln: 114 getestete Skills in 7 Paketen, die nur APIs verwenden, die es auf der blazium_4.8-Linie wirklich gibt, mit einem Router, der nur die wenigen lädt, die eine Aufgabe braucht. Blazium Subagents ergänzt ein Spielestudio aus 51 Agenten. Kostenlos und unter MIT-Lizenz.",
   },
   "DDDBrowser Levels": {
     title: "DDDBrowser-Level",
@@ -295,6 +295,7 @@ export const featureLinkLabels = {
   "Live wallpaper test run": "Testlauf Live-Hintergrund",
   "Autorun test run": "Testlauf Autorun",
   "Learn more": "Mehr erfahren",
+  "Connectors": "Konnektoren",
   "Multi-user editor module tests": "Tests für das Multi-User-Modul",
   "DDDBrowser module tests": "Tests für das DDDBrowser-Modul",
 } as const satisfies Record<FeatureLinkLabel, string>;

@@ -12,6 +12,7 @@ jobs:
           cache: npm
           node-version: 24
       - run: npm ci
+      - run: node scripts/sync-connectors.mjs --check
       - run: npm test
       - run: npm run typecheck
       - run: npm run build

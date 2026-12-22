@@ -2,6 +2,7 @@ import type { Route } from "../metadata/+types/llmstxt";
 import { LINKS } from "~/data/links";
 import { defaults } from "comps/metatags";
 import { en as copy } from "~/i18n/pages/en";
+import { agents } from "~/data/connectors.json";
 import { loadArticles } from "~/lib/articlesRss";
 
 import { SITE_ORIGIN as HOST } from "~/lib/siteUrl";
@@ -74,7 +75,8 @@ Blazium (blazium.app) is a free, open-source game engine based on Godot. Blazium
 - [Blazium Toolchain](${HOST}/download/toolchain): Builds Blazium games for PlayStation 1, 2 and 3, PSP, Nintendo 64, GameCube, Wii, Wii U, Switch and Interactive DVD, and runs them in emulators. GPL-3.0-or-later; on npm as @blazium-engine/toolchain.
 - [Blazium Crash Reporter](${HOST}/download/crash-reporter): Review and send pending reports on Windows and Linux. Set app_id and the exact build_id for a registered game build. [Blazium Games setup guide](https://docs.blazium.games/docs/crash-reporting).
 - [Data and consent](${HOST}/data): Editor and Hub controls, crash reports and attachments.
-- [Blazium for AI coding assistants](${HOST}/ai-agents): Blazium Skills (skill packs; npm @blazium-engine/skills; https://github.com/blazium-games/blazium-skills) and Blazium Subagents (a 51-agent studio; npm @blazium-engine/subagents; https://github.com/blazium-games/blazium-subagents) for Claude Code, Cursor, Codex and Grok, plus the editor MCP server (port 6506), game MCP (6507), remote control (6508), ACP via blazium-cli acp, and Autowork tests. Markdown: ${HOST}/ai-agents.md
+- [Blazium for AI coding assistants](${HOST}/ai-agents): Blazium Skills (skill packs; npm @blazium-engine/skills; https://github.com/blazium-games/blazium-skills) and Blazium Subagents (a 51-agent studio; npm @blazium-engine/subagents; https://github.com/blazium-games/blazium-subagents) for AI coding assistants, plus the editor MCP server (port 6506), game MCP (6507), remote control (6508), ACP via blazium-cli acp, and Autowork tests. Markdown: ${HOST}/ai-agents.md
+- [Blazium Engine connectors](${HOST}/connectors) · Local editor MCP setup for ${agents.filter(a => a.editorCommand).map(a => a.name).join(", ")}. Markdown ${HOST}/connectors.md. Hosted store and player connections use https://docs.blazium.games/docs/connectors.
 - [Move from Godot or Redot](${HOST}/migrate): Which Blazium version opens your Godot 3, Godot 4 or Redot project, the project.godot to project.blazium conversion (backup kept as project.godot.bak, .godot/ cache reused), what carries over and the caveats. Markdown: ${HOST}/migrate.md
 - [Features](${HOST}/features): Every engine feature and module.
 

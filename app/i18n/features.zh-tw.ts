@@ -253,7 +253,7 @@ export const features = {
   },
   "Skills for AI Coding Assistants": {
     title: "給 AI 程式助理的技能",
-    description: "Blazium Skills 教 Claude Code、Cursor、Codex 與 Grok 如何用 Blazium 開發：7 個套件共 113 個經過測試的技能，只使用 blazium_4.8 線上真正存在的 API，並由路由器只載入任務需要的幾個。Blazium Subagents 另外提供由 51 個代理組成的遊戲工作室。免費，MIT 授權。",
+    description: "Blazium Skills 教 Claude Code、Cursor、Codex 與 Grok 如何用 Blazium 開發：7 個套件共 114 個經過測試的技能，只使用 blazium_4.8 線上真正存在的 API，並由路由器只載入任務需要的幾個。Blazium Subagents 另外提供由 51 個代理組成的遊戲工作室。免費，MIT 授權。",
   },
   "DDDBrowser Levels": {
     title: "DDDBrowser 關卡",
@@ -295,6 +295,7 @@ export const featureLinkLabels = {
   "Live wallpaper test run": "動態桌布測試",
   "Autorun test run": "自動執行測試",
   "Learn more": "了解更多",
+  "Connectors": "連接器",
   "Multi-user editor module tests": "多人編輯模組測試",
   "DDDBrowser module tests": "DDDBrowser 模組測試",
 } as const satisfies Record<FeatureLinkLabel, string>;

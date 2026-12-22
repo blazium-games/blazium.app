@@ -44,6 +44,10 @@ const urls: sitemapURL[] = [{
   changefreq: "monthly",
   priority: 0.8,
 }, {
+  loc: "/connectors",
+  changefreq: "monthly",
+  priority: 0.7,
+}, {
   loc: "/ai-agents",
   changefreq: "monthly",
   priority: 0.7,

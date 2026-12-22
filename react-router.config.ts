@@ -2,7 +2,7 @@ import { copyFileSync, existsSync, readdirSync, readFileSync, cpSync, rmSync } f
 import { join, relative } from "node:path";
 import type { Config } from "@react-router/dev/config";
 import { loadArticles } from "./app/lib/articlesRss";
-import { findLocalUrls, SITE_ORIGIN } from "./app/lib/siteUrl";
+import { findPublicationLeaks, SITE_ORIGIN } from "./app/lib/siteUrl";
 
 const isPagesPreview = process.env["GITHUB_PAGES"] === "true";
 const pagesBase = "/blazium.app/";
@@ -15,12 +15,14 @@ const prerender = [
   "/features",
   "/platform",
   "/ai-agents",
+  "/connectors",
   "/sponsors",
   "/developers",
   "/brand-kit",
   "/features.md",
   "/platform.md",
   "/ai-agents.md",
+  "/connectors.md",
   "/sponsors.md",
   "/developers.md",
   "/brand-kit.md",
@@ -85,7 +87,7 @@ function listHtmlFiles(dir: string): string[] {
 /** Prerender runs against http://localhost:<port>; none of that may reach published HTML. */
 function assertNoLocalUrls(clientDir: string) {
   const leaks = listHtmlFiles(clientDir).flatMap((file) =>
-    findLocalUrls(readFileSync(file, "utf8")).map((url) => `  ${relative(clientDir, file)}: ${url}`),
+    findPublicationLeaks(readFileSync(file, "utf8")).map((url) => `  ${relative(clientDir, file)}: ${url}`),
   );
   if (leaks.length) {
     throw new Error(`Prerendered HTML contains localhost URLs (expected ${SITE_ORIGIN}):\n${leaks.join("\n")}`);

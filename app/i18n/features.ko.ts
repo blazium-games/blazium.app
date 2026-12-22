@@ -253,7 +253,7 @@ export const features = {
   },
   "Skills for AI Coding Assistants": {
     title: "AI 코딩 어시스턴트용 스킬",
-    description: "Blazium Skills는 Claude Code, Cursor, Codex, Grok에게 Blazium으로 개발하는 법을 알려 줍니다. blazium_4.8 라인에 실제로 있는 API만 쓰는 7개 팩, 113개의 테스트된 스킬과 작업에 필요한 것만 불러오는 라우터가 있습니다. Blazium Subagents는 51개 에이전트로 된 게임 스튜디오를 더합니다. 무료이며 MIT 라이선스입니다.",
+    description: "Blazium Skills는 Claude Code, Cursor, Codex, Grok에게 Blazium으로 개발하는 법을 알려 줍니다. blazium_4.8 라인에 실제로 있는 API만 쓰는 7개 팩, 114개의 테스트된 스킬과 작업에 필요한 것만 불러오는 라우터가 있습니다. Blazium Subagents는 51개 에이전트로 된 게임 스튜디오를 더합니다. 무료이며 MIT 라이선스입니다.",
   },
   "DDDBrowser Levels": {
     title: "DDDBrowser 레벨",
@@ -295,6 +295,7 @@ export const featureLinkLabels = {
   "Live wallpaper test run": "라이브 배경화면 테스트",
   "Autorun test run": "자동 실행 테스트",
   "Learn more": "자세히 보기",
+  "Connectors": "커넥터",
   "Multi-user editor module tests": "다중 사용자 모듈 테스트",
   "DDDBrowser module tests": "DDDBrowser 모듈 테스트",
 } as const satisfies Record<FeatureLinkLabel, string>;
