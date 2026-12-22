@@ -1,24 +1,7 @@
 import { type RouteConfig, type RouteConfigEntry, index, prefix, route, layout } from "@react-router/dev/routes";
 import { LOCALES } from "./i18n/locale";
 
-const markdownPaths = [
-  "index.md",
-  "download.md",
-  "download/hub.md",
-  "download/cli.md",
-  "download/toolchain.md",
-  "download/crash-reporter.md",
-  "download/editor.md",
-  "news.md",
-  "features.md",
-  "platform.md",
-  "ai-agents.md",
-  "migrate.md",
-  "sponsors.md",
-  "developers.md",
-  "changelog.md",
-  "brand-kit.md",
-];
+import { markdownPaths } from "./lib/markdownPaths";
 
 function pageRoutes(id: string): RouteConfigEntry[] {
   return [
@@ -51,6 +34,10 @@ function pageRoutes(id: string): RouteConfigEntry[] {
 }
 
 export default [
+  route("llms-full.txt", "routes/metadata/full.tsx"),
+  route(".well-known/agent-skills", "routes/metadata/skills.ts", { id: "skills-index" }),
+  route(".well-known/agent-skills/index.json", "routes/metadata/skills.ts", { id: "skills-json" }),
+  route(".well-known/agent-skills/:name/SKILL.md", "routes/metadata/skills.ts", { id: "skill-md" }),
   route("llms.txt", "routes/metadata/llmstxt.tsx"),
   route("sitemap.xml", "routes/metadata/sitemap.tsx"),
 

@@ -18,7 +18,7 @@ jobs:
         run: |
           sleep 300
           for delay in 30 60 90 120 180; do
-            if node tests/check-published.mjs; then exit 0; fi
+            if node tests/check-published.mjs --all; then exit 0; fi
             sleep "$delay"
           done
-          node tests/check-published.mjs
+          node tests/check-published.mjs --all

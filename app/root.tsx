@@ -12,6 +12,7 @@ import { isbot } from "isbot";
 import { publicAsset } from "~/lib/publicAsset";
 import { LOCALE_META, LOCALES, localeFromPathname, type Locale } from "~/i18n/locale";
 import { pageUrls, SITE_ORIGIN } from "~/lib/siteUrl";
+import { markdownPaths } from "~/lib/markdownPaths";
 import { messages } from "~/i18n/messages";
 
 export default ({ loaderData }: Route.ComponentProps) => {
@@ -40,6 +41,9 @@ export default ({ loaderData }: Route.ComponentProps) => {
         <link rel="apple-touch-icon" href={publicAsset("/images/Brand Kit/Logo/PNG/Blazium_Logo.png")} />
         <link rel="alternate" type="application/rss+xml" title="Blazium Engine news" href="https://cdn.blazium.app/articles/rss.xml" />
         <link rel="canonical" href={loaderData.url} />
+        {loaderData.markdown && (
+          <link rel="alternate" type="text/markdown" hrefLang="en" href={loaderData.markdown} />
+        )}
         {LOCALES.map((code) => (
           <link key={code} rel="alternate" hrefLang={LOCALE_META[code].htmlLang} href={loaderData.alternates[code]} />
         ))}
@@ -63,12 +67,23 @@ export function loader({ request }: Route.LoaderArgs) {
   // http://localhost:<port>/<base>/<page>.data. See ~/lib/siteUrl.
   const { locale, url, alternates } = pageUrls(new URL(request.url).pathname, import.meta.env.BASE_URL);
   return {
+    markdown: markdownUrl(alternates.en),
     isBot: isbot(request.headers.get("user-agent")),
     locale,
     origin: SITE_ORIGIN,
     url,
     alternates,
   };
+}
+
+// The readers and original articles currently have one shared Markdown copy.
+function markdownUrl(englishUrl: string) {
+  const path = new URL(englishUrl).pathname.slice(1);
+  const file = (path || "index") + ".md";
+  if (markdownPaths.some(name => name === file) || /^news\/[a-z0-9-]+$/i.test(path)) {
+    return SITE_ORIGIN + "/" + file;
+  }
+  return null;
 }
 
 function errorCopy(locale: Locale) {

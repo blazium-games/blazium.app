@@ -8,6 +8,8 @@ const isPagesPreview = process.env["GITHUB_PAGES"] === "true";
 const pagesBase = "/blazium.app/";
 
 const prerender = [
+  "/llms-full.txt",
+  "/.well-known/agent-skills/index.json",
   "/features",
   "/platform",
   "/ai-agents",

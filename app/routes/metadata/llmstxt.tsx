@@ -4,12 +4,16 @@ import { defaults } from "comps/metatags";
 import { en as copy } from "~/i18n/pages/en";
 import { loadArticles } from "~/lib/articlesRss";
 
-const HOST = "https://blazium.app";
+import { SITE_ORIGIN as HOST } from "~/lib/siteUrl";
 
 const base_content = 
 `# Blazium Engine
 
 > ${defaults.description}
+
+- [Complete English pages](${HOST}/llms-full.txt)
+- [Engine skills with checksums](${HOST}/.well-known/agent-skills/index.json)
+- [AI catalog](${HOST}/.well-known/ai-catalog.json)
 
 ## Key facts
 
@@ -69,7 +73,7 @@ Blazium (blazium.app) is a free, open-source game engine based on Godot. Blazium
 - [Blazium CLI](${HOST}/download/cli): Command-line tool for editors, starters, projects, remote control of a running editor, tests, AI agents (skills, MCP) and Steam and itch.io uploads. Also on npm as @blazium-engine/cli.
 - [Blazium Toolchain](${HOST}/download/toolchain): Builds Blazium games for PlayStation 1, 2 and 3, PSP, Nintendo 64, GameCube, Wii, Wii U, Switch and Interactive DVD, and runs them in emulators. GPL-3.0-or-later; on npm as @blazium-engine/toolchain.
 - [Blazium Crash Reporter](${HOST}/download/crash-reporter): Window that lets players send crash reports from Blazium games, the editor and the Hub, only after they confirm.
-- [Blazium for AI coding assistants](${HOST}/ai-agents): Blazium Skills (113 skills in 7 packs; npm @blazium-engine/skills; https://github.com/blazium-games/blazium-skills) and Blazium Subagents (a 51-agent studio; npm @blazium-engine/subagents; https://github.com/blazium-games/blazium-subagents) for Claude Code, Cursor, Codex and Grok, plus the editor MCP server (port 6506), game MCP (6507), remote control (6508), ACP via blazium-cli acp, and Autowork tests. Markdown: ${HOST}/ai-agents.md
+- [Blazium for AI coding assistants](${HOST}/ai-agents): Blazium Skills (skill packs; npm @blazium-engine/skills; https://github.com/blazium-games/blazium-skills) and Blazium Subagents (a 51-agent studio; npm @blazium-engine/subagents; https://github.com/blazium-games/blazium-subagents) for Claude Code, Cursor, Codex and Grok, plus the editor MCP server (port 6506), game MCP (6507), remote control (6508), ACP via blazium-cli acp, and Autowork tests. Markdown: ${HOST}/ai-agents.md
 - [Move from Godot or Redot](${HOST}/migrate): Which Blazium version opens your Godot 3, Godot 4 or Redot project, the project.godot to project.blazium conversion (backup kept as project.godot.bak, .godot/ cache reused), what carries over and the caveats. Markdown: ${HOST}/migrate.md
 - [Features](${HOST}/features): Every engine feature and module.
 
@@ -96,7 +100,7 @@ Blazium (blazium.app) is a free, open-source game engine based on Godot. Blazium
 export async function loader({ }: Route.LoaderArgs) {
   const index = await loadArticles();
   const latest_news = (index?.items ?? []).slice(0, 8).map(entry => 
-    `- [${entry.title}](/news/${entry.slug}): ${entry.description}`
+    `- [${entry.title}](${HOST}/news/${entry.slug}): ${entry.description}`
   ).join("\n");
 
   const content = base_content.replace("{{NEWS}}", `## Latest News\n${latest_news}`);

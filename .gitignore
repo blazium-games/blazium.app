@@ -5,3 +5,6 @@ build
 public/builds-data.json
 .env.local
 .env.*.local
+
+# Optional local Chrome guide cache. The skill itself is tracked.
+/.agents/skills/modern-web-guidance/guides/
