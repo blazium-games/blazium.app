@@ -1,0 +1,24 @@
+name: Check published page addresses
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Wait for production rollout and check published URLs
+        run: |
+          sleep 300
+          for delay in 30 60 90 120 180; do
+            if node tests/check-published.mjs; then exit 0; fi
+            sleep "$delay"
+          done
+          node tests/check-published.mjs

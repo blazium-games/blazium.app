@@ -4,7 +4,7 @@ import own from "css/platform.module.css";
 import { Link, useRouteLoaderData } from "react-router";
 import { FaGithub } from "react-icons/fa";
 import { IoBookOutline, IoPlayCircle } from "react-icons/io5";
-import { MetaTags } from "comps/metatags";
+import { MetaTags, absoluteUrl } from "comps/metatags";
 import { publicAsset } from "~/lib/publicAsset";
 import { useI18n } from "~/i18n/use-i18n";
 import { en as copy } from "~/i18n/pages/en";
@@ -85,7 +85,7 @@ export default ({ }: Route.ComponentProps) => {
     name: "Blazium Games",
     url: STORE,
     description: t.description,
-    logo: `${origin}${publicAsset("/images/Brand Kit/Logo/PNG/Blazium_Logo.png")}`,
+    logo: absoluteUrl(origin, "/images/Brand Kit/Logo/PNG/Blazium_Logo.png"),
     parentOrganization: { "@type": "Organization", name: "Divine Games, Inc." },
     sameAs: [DOCS, `${LINKS.github}`],
     makesOffer: [
@@ -108,13 +108,13 @@ export default ({ }: Route.ComponentProps) => {
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     codeRepository: LAUNCHER_REPO,
     publisher: { "@id": PLATFORM_ID },
-    screenshot: `${origin}${publicAsset("/images/platform/launcher-game.webp")}`,
+    screenshot: absoluteUrl(origin, "/images/platform/launcher-game.webp"),
     video: {
       "@type": "VideoObject",
       name: t.launcherTitle,
       description: t.launcherCaption,
-      contentUrl: `${origin}${publicAsset("/videos/platform/launcher-tour.mp4")}`,
-      thumbnailUrl: `${origin}${publicAsset("/images/platform/poster-launcher-tour.webp")}`,
+      contentUrl: absoluteUrl(origin, "/videos/platform/launcher-tour.mp4"),
+      thumbnailUrl: absoluteUrl(origin, "/images/platform/poster-launcher-tour.webp"),
       uploadDate: "2026-12-19",
     },
   };

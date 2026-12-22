@@ -1,7 +1,8 @@
-import { copyFileSync, existsSync, readdirSync, renameSync, rmSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { copyFileSync, existsSync, readdirSync, readFileSync, cpSync, rmSync } from "node:fs";
+import { join, relative } from "node:path";
 import type { Config } from "@react-router/dev/config";
 import { loadArticles } from "./app/lib/articlesRss";
+import { findLocalUrls, SITE_ORIGIN } from "./app/lib/siteUrl";
 
 const isPagesPreview = process.env["GITHUB_PAGES"] === "true";
 const pagesBase = "/blazium.app/";
@@ -50,22 +51,41 @@ async function getArticlesSlugs() {
   return index?.items.map(article => article.slug) ?? [];
 }
 
-function moveBuildEntry(src: string, dest: string) {
-  if (!existsSync(dest)) {
-    renameSync(src, dest);
-    return;
-  }
+function flattenPagesOutput(clientDir: string) {
+  const siteDir = join(clientDir, "blazium.app");
+  const indexPath = join(siteDir, "index.html");
+  if (!existsSync(indexPath)) return;
 
-  if (statSync(dest).isDirectory()) {
-    for (const entry of readdirSync(src)) {
-      moveBuildEntry(join(src, entry), join(dest, entry));
-    }
-    rmSync(src, { recursive: true, force: true });
-    return;
+  // GitHub Pages project sites already prefix URLs with /repo-name/.
+  // Flatten basename output so index.html lives at the artifact root.
+  for (const entry of readdirSync(siteDir)) {
+    cpSync(join(siteDir, entry), join(clientDir, entry), { recursive: true, force: true });
   }
+  rmSync(siteDir, { recursive: true, force: true, maxRetries: 3 });
 
-  rmSync(dest, { force: true });
-  renameSync(src, dest);
+  const rootIndex = join(clientDir, "index.html");
+  if (existsSync(rootIndex)) {
+    copyFileSync(rootIndex, join(clientDir, "404.html"));
+  }
+}
+
+function listHtmlFiles(dir: string): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return listHtmlFiles(path);
+    return entry.isFile() && entry.name.endsWith(".html") ? [path] : [];
+  });
+}
+
+/** Prerender runs against http://localhost:<port>; none of that may reach published HTML. */
+function assertNoLocalUrls(clientDir: string) {
+  const leaks = listHtmlFiles(clientDir).flatMap((file) =>
+    findLocalUrls(readFileSync(file, "utf8")).map((url) => `  ${relative(clientDir, file)}: ${url}`),
+  );
+  if (leaks.length) {
+    throw new Error(`Prerendered HTML contains localhost URLs (expected ${SITE_ORIGIN}):\n${leaks.join("\n")}`);
+  }
 }
 
 export default {
@@ -81,24 +101,11 @@ export default {
     ];
   },
   buildEnd(args) {
-    if (!isPagesPreview || !args.viteConfig.isProduction) return;
+    if (!args.viteConfig.isProduction) return;
 
     const clientDir = join(process.cwd(), "build", "client");
-    const siteDir = join(clientDir, "blazium.app");
-    const indexPath = join(siteDir, "index.html");
-    if (!existsSync(indexPath)) return;
-
-    // GitHub Pages project sites already prefix URLs with /repo-name/.
-    // Flatten basename output so index.html lives at the artifact root.
-    for (const entry of readdirSync(siteDir)) {
-      moveBuildEntry(join(siteDir, entry), join(clientDir, entry));
-    }
-    rmSync(siteDir, { recursive: true, force: true });
-
-    const rootIndex = join(clientDir, "index.html");
-    if (existsSync(rootIndex)) {
-      copyFileSync(rootIndex, join(clientDir, "404.html"));
-    }
+    if (isPagesPreview) flattenPagesOutput(clientDir);
+    assertNoLocalUrls(clientDir);
   },
   allowedActionOrigins: process.env["NODE_ENV"] === "development" ? [] : [
     "squid-app-bpdbo.ondigitalocean.app",

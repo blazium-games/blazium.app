@@ -10,7 +10,8 @@ import {
 } from "react-router";
 import { isbot } from "isbot";
 import { publicAsset } from "~/lib/publicAsset";
-import { alternatePaths, LOCALE_META, LOCALES, localeFromPathname, type Locale } from "~/i18n/locale";
+import { LOCALE_META, LOCALES, localeFromPathname, type Locale } from "~/i18n/locale";
+import { pageUrls, SITE_ORIGIN } from "~/lib/siteUrl";
 import { messages } from "~/i18n/messages";
 
 export default ({ loaderData }: Route.ComponentProps) => {
@@ -58,21 +59,15 @@ export default ({ loaderData }: Route.ComponentProps) => {
 }
 
 export function loader({ request }: Route.LoaderArgs) {
-  const url = new URL(request.url);
-  const locale = localeFromPathname(url.pathname);
-  const alternates = alternatePaths(url.pathname);
-  url.protocol = "https:";
-  url.search = "";
-  url.hash = "";
-  const origin = `${url.protocol}//${url.host}`;
+  // Never derive public URLs from the request host: prerender requests are
+  // http://localhost:<port>/<base>/<page>.data. See ~/lib/siteUrl.
+  const { locale, url, alternates } = pageUrls(new URL(request.url).pathname, import.meta.env.BASE_URL);
   return {
     isBot: isbot(request.headers.get("user-agent")),
     locale,
-    origin,
-    url: url.href,
-    alternates: Object.fromEntries(
-      LOCALES.map((code) => [code, `${origin}${alternates[code]}`]),
-    ) as Record<Locale, string>,
+    origin: SITE_ORIGIN,
+    url,
+    alternates,
   };
 }
 

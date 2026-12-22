@@ -1,7 +1,7 @@
 import type { Route } from "./+types/download-cli";
 import style from "css/tools.module.css";
 import { ToolDownloads, ToolPage, ToolVideo, sortDownloads } from "comps/tool_page";
-import { MetaTags } from "comps/metatags";
+import { MetaTags, absoluteUrl } from "comps/metatags";
 import { en as copy } from "~/i18n/pages/en";
 import { CLI_ID, toolNode } from "~/lib/schema";
 import { getLatestToolData } from "~/components/tools_data.server";
@@ -75,12 +75,12 @@ export default ({ loaderData }: Route.ComponentProps) => {
         released: loaderData?.released_on,
         operatingSystem: "Windows, Linux",
         features: p.cli.points,
-        screenshots: [`${origin}${publicAsset("/images/tools/editor-snapshot.webp")}`],
+        screenshots: [absoluteUrl(origin, "/images/tools/editor-snapshot.webp")],
         video: {
           name: p.cli.videoTitle,
           description: p.cli.videoCaption,
-          contentUrl: `${origin}${publicAsset("/videos/tools/cli-tour.mp4")}`,
-          thumbnailUrl: `${origin}${publicAsset("/images/tools/poster-cli-tour.webp")}`,
+          contentUrl: absoluteUrl(origin, "/videos/tools/cli-tour.mp4"),
+          thumbnailUrl: absoluteUrl(origin, "/images/tools/poster-cli-tour.webp"),
           uploadDate: "2026-12-19",
         },
       })]}
