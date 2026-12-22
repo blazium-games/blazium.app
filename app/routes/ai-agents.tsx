@@ -3,7 +3,7 @@ import style from "css/hub.module.css";
 import own from "css/platform.module.css";
 import { Link, useRouteLoaderData } from "react-router";
 import { FaGithub, FaNpm } from "react-icons/fa";
-import { MetaTags } from "comps/metatags";
+import { MetaTags, absoluteUrl } from "comps/metatags";
 import { publicAsset } from "~/lib/publicAsset";
 import { useI18n } from "~/i18n/use-i18n";
 import { en as copy } from "~/i18n/pages/en";
@@ -91,8 +91,8 @@ export default ({ }: Route.ComponentProps) => {
       "@type": "VideoObject",
       name,
       description: caption,
-      contentUrl: `${origin}${publicAsset(video)}`,
-      thumbnailUrl: `${origin}${publicAsset(poster)}`,
+      contentUrl: absoluteUrl(origin, video),
+      thumbnailUrl: absoluteUrl(origin, poster),
       uploadDate: "2026-12-19",
     },
   });

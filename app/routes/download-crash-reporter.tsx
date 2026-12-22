@@ -1,6 +1,6 @@
 import type { Route } from "./+types/download-crash-reporter";
 import style from "css/tools.module.css";
-import { MetaTags } from "comps/metatags";
+import { MetaTags, absoluteUrl } from "comps/metatags";
 import { ToolDownloads, ToolPage, ToolVideo, sortDownloads } from "comps/tool_page";
 import { getLatestToolData } from "~/components/tools_data.server";
 import { useRouteLoaderData } from "react-router";
@@ -66,12 +66,12 @@ export default ({ loaderData }: Route.ComponentProps) => {
         operatingSystem: "Windows, Linux",
         license: null,
         features: c.points,
-        screenshots: [`${origin}${publicAsset("/images/tools/crash-sent.webp")}`],
+        screenshots: [absoluteUrl(origin, "/images/tools/crash-sent.webp")],
         video: {
           name: c.title,
           description: c.videoCaption,
-          contentUrl: `${origin}${publicAsset("/videos/tools/crash-reporter.mp4")}`,
-          thumbnailUrl: `${origin}${publicAsset("/images/tools/poster-crash-reporter.webp")}`,
+          contentUrl: absoluteUrl(origin, "/videos/tools/crash-reporter.mp4"),
+          thumbnailUrl: absoluteUrl(origin, "/images/tools/poster-crash-reporter.webp"),
           uploadDate: "2026-12-19",
         },
       })]}

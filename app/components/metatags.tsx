@@ -1,5 +1,5 @@
 import { useRouteLoaderData } from "react-router";
-import { publicAsset } from "~/lib/publicAsset";
+import { SITE_ORIGIN, siteAssetUrl } from "~/lib/siteUrl";
 import { useI18n } from "~/i18n/use-i18n";
 import { LOCALE_META, LOCALES } from "~/i18n/locale";
 import {
@@ -45,12 +45,13 @@ export const defaults = {
 
 type RootData = { url: string, origin: string, locale: string };
 
-/** Turns a site path or relative asset into an absolute URL, as social cards require. */
-export function absoluteUrl(origin: string, src: string): string {
-  if (!src) return src;
-  if (/^https?:\/\//.test(src)) return src;
-  const path = src.startsWith(import.meta.env.BASE_URL) ? src : publicAsset(src);
-  return `${origin}${encodeURI(decodeURI(path))}`;
+/**
+ * Turns a /public asset path into an absolute https://blazium.app URL, as social cards
+ * and JSON-LD require. `origin` is kept for call-site compatibility but the public
+ * origin is always SITE_ORIGIN (never the prerender host); the preview subpath is dropped.
+ */
+export function absoluteUrl(_origin: string, src: string): string {
+  return siteAssetUrl(src, import.meta.env.BASE_URL);
 }
 
 export function MetaTags({
@@ -73,8 +74,8 @@ export function MetaTags({
 }: TagsData) {
   const { m, p, locale, lp } = useI18n();
   const root = useRouteLoaderData("root") as RootData | undefined;
-  const origin = root?.origin ?? "https://blazium.app";
-  const url = root?.url ?? origin;
+  const origin = SITE_ORIGIN;
+  const url = root?.url ?? `${origin}/`;
 
   const siteName = p.seo.siteName;
   const pageTitle = title ?? m.meta.title;

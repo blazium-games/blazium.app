@@ -1,6 +1,6 @@
 import type { Route } from "./+types/download-toolchain";
 import style from "css/tools.module.css";
-import { MetaTags } from "comps/metatags";
+import { MetaTags, absoluteUrl } from "comps/metatags";
 import { ToolDownloads, ToolPage, ToolVideo, sortDownloads } from "comps/tool_page";
 import { getLatestToolData } from "~/components/tools_data.server";
 import { useRouteLoaderData } from "react-router";
@@ -83,12 +83,12 @@ export default ({ loaderData }: Route.ComponentProps) => {
         operatingSystem: "Windows, Linux",
         license: "https://spdx.org/licenses/GPL-3.0-or-later.html",
         features: t.consoles.map(c => `${c.name}: ${c.output}`),
-        screenshots: [`${origin}${publicAsset("/images/tools/n64-hello.webp")}`],
+        screenshots: [absoluteUrl(origin, "/images/tools/n64-hello.webp")],
         video: {
           name: t.title,
           description: t.videoCaption,
-          contentUrl: `${origin}${publicAsset("/videos/tools/toolchain-tour.mp4")}`,
-          thumbnailUrl: `${origin}${publicAsset("/images/tools/poster-toolchain-tour.webp")}`,
+          contentUrl: absoluteUrl(origin, "/videos/tools/toolchain-tour.mp4"),
+          thumbnailUrl: absoluteUrl(origin, "/images/tools/poster-toolchain-tour.webp"),
           uploadDate: "2026-12-19",
         },
       })]}

@@ -69,40 +69,48 @@ async function getBuildTypeData(type: BuildType) {
   const versionsResData: VersionData[] = await response.json();
 
   const versions: VersionData[] = [];
-  for (const version of sortVersions(versionsResData)) {
-    const response = await fetch(version.version_url);
-
-    if (!response.ok) {
-      return null;
+  // The static preview has a ten-second request deadline. Fetch small
+  // groups in parallel and preserve the ordering of the version index.
+  const sorted = sortVersions(versionsResData);
+  const limit = 6;
+  for (let i = 0; i < sorted.length; i += limit) {
+    const batch = await Promise.all(sorted.slice(i, i + limit).map(loadVersion));
+    for (const version of batch) {
+      if (!version) return null;
+      versions.push(version);
     }
+  }
+  return versions.filter(v => v.editors.length > 0);
+}
 
-    const editorsResData: EditorData[] = await response.json();
+async function loadVersion(version: VersionData): Promise<VersionData | null> {
+  const response = await fetch(version.version_url);
 
-    const editors: EditorData[] = [];
-    for (const editor of editorsResData) {
-      const filedata = parseFilename(editor.filename);
-
-      if (!filedata) {
-        continue;
-      }
-
-      let data = {
-        ...editor,
-        os: (filedata.os ?? "") as OperatingSystem,
-      }
-      if (filedata.arch) data.arch = filedata.arch as Architecture;
-      if (filedata.dotnet) data.dotnet = filedata.dotnet;
-
-      editors.push(data);
-    }
-
-    versions.push({
-      ...version,
-      editors: editors,
-    })
+  if (!response.ok) {
+    return null;
   }
 
-  return versions.filter(v => v.editors.length > 0);
+  const editorsResData: EditorData[] = await response.json();
+
+  const editors: EditorData[] = [];
+  for (const editor of editorsResData) {
+    const filedata = parseFilename(editor.filename);
+
+    if (!filedata) {
+      continue;
+    }
+
+    let data = {
+      ...editor,
+      os: (filedata.os ?? "") as OperatingSystem,
+    }
+    if (filedata.arch) data.arch = filedata.arch as Architecture;
+    if (filedata.dotnet) data.dotnet = filedata.dotnet;
+
+    editors.push(data);
+  }
+
+  return { ...version, editors };
 }
 
 function parseFilename(filename: string) {
