@@ -32,6 +32,10 @@ const urls: sitemapURL[] = [{
   changefreq: "weekly",
   priority: 0.9,
 }, {
+  loc: "/data",
+  changefreq: "monthly",
+  priority: 0.5,
+}, {
   loc: "/features",
   changefreq: "monthly",
   priority: 0.9,

@@ -157,11 +157,11 @@ export const features = {
   },
   "Crash Reporting": {
     title: "크래시 리포트",
-    description: "네이티브 CrashReporter 싱글톤은 Breakpad를 사용해 크래시 시 미니덤프를 생성하며, 엔진 내부 HTTP 업로드, 사이드카 리포터 실행, 대기 중인 리포트 관리, 동의에 따른 워크플로를 지원합니다. 식별 정보는 Analytics와 공유되며, 업로드 모드는 Disabled, In-Engine, Sidecar 또는 Both 중에서 고를 수 있어 프로덕션 크래시를 유연하게 처리할 수 있습니다.",
+    description: "네이티브 크래시 덤프에는 crash_reporter=yes로 빌드한 Windows 또는 Linux용 내보내기 템플릿이 필요합니다. 내보내기 전에 확인하세요.",
   },
   "General Analytics": {
     title: "범용 분석",
-    description: "옵트인 Analytics 싱글톤은 에디터 또는 게임 맥락을 자동으로 붙인 JSON 이벤트를 대기열에 넣고, 설정 가능한 수집 엔드포인트로 선택적으로 POST합니다. 동의 관리, 익명 또는 식별 모드, 사용자 식별, 사용자 지정 속성, 세션 추적, 안정적인 텔레메트리 수집을 위한 플러시 시그널이 있는 디스크 대기열을 지원합니다.",
+    description: "analytics=yes로 빌드한 템플릿은 이벤트를 로컬에 저장할 수 있습니다. 동의를 받은 후 스크립트에서 Analytics.flush()를 호출하고 서버가 이벤트를 수락했는지 확인하세요.",
   },
   "POGR Integration": {
     title: "POGR 연동",

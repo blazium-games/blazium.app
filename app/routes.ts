@@ -20,6 +20,7 @@ function pageRoutes(id: string): RouteConfigEntry[] {
       route(":slug", "routes/article.tsx", { id: `${id}-article` }),
     ]),
 
+    route("data", "routes/data.tsx", { id: `${id}-data` }),
     route("features", "routes/features.tsx", { id: `${id}-features` }),
     route("platform", "routes/platform.tsx", { id: `${id}-platform` }),
     route("ai-agents", "routes/ai-agents.tsx", { id: `${id}-ai-agents` }),

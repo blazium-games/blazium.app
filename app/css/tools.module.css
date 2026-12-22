@@ -147,6 +147,7 @@ pre.code {
 }
 
 .steps {
+  overflow-wrap: anywhere;
   padding-left: var(--spacing-l);
   display: grid;
   gap: var(--spacing-xs);
@@ -176,4 +177,50 @@ pre.code {
     flex-wrap: wrap;
     gap: var(--spacing-2xs);
   }
+}
+
+.privacy {
+  display: grid;
+  gap: var(--spacing-xl);
+  max-width: 70ch;
+  margin-inline: auto;
+  padding-block: var(--spacing-3xl) var(--spacing-5xl);
+  overflow-wrap: anywhere;
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.1;
+  }
+
+  h2 {
+    font: var(--h4);
+  }
+
+  section {
+    display: grid;
+    gap: var(--spacing-xs);
+  }
+
+  p {
+    color: var(--color-text-muted);
+    line-height: 1.65;
+  }
+}
+
+.resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-l);
+}
+
+.resources a,
+.privacy a {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--color-accent);
+}
+
+.resources a:hover,
+.privacy a:hover {
+  text-decoration-color: currentColor;
 }

@@ -1,4 +1,5 @@
 export const LINKS = {
+  crashGuide: "https://docs.blazium.games/docs/crash-reporting",
   documentation: "https://docs.blazium.app",
   twitter: "https://x.com/BlaziumGames",
   youtube: "https://youtube.com/@blazium",

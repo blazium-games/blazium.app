@@ -117,6 +117,7 @@ export const Footer = () => {
           <Link to={lp("/sponsors")}>{m.nav.sponsors}</Link>
           <Link to={lp("/developers")}>{m.nav.developers}</Link>
           <Link to={lp("/brand-kit")}>{m.nav.brandKit}</Link>
+          <Link to={lp("/data")}>{p.dataConsent.title}</Link>
         </div>
         <div>
           <h2>{m.nav.followUs}</h2>

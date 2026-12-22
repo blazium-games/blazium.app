@@ -10,6 +10,8 @@ const pagesBase = "/blazium.app/";
 const prerender = [
   "/llms-full.txt",
   "/.well-known/agent-skills/index.json",
+  "/data",
+  "/data.md",
   "/features",
   "/platform",
   "/ai-agents",

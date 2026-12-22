@@ -7,6 +7,7 @@ export const markdownPaths = [
   "download/crash-reporter.md",
   "download/editor.md",
   "news.md",
+  "data.md",
   "features.md",
   "platform.md",
   "ai-agents.md",
