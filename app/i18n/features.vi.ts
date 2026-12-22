@@ -157,11 +157,11 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Báo cáo sự cố",
-    description: "Đối tượng đơn CrashReporter tích hợp sẵn dùng Breakpad để tạo minidump khi xảy ra sự cố, với hỗ trợ tải lên bằng HTTP trong engine, khởi chạy trình báo cáo đi kèm, quản lý báo cáo đang chờ và các quy trình có xét đến sự đồng ý. Danh tính được chia sẻ với phần Phân tích, và các chế độ tải lên gồm Disabled, In-Engine, Sidecar hoặc Both, để xử lý sự cố trên bản sản xuất một cách linh hoạt.",
+    description: "Để tạo bản kết xuất khi gặp sự cố, bạn cần mẫu xuất Windows hoặc Linux được biên dịch với crash_reporter=yes. Hãy kiểm tra mẫu trước khi xuất.",
   },
   "General Analytics": {
     title: "Phân tích tổng quát",
-    description: "Đối tượng đơn Analytics chỉ chạy khi bạn chọn tham gia. Nó xếp hàng các sự kiện JSON, tự gắn ngữ cảnh trình soạn thảo hoặc trò chơi, và có thể POST chúng tới điểm cuối tiếp nhận mà bạn cấu hình được. Hệ thống hỗ trợ quản lý sự đồng ý, chế độ ẩn danh hoặc đã định danh, nhận dạng người dùng, thuộc tính tùy chỉnh, theo dõi phiên, và hàng đợi trên đĩa với tín hiệu xả hàng đợi, để thu thập dữ liệu đo lường một cách đáng tin cậy.",
+    description: "Mẫu được biên dịch với analytics=yes có thể lưu sự kiện trên máy. Hãy xin phép người dùng, gọi Analytics.flush() trong mã và xác nhận máy chủ chấp nhận sự kiện.",
   },
   "POGR Integration": {
     title: "Tích hợp POGR",

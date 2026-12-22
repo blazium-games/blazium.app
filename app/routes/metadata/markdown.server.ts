@@ -1,3 +1,4 @@
+import { markdown as data_md } from "../data";
 import { markdown as news_md } from "../news";
 import { markdown as features_md } from "../features";
 import { markdown as platform_md } from "../platform";
@@ -21,6 +22,7 @@ export const pages = {
   "index.md": home_md,
   "download.md": download_md,
   "news.md": news_md,
+  "data.md": data_md,
   "features.md": features_md,
   "platform.md": platform_md,
   "ai-agents.md": ai_agents_md,

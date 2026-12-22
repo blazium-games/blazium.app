@@ -157,11 +157,11 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Raportowanie awarii",
-    description: "Natywny singleton CrashReporter używa Breakpad, żeby przy awarii generować minidumpy. Obsługuje wysyłkę HTTP z poziomu silnika, uruchamianie reportera towarzyszącego, zarządzanie oczekującymi raportami i przepływy, które uwzględniają zgodę. Tożsamość jest współdzielona z Analytics, a tryby wysyłki to wyłączony (Disabled), w silniku (In-Engine), towarzyszący (Sidecar) albo oba (Both), co pozwala elastycznie obsługiwać awarie w środowisku produkcyjnym.",
+    description: "Zrzuty pamięci po awarii wymagają szablonu eksportu dla Windows lub Linux skompilowanego z opcją crash_reporter=yes. Sprawdź szablon przed eksportem.",
   },
   "General Analytics": {
     title: "Ogólna analityka",
-    description: "Singleton Analytics, włączany za zgodą, kolejkuje zdarzenia JSON i sam dopisuje kontekst edytora albo gry, a opcjonalnie wysyła je metodą POST na ustawiony punkt przyjęcia danych. Obsługuje zarządzanie zgodą, tryb anonimowy albo zidentyfikowany, identyfikację użytkownika, własne właściwości, śledzenie sesji oraz kolejkę na dysku z sygnałami opróżnienia, żeby telemetria dochodziła niezawodnie.",
+    description: "Szablon z opcją analytics=yes może zapisywać zdarzenia lokalnie. Uzyskaj zgodę, wywołaj Analytics.flush() w skrypcie i sprawdź, czy serwer przyjął zdarzenia.",
   },
   "POGR Integration": {
     title: "Integracja POGR",

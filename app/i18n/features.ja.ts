@@ -157,11 +157,11 @@ export const features = {
   },
   "Crash Reporting": {
     title: "クラッシュレポート",
-    description: "ネイティブの CrashReporter シングルトンが、Breakpad でクラッシュ時のミニダンプを生成します。エンジン内の HTTP アップロード、サイドカーレポーターの起動、未送信レポートの管理、同意に応じた処理に対応します。識別情報は Analytics と共有され、アップロード方式は Disabled、In-Engine、Sidecar、Both から選べます。",
+    description: "ネイティブのクラッシュダンプには crash_reporter=yes でビルドした Windows または Linux 用のエクスポートテンプレートが必要です。エクスポート前に確認してください。",
   },
   "General Analytics": {
     title: "汎用アナリティクス",
-    description: "オプトインの Analytics シングルトンが、エディタかゲームかの文脈を自動で付けた JSON イベントをキューに入れ、設定した取り込みエンドポイントへ任意で POST します。同意の管理、匿名または識別モード、ユーザー識別、カスタムプロパティ、セッション追跡、ディスク上のキューとフラッシュのシグナルに対応し、テレメトリを確実に集められます。",
+    description: "analytics=yes でビルドしたテンプレートはイベントをローカルに保存できます。同意を得たうえでスクリプトから Analytics.flush() を呼び、サーバーが受け付けたか確認してください。",
   },
   "POGR Integration": {
     title: "POGR 連携",

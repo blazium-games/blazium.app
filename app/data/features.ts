@@ -462,7 +462,7 @@ export const featuresList = {
     img: "/images/features/modules/crash-reporter.webp",
     title: "Crash Reporting",
     video: testRun("crash-reporter"),
-    description: "Native CrashReporter singleton uses Breakpad to generate minidumps on crashes, with support for in-engine HTTP upload, sidecar reporter launch, pending report management, and consent-aware workflows. Identity is shared with Analytics, and upload modes include Disabled, In-Engine, Sidecar, or Both for flexible production crash handling.",
+    description: "Native crash dumps require a Windows or Linux export template built with crash_reporter=yes. Check your template before exporting.",
     links: [
       linkTo("gh", "Crash Reporter module tests", "crash_reporter_module_tests"),
     ],
@@ -470,7 +470,7 @@ export const featuresList = {
     img: "/images/features/modules/analytics.webp",
     title: "General Analytics",
     video: testRun("analytics"),
-    description: "Opt-in Analytics singleton queues JSON events with automatic editor or game context and optionally POSTs them to a configurable ingest endpoint. Supports consent management, anonymous or identified modes, user identification, custom properties, session tracking, and on-disk queuing with flush signals for reliable telemetry collection.",
+    description: "A template built with analytics=yes can queue events locally. Obtain consent, call Analytics.flush() from your script and check that the server accepts the events.",
     links: [
       linkTo("gh", "Analytics module tests", "analytics_module_tests"),
     ],

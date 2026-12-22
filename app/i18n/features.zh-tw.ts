@@ -157,11 +157,11 @@ export const features = {
   },
   "Crash Reporting": {
     title: "當機回報",
-    description: "原生的 CrashReporter 單例使用 Breakpad，在當機時產生 minidump，並支援引擎內的 HTTP 上傳、啟動 sidecar 回報程式、管理尚未送出的報告，以及會尊重同意的流程。身分識別與 Analytics 共用，上傳模式包括 Disabled、In-Engine、Sidecar 或 Both，以便在正式環境彈性處理當機。",
+    description: "原生當機傾印需要以 crash_reporter=yes 編譯的 Windows 或 Linux 匯出範本。匯出前請先檢查範本。",
   },
   "General Analytics": {
     title: "通用分析",
-    description: "選擇加入的 Analytics 單例會把 JSON 事件排進佇列，並自動附上編輯器或遊戲的情境，也可以選擇用 POST 送到可設定的收集端點。它支援同意管理、匿名或具名模式、使用者識別、自訂屬性、工作階段追蹤，以及附帶排清訊號的磁碟佇列，從而可靠地收集遙測資料。",
+    description: "以 analytics=yes 編譯的範本能在本機儲存事件。取得同意後，在腳本中呼叫 Analytics.flush()，並確認伺服器已接受事件。",
   },
   "POGR Integration": {
     title: "POGR 整合",

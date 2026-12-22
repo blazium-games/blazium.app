@@ -157,11 +157,11 @@ export const features = {
   },
   "Crash Reporting": {
     title: "崩溃报告",
-    description: "原生 CrashReporter 单例使用 Breakpad 在崩溃时生成小型转储，并支持引擎内 HTTP 上传、启动伴随报告程序、管理待处理报告，以及遵循用户同意的工作流。身份信息与 Analytics 共享，上传模式包括 Disabled、In-Engine、Sidecar 或 Both，以便灵活处理正式环境中的崩溃。",
+    description: "原生崩溃转储需要使用 crash_reporter=yes 编译的 Windows 或 Linux 导出模板。请在导出前检查模板。",
   },
   "General Analytics": {
     title: "通用数据分析",
-    description: "可选加入的 Analytics 单例会把自动附带编辑器或游戏上下文的 JSON 事件排入队列，并可选择将它们 POST 到可配置的采集端点。它支持同意管理、匿名或实名模式、用户标识、自定义属性、会话跟踪，以及带刷新信号的磁盘队列，从而可靠地收集遥测数据。",
+    description: "使用 analytics=yes 编译的模板可将事件保存在本地。征得同意后，在脚本中调用 Analytics.flush() 并确认服务器已接受事件。",
   },
   "POGR Integration": {
     title: "POGR 集成",

@@ -157,11 +157,11 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Pag-uulat ng Crash",
-    description: "Ang nakapaloob na singleton na CrashReporter ay gumagamit ng Breakpad para gumawa ng mga minidump kapag may crash. Sinusuportahan nito ang pag-upload sa pamamagitan ng HTTP sa loob ng engine, paglulunsad ng sidecar reporter, pamamahala ng mga nakabinbing ulat, at mga daloy na isinasaalang-alang ang pahintulot. Ibinabahagi ang pagkakakilanlan sa Analytics, at ang mga mode ng pag-upload ay Disabled, In-Engine, Sidecar, o Both, para nababagay ang paghawak ng crash sa production.",
+    description: "Kailangan ng export template para sa Windows o Linux na binuo gamit ang crash_reporter=yes para sa mga native crash dump. Suriin ang template bago mag-export.",
   },
   "General Analytics": {
     title: "Pangkalahatang Analytics",
-    description: "Ang opt-in na singleton ng Analytics ay naglalagay sa pila ng mga event na JSON na may awtomatikong konteksto ng editor o ng laro, at opsyonal na ipinapadala ang mga ito gamit ang POST sa isang ingest endpoint na puwedeng i-configure. Sinusuportahan nito ang pamamahala ng pahintulot, mga mode na anonymous o may pagkakakilanlan, pagkilala sa user, mga pasadyang property, pagsubaybay ng session, at pagpila sa disk na may mga flush signal, para maaasahan ang pangongolekta ng telemetry.",
+    description: "Puwedeng mag-imbak ng event sa device ang template na may analytics=yes. Humingi ng pahintulot, tawagin ang Analytics.flush() sa script at tiyaking tinanggap ng server ang mga event.",
   },
   "POGR Integration": {
     title: "Integrasyon ng POGR",

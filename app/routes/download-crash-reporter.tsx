@@ -3,7 +3,7 @@ import style from "css/tools.module.css";
 import { MetaTags, absoluteUrl } from "comps/metatags";
 import { ToolDownloads, ToolPage, ToolVideo, sortDownloads } from "comps/tool_page";
 import { getLatestToolData } from "~/components/tools_data.server";
-import { useRouteLoaderData } from "react-router";
+import { Link, useRouteLoaderData } from "react-router";
 import { en as copy } from "~/i18n/pages/en";
 import { CRASH_REPORTER_ID, toolNode } from "~/lib/schema";
 import { LINKS } from "~/data/links";
@@ -30,6 +30,8 @@ ${c.points.map(x => `- ${x}`).join("\n")}
 ## ${c.setupTitle}
 
 ${c.setup.map((x, i) => `${i + 1}. ${x}`).join("\n")}
+
+[Blazium Games crash reporting guide](${LINKS.crashGuide}) · [${copy.dataConsent.title}](/data)
 
 ## Download${latest?.version ? ` (version ${latest.version})` : ""}
 
@@ -78,7 +80,7 @@ export default ({ loaderData }: Route.ComponentProps) => {
     />
     <ToolPage
       title={c.name}
-      intro={c.intro}
+      intro={c.description}
       points={c.points}
       repo={REPO}
       others={[
@@ -101,6 +103,10 @@ export default ({ loaderData }: Route.ComponentProps) => {
         <ol className={style["steps"]}>
           {c.setup.map(s => <li key={s}>{s}</li>)}
         </ol>
+        <p className={style["resources"]}>
+          <a href={LINKS.crashGuide}>Blazium Games · {m.nav.documentation}</a>
+          <Link to={lp("/data")}>{p.dataConsent.title}</Link>
+        </p>
       </section>
 
       <ToolDownloads data={loaderData} />
