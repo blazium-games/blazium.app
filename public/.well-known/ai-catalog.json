@@ -44,6 +44,13 @@
       "description": "Engine workflows, descriptions and SHA-256 digests pinned to the official skills repository."
     },
     {
+      "identifier": "urn:ai:blazium.app:mcp:connectors",
+      "displayName": "Blazium Engine connectors",
+      "type": "text/markdown",
+      "url": "https://blazium.app/connectors.md",
+      "description": "Local editor configuration, client-specific commands, supported transports and verification prompts."
+    },
+    {
       "identifier": "urn:ai:blazium.app:mcp:editor",
       "displayName": "Blazium Engine local MCP setup",
       "type": "text/markdown",

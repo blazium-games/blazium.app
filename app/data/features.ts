@@ -115,9 +115,10 @@ export const featuresList = {
     img: "/images/ai/poster-skills-tour.webp",
     title: "Skills for AI Coding Assistants",
     video: tour("/videos/ai/skills-tour.mp4"),
-    description: "Blazium Skills teaches Claude Code, Cursor, Codex and Grok how to build with Blazium: 113 tested skills in 7 packs that use the APIs that really exist on the blazium_4.8 line, with a router that loads only the few a task needs. Blazium Subagents adds a 51-agent game studio on top. Free and MIT licensed.",
+    description: "Blazium Skills teaches Claude Code, Cursor, Codex and Grok how to build with Blazium: 114 tested skills in 7 packs that use the APIs that really exist on the blazium_4.8 line, with a router that loads only the few a task needs. Blazium Subagents adds a 51-agent game studio on top. Free and MIT licensed.",
     links: [
       { label: "Learn more", url: "/ai-agents" },
+      { label: "Connectors", url: "/connectors" },
     ],
   }, {
     img: "/images/features/modules/coldstorage.webp",

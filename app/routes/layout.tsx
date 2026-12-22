@@ -6,6 +6,7 @@ import { IoMenu, IoClose } from "react-icons/io5";
 import { publicAsset } from "~/lib/publicAsset";
 import { LOCALE_META, LOCALES, localeCookie, localizePath, type Locale } from "~/i18n/locale";
 import { useI18n } from "~/i18n/use-i18n";
+import { connectors } from "~/i18n/connectors";
 
 const logoSrc = publicAsset("/images/Brand Kit/Logo/SVG/Blazium_Logo.svg");
 
@@ -96,7 +97,7 @@ export const Header = () => {
 }
 
 export const Footer = () => {
-  const { m, p, lp } = useI18n();
+  const { m, p, lp, locale } = useI18n();
   return (
     <footer className={style["footer"]}>
       <nav>
@@ -113,6 +114,7 @@ export const Footer = () => {
           <h2>{m.nav.resources}</h2>
           <Link to={lp("/news")}>{m.nav.news}</Link>
           <Link to={lp("/ai-agents")}>{p.aiAgents.nav}</Link>
+          <Link to={lp("/connectors")}>{connectors[locale].nav}</Link>
           <Link to={lp("/migrate")}>{p.migrate.nav}</Link>
           <Link to={lp("/sponsors")}>{m.nav.sponsors}</Link>
           <Link to={lp("/developers")}>{m.nav.developers}</Link>

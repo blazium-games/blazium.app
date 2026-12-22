@@ -253,7 +253,7 @@ export const features = {
   },
   "Skills for AI Coding Assistants": {
     title: "Skills para assistentes de código com IA",
-    description: "O Blazium Skills ensina Claude Code, Cursor, Codex e Grok a criar com o Blazium: 113 skills testadas em 7 pacotes que usam as APIs que realmente existem na linha blazium_4.8, com um roteador que carrega só as poucas que cada tarefa precisa. O Blazium Subagents adiciona um estúdio de jogos com 51 agentes. Gratuito e com licença MIT.",
+    description: "O Blazium Skills ensina Claude Code, Cursor, Codex e Grok a criar com o Blazium: 114 skills testadas em 7 pacotes que usam as APIs que realmente existem na linha blazium_4.8, com um roteador que carrega só as poucas que cada tarefa precisa. O Blazium Subagents adiciona um estúdio de jogos com 51 agentes. Gratuito e com licença MIT.",
   },
   "DDDBrowser Levels": {
     title: "Níveis do DDDBrowser",
@@ -295,6 +295,7 @@ export const featureLinkLabels = {
   "Live wallpaper test run": "Teste do papel de parede animado",
   "Autorun test run": "Teste do autorun",
   "Learn more": "Saiba mais",
+  "Connectors": "Conectores",
   "Multi-user editor module tests": "Testes do módulo multiusuário",
   "DDDBrowser module tests": "Testes do módulo DDDBrowser",
 } as const satisfies Record<FeatureLinkLabel, string>;

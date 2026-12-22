@@ -106,3 +106,9 @@ const LOCAL_URL = /(?:https?:)?\/\/(?:localhost|127(?:\.\d{1,3}){3}|0\.0\.0\.0|\
 export function findLocalUrls(text: string): string[] {
   return [...new Set(text.match(LOCAL_URL) ?? [])];
 }
+
+/** The editor address is deliberate in inline code. Metadata and links must still be public. */
+export function findPublicationLeaks(text: string): string[] {
+  const endpoint = "http://127.0.0.1:6506/mcp";
+  return findLocalUrls(text.replaceAll("<code>" + endpoint + "</code>", "").replaceAll("`" + endpoint + "`", ""));
+}

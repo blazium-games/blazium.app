@@ -6,6 +6,8 @@ import { FaGithub, FaNpm } from "react-icons/fa";
 import { MetaTags, absoluteUrl } from "comps/metatags";
 import { publicAsset } from "~/lib/publicAsset";
 import { useI18n } from "~/i18n/use-i18n";
+import { connectors } from "~/i18n/connectors";
+import { agents } from "~/data/connectors.json";
 import { en as copy } from "~/i18n/pages/en";
 import { faqNode, type JsonLd } from "~/lib/schema";
 import { LINKS } from "~/data/links";
@@ -16,7 +18,7 @@ const SKILLS_NPM = "https://www.npmjs.com/package/@blazium-engine/skills";
 const AGENTS_NPM = "https://www.npmjs.com/package/@blazium-engine/subagents";
 const SKILLS_ID = `${SKILLS_REPO}#software`;
 const AGENTS_ID = `${AGENTS_REPO}#software`;
-const HOSTS = "Claude Code, Cursor, Codex, Grok";
+
 
 export async function markdown() {
   const t = copy.aiAgents;
@@ -27,6 +29,8 @@ export async function markdown() {
 ${t.intro}
 
 ${t.worksWith}
+
+[Editor connectors](https://blazium.app/connectors)
 
 ## ${t.skillsTitle}
 
@@ -69,7 +73,7 @@ ${t.faq.map(f => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 }
 
 export default ({ }: Route.ComponentProps) => {
-  const { m, p, lp } = useI18n();
+  const { m, p, lp, locale } = useI18n();
   const t = p.aiAgents;
   const origin = (useRouteLoaderData("root") as { origin?: string } | undefined)?.origin ?? "https://blazium.app";
   const url = `${origin}${lp("/ai-agents")}`;
@@ -86,7 +90,7 @@ export default ({ }: Route.ComponentProps) => {
     license: "https://opensource.org/licenses/MIT",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     codeRepository: repo,
-    keywords: `Blazium, Godot, AI agents, ${HOSTS}`,
+    keywords: `Blazium, Godot, AI agents, ${agents.filter(a => a.editorCommand).map(a => a.name).join(", ")}`,
     video: {
       "@type": "VideoObject",
       name,
@@ -123,6 +127,7 @@ export default ({ }: Route.ComponentProps) => {
           <div className={own["actions"]}>
             <Link to="#skills" className="button">{t.getSkills}</Link>
             <Link to="#subagents" className="button secondary">{t.getAgents}</Link>
+            <Link to={lp("/connectors")} className="button secondary">{connectors[locale].nav}</Link>
           </div>
           <small className={own["operator"]}>{t.worksWith}</small>
         </div>

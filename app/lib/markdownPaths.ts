@@ -11,6 +11,7 @@ export const markdownPaths = [
   "features.md",
   "platform.md",
   "ai-agents.md",
+  "connectors.md",
   "migrate.md",
   "sponsors.md",
   "developers.md",

@@ -3,6 +3,7 @@ import { markdown as news_md } from "../news";
 import { markdown as features_md } from "../features";
 import { markdown as platform_md } from "../platform";
 import { markdown as ai_agents_md } from "../ai-agents";
+import { markdown as connectors_md } from "../connectors";
 import { markdown as migrate_md } from "../migrate";
 import { markdown as sponsors_md } from "../sponsors";
 import { markdown as brandkid_md } from "../brand-kit";
@@ -26,6 +27,7 @@ export const pages = {
   "features.md": features_md,
   "platform.md": platform_md,
   "ai-agents.md": ai_agents_md,
+  "connectors.md": connectors_md,
   "migrate.md": migrate_md,
   "sponsors.md": sponsors_md,
   "brand-kit.md": brandkid_md,
