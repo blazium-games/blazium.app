@@ -6,6 +6,7 @@ import { getBuildsData, getVersions } from "~/components/builds_data.server";
 import type { BuildType } from "~/types";
 import { LINKS } from "~/data/links";
 import { serverOnly$ } from "vite-env-only/macros";
+import { publishedDate } from "~/lib/publishedDate";
 import { useI18n } from "~/i18n/use-i18n";
 
 export const markdown = serverOnly$(async () => {
@@ -103,13 +104,10 @@ function Commit({ data }: { data: any }) {
   const { m, intl } = useI18n();
   const date = new Date(data.date);
 
-  const dateOptions: Intl.DateTimeFormatOptions = {
-    dateStyle: "long",
-  };
-
   const datetimeOptions: Intl.DateTimeFormatOptions = {
     dateStyle: "long",
     timeStyle: "long",
+    timeZone: "UTC",
   };
 
   return (
@@ -121,7 +119,7 @@ function Commit({ data }: { data: any }) {
           <img src={`https://github.com/${data.user}.png?size=24`} alt={`${data.user}`} height={24} width={24} loading="lazy" />
           {data.user}
         </Link> &ndash; <time dateTime={data.date} title={date.toLocaleString(intl, datetimeOptions)}>
-          {date.toLocaleDateString(intl, dateOptions)}
+          {publishedDate(data.date, intl)}
         </time>
       </h3>
       <p>{data.message}</p>

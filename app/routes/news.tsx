@@ -5,6 +5,7 @@ import type { ArticleIndexData } from "~/types";
 import { Link } from "react-router";
 import { FaRss } from "react-icons/fa6";
 import { ARTICLES_RSS_URL, loadArticles } from "~/lib/articlesRss";
+import { publishedDate } from "~/lib/publishedDate";
 import { useI18n } from "~/i18n/use-i18n";
 
 export async function loader({ }: Route.LoaderArgs) {
@@ -33,7 +34,7 @@ export function ArticleCard({ data }: { data: ArticleIndexData }) {
       <Link to={lp(`/news/${data.slug}`)}><h2>{data.title}</h2></Link>
       <p>{truncateText(data.description, 120)}</p>
       <time dateTime={data.date}>{
-        new Date(data.date).toLocaleDateString(intl, { dateStyle: "long" })
+        publishedDate(data.date, intl)
       }</time>
     </article>
   )
