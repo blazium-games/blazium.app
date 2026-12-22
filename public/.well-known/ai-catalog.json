@@ -13,7 +13,7 @@
       "displayName": "blazium.app content index",
       "type": "text/plain",
       "url": "https://blazium.app/llms.txt",
-      "description": "Top-level index of Blazium Engine inforamtion, news articles and social links. Start here to find the right resource for a task."
+      "description": "Top-level index of Blazium Engine information, news articles and social links. Start here to find the right resource for a task."
     },
     {
       "identifier": "urn:ai:blazium.app:docs:index",
@@ -28,6 +28,41 @@
       "type": "text/markdown",
       "url": "https://blazium.app/news.md",
       "description": "Index of Blazium Games news articles. Each article is also available as markdown by appending `.md`."
+    },
+    {
+      "identifier": "urn:ai:blazium.app:content:full",
+      "displayName": "Blazium Engine pages",
+      "type": "text/plain",
+      "url": "https://blazium.app/llms-full.txt",
+      "description": "Combined English pages and news index, with links to the original articles."
+    },
+    {
+      "identifier": "urn:ai:blazium.app:skills:index",
+      "displayName": "Blazium Engine skills",
+      "type": "application/json",
+      "url": "https://blazium.app/.well-known/agent-skills/index.json",
+      "description": "Engine workflows, descriptions and SHA-256 digests pinned to the official skills repository."
+    },
+    {
+      "identifier": "urn:ai:blazium.app:mcp:editor",
+      "displayName": "Blazium Engine local MCP setup",
+      "type": "text/markdown",
+      "url": "https://blazium.app/ai-agents.md",
+      "description": "The editor and game run MCP locally. These instructions explain how to connect."
+    },
+    {
+      "identifier": "urn:ai:blazium.app:mcp:developer",
+      "displayName": "Blazium Games developer server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://mcp.blazium.games/developer/server-card",
+      "description": "Optional hosted server for the separate Blazium Games platform."
+    },
+    {
+      "identifier": "urn:ai:blazium.app:mcp:player",
+      "displayName": "Blazium Games player server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://mcp.blazium.games/player/server-card",
+      "description": "Optional player server for the separate Blazium Games platform."
     }
   ]
 }

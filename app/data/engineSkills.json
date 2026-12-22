@@ -1,0 +1,806 @@
+{
+  "revision": "1459f5b760a024ea3c21f5682a918baafcd42303",
+  "index": {
+    "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+    "skills": [
+      {
+        "name": "blazium-2d-movement",
+        "type": "skill-md",
+        "description": "Implements CharacterBody2D controllers on Blazium 0.8.x / Godot 4.8.x (MOTION_MODE_GROUNDED platformer with coyote float, MOTION_MODE_FLOATING top-down, slopes, floor_snap). Use when writing player or enemy 2D movers with move_and_slide. Verify with Autowork simulate(SIMULATE_PHYSICS). Not collision-layer setup, not a genre kit, not juice/Tween.",
+        "url": "/.well-known/agent-skills/blazium-2d-movement/SKILL.md",
+        "digest": "sha256:867377cb362436bcfcd081ad76e7b215d09841a3d9a13541031e8c5a23bd6230"
+      },
+      {
+        "name": "blazium-3d",
+        "type": "skill-md",
+        "description": "Sets up Blazium 3D scenes (Node3D, Camera3D, lights, GridMap) on 0.8.x / Godot 4.8.x. Use when building 3D levels or cameras. Prefer JustAMCP scene3d_tools. Not WorldEnvironment volumes, nav bake, or physics bodies.",
+        "url": "/.well-known/agent-skills/blazium-3d/SKILL.md",
+        "digest": "sha256:0ac299098574fb3fa8a940907cb71fe541f56a17b333c7cdda41373f4867adb0"
+      },
+      {
+        "name": "blazium-accessibility",
+        "type": "skill-md",
+        "description": "Makes a Blazium 0.8.x game remappable and readable: InputMap remaps, Theme font scale, contrast, and locale-safe copy via tr(). Use for accessibility pass, remapping, or scalable UI. Visual bible stays with art-director.",
+        "url": "/.well-known/agent-skills/blazium-accessibility/SKILL.md",
+        "digest": "sha256:f540f3a1dd252c2813882d4ea73fceb58b5f64ed7db230d346143c611bee0a7d"
+      },
+      {
+        "name": "blazium-acp",
+        "type": "skill-md",
+        "description": "Configures and operates Blazium Agent Client Protocol (ACP) workflows: blazium-cli acp proxy for ACP IDEs (Zed, JetBrains, Neovim, VS Code, Blazium Editor JustAACP dock) and blazium-cli acp run / agent for headless CI automation and autowork fix loops. Use when setting up ACP agents, modes, slash commands, or workspace-confined headless runs. Do not use for plain MCP setup without ACP (blazium-mcp) or raw HTTP /v1 remote control (blazium-cli-remote).",
+        "url": "/.well-known/agent-skills/blazium-acp/SKILL.md",
+        "digest": "sha256:7c7588d14c2ebb14040d4fa3d59f0d0630336cec9f5f1125188959ab08f08977"
+      },
+      {
+        "name": "blazium-addons",
+        "type": "skill-md",
+        "description": "Installs and authors Blazium/Godot project addons (addons/, plugin.cfg, EditorPlugin). Use for AssetLib plugins or writing an editor plugin. Not Hub editor installs and not SCons engine modules.",
+        "url": "/.well-known/agent-skills/blazium-addons/SKILL.md",
+        "digest": "sha256:3c5a9a34fad7c3fcf049f8dfd14949136c8529d0b3c4c379ec019e8a58dab1eb"
+      },
+      {
+        "name": "blazium-animation",
+        "type": "skill-md",
+        "description": "Authors AnimationPlayer clips, AnimationTree states, and Tween one-shots on Blazium 0.8.x / Godot 4.8.x. Use when keyframing properties, wiring state machines, or fading UI. Prefer JustAMCP animation_tools. SpriteFrames flipbooks go to blazium-sprites. Not shaders that scroll UVs.",
+        "url": "/.well-known/agent-skills/blazium-animation/SKILL.md",
+        "digest": "sha256:72bc8e90ddc7b88493aabdcb198c31141ec27984bc0ba0a0edc1ad252537fb82"
+      },
+      {
+        "name": "blazium-asset-tags",
+        "type": "skill-md",
+        "description": "Manages Blazium’s hierarchical asset tag dictionary (AssetTagRegistry, blazium_tags_* MCP). Use when tagging assets, searching by tag, or enabling strict_paths/strict_tags. Not embedding similarity search.",
+        "url": "/.well-known/agent-skills/blazium-asset-tags/SKILL.md",
+        "digest": "sha256:216e551812c489beaae0db16e77bde17b1d6050f4ed67804a68f3b7a357d6c96"
+      },
+      {
+        "name": "blazium-assets",
+        "type": "skill-md",
+        "description": "Imports textures and meshes, sets filter and mipmaps, and records NinePatchRect slice margins. Use for an art import pass and naming. SpriteFrames flipbooks stay on blazium-sprites. Tile terrains stay on blazium-tilemap.",
+        "url": "/.well-known/agent-skills/blazium-assets/SKILL.md",
+        "digest": "sha256:e04297521451ccd61d2b69a1bc4ec517c7cdde1801967d53c6cd004e16c071ce"
+      },
+      {
+        "name": "blazium-audio",
+        "type": "skill-md",
+        "description": "Routes Blazium audio (AudioStreamPlayer, buses, ducking) on 0.8.x / Godot 4.8.x. Use when adding SFX/music or mixer-style routing. Prefer JustAMCP audio_tools. Not interactive_music internals.",
+        "url": "/.well-known/agent-skills/blazium-audio/SKILL.md",
+        "digest": "sha256:25f1d3f7010183c8cd99c4d8679166b7aab7a534575217ccf91658d603f72f2c"
+      },
+      {
+        "name": "blazium-autowork",
+        "type": "skill-md",
+        "description": "Authors and runs Blazium Autowork tests (extends AutoworkTest, test_* methods, .autoworkconfig.json). Use when adding unit/integration tests, CI headless runs, JustAMCP autowork_* tools, or blazium-cli remote autowork. GDScript, Luau, and C# AutoworkTest when MODULE_MONO_ENABLED. Not a verify verdict and not only invoking a runner.",
+        "url": "/.well-known/agent-skills/blazium-autowork/SKILL.md",
+        "digest": "sha256:ecffe8bcb7296804d996918f349f40588975142d45428cd15def7302f26fc107"
+      },
+      {
+        "name": "blazium-balance",
+        "type": "skill-md",
+        "description": "Designs economy and combat tables (costs, rewards, cooldowns) as Resources or CSV rows. Use when tuning numbers, drop weights, or prices. BigNum arithmetic stays on blazium-clicker. Idle loop composition stays on blazium-genre-idle. Seeded rolls stay on blazium-procedural.",
+        "url": "/.well-known/agent-skills/blazium-balance/SKILL.md",
+        "digest": "sha256:45ce20fbb0a5fb815d08e2c26588b077f6fb285dc42c59a418ca860029e77162"
+      },
+      {
+        "name": "blazium-behavior",
+        "type": "skill-md",
+        "description": "Implements a GDScript behavior tree (blackboard, sequence, selector, leaf tick) and utility scoring curves. Use when an NPC needs structured ticks or graded action scores. Native goal planning stays on blazium-goap.",
+        "url": "/.well-known/agent-skills/blazium-behavior/SKILL.md",
+        "digest": "sha256:17c47054058e814121897b4f1181468f5c26e473e49c9ff25e658796c76b2777"
+      },
+      {
+        "name": "blazium-camera",
+        "type": "skill-md",
+        "description": "Builds follow, deadzone, look-ahead, level bounds, orbit, first-person, and multi-target cameras on Camera2D, Camera3D, and SpringArm3D. Use for framing and smoothing. Pixel snap stays on blazium-pixel-perfect. Hit-stop and punch stay on blazium-game-feel.",
+        "url": "/.well-known/agent-skills/blazium-camera/SKILL.md",
+        "digest": "sha256:d0e3fea82b94f62fdc99a2a8280224a9a87568e076561567704032c1d9ee1de1"
+      },
+      {
+        "name": "blazium-ci-export",
+        "type": "skill-md",
+        "description": "Wires GitHub Actions for Blazium (setup-blazium-engine, setup-blazium-cli, export-blazium-game, deploy-blazium-game). Use for CI export, Autowork jobs, and deploy keys from Games MCP. Not engine SCons CI and not local presets.",
+        "url": "/.well-known/agent-skills/blazium-ci-export/SKILL.md",
+        "digest": "sha256:3c6291a92bf1bffe2e0a2089a7c4fbd8150bed1ebb817970820cd10cab4ea90d"
+      },
+      {
+        "name": "blazium-ci-watch",
+        "type": "skill-md",
+        "description": "Watches Blazium export/CI, reads the first failing job, and hands off to blazium-ci-export or Autowork. Use when GitHub Actions or a local export job failed. One failure at a time. Use gh only when the repo is on GitHub.",
+        "url": "/.well-known/agent-skills/blazium-ci-watch/SKILL.md",
+        "digest": "sha256:a53a4d7833b243bc887c9fd930549c1462fac305566eb9792c4b873a5a58c30f"
+      },
+      {
+        "name": "blazium-cli-remote",
+        "type": "skill-md",
+        "description": "Controls a running Blazium editor or game via blazium-cli remote (HTTP /v1 remote_control, default port 6508). Use for status, exec, eval, logs, debugger, snapshot, instance discovery, doctor, and Autowork from CI. Do not use for editor JustAMCP (blazium-mcp), res://mcp game tools (blazium-game-mcp), or cloud Games MCP (blazium-games-mcp).",
+        "url": "/.well-known/agent-skills/blazium-cli-remote/SKILL.md",
+        "digest": "sha256:0001269ccac5bf5c3b3a3da06d31a461ce1341ceeee6783641a5584de75173df"
+      },
+      {
+        "name": "blazium-cli",
+        "type": "skill-md",
+        "description": "Installs and updates Blazium editors, templates, Hub, Crash Reporter, and the toolchain via top-level blazium-cli verbs. Use when the editor is missing or update apply --product is needed. Do not use for Hub UI (blazium-hub) or a running editor's HTTP /v1 (blazium-cli-remote).",
+        "url": "/.well-known/agent-skills/blazium-cli/SKILL.md",
+        "digest": "sha256:3e5cc2e200d22163af553291e9fbd6d84dd1ed849cf46a82279f8161d15e8d40"
+      },
+      {
+        "name": "blazium-clicker",
+        "type": "skill-md",
+        "description": "Uses BlaziumBigNum for idle/incremental economies that overflow int/float. Use for construct, ops, and serialize of huge numbers (from_string, as_string, add/mul). Not a full idle framework, not genre-idle composition, and not for normal scores or HP.",
+        "url": "/.well-known/agent-skills/blazium-clicker/SKILL.md",
+        "digest": "sha256:daf0ab34269520ee8ad1a0a8ae6382db9cfcd550a86a092b6a262a4cb964b30f"
+      },
+      {
+        "name": "blazium-coldstorage",
+        "type": "skill-md",
+        "description": "Connects the Blazium editor to ColdStorageVCS (cstoraged on port 1666), not Git. Use when the studio uses ColdStorage. Secrets stay in EditorSettings. Do not replace git in this ecosystem repo.",
+        "url": "/.well-known/agent-skills/blazium-coldstorage/SKILL.md",
+        "digest": "sha256:617d6c88026986f1c703fa60fe2995c51169b69c8d6e2dae052d23c9c1c78f8f"
+      },
+      {
+        "name": "blazium-config",
+        "type": "skill-md",
+        "description": "Loads Blazium ENV (.env) and DotIniFile (.ini) — secrets, overrides, and property binds. Use instead of inventing OS.get_environment / ConfigFile wrappers. Not ProjectSettings.",
+        "url": "/.well-known/agent-skills/blazium-config/SKILL.md",
+        "digest": "sha256:1778ff6c5de459dc1908e5cae150059ecaf60f8036b6eadab8e6cccb68032984"
+      },
+      {
+        "name": "blazium-crash-analytics",
+        "type": "skill-md",
+        "description": "Configures in-engine Analytics and CrashReporter (app_id, build_id, consent, crash.blazium.app). Use when enabling telemetry or crash uploads. Sidecar binary → blazium-crash-reporter. Cloud list → blazium-games-mcp.",
+        "url": "/.well-known/agent-skills/blazium-crash-analytics/SKILL.md",
+        "digest": "sha256:bd4224579c30535f36df32d19b2c5868f6647223ce05b421b0ebd29611bc8623"
+      },
+      {
+        "name": "blazium-crash-reporter",
+        "type": "skill-md",
+        "description": "Installs and wires the official Blazium crash_reporter sidecar (consent UI that uploads .dmp + .json). Use for --crash-reporter path, reporter_filename, and sidecar CLI flags. Not in-engine Analytics and not a custom Breakpad.",
+        "url": "/.well-known/agent-skills/blazium-crash-reporter/SKILL.md",
+        "digest": "sha256:d9bc6c1cdcfafef88dfcb9696d7e277defad49ad373212a71d83271268a507a7"
+      },
+      {
+        "name": "blazium-csharp",
+        "type": "skill-md",
+        "description": "Writes Godot/Blazium C# gameplay (partial classes, Export/Signal, GDScript interop) on Blazium 0.8.x. Use when the project already uses .NET/C#. AutoworkTest discovery works when MODULE_MONO_ENABLED; no C# assert DSL.",
+        "url": "/.well-known/agent-skills/blazium-csharp/SKILL.md",
+        "digest": "sha256:4084f9015805a474f4dc44efcc05a10d50d0dd93a214dd7cc3b1f03288d859ec"
+      },
+      {
+        "name": "blazium-csv",
+        "type": "skill-md",
+        "description": "Parses and queries Blazium CSV/DSV tables (CSVTable, CSVReader/Writer, CSVImporter, CSVAsyncTask). Use instead of FileAccess + split(\",\"). Not TranslationServer workflows or SQLite.",
+        "url": "/.well-known/agent-skills/blazium-csv/SKILL.md",
+        "digest": "sha256:3e6387781f00f3f8b263a5aa3df567800c5f8c5ae7ef054e1b75c965513b474a"
+      },
+      {
+        "name": "blazium-dialogue",
+        "type": "skill-md",
+        "description": "Authors a data-driven dialogue graph on Blazium 0.8.x (.tres or JSON nodes with lines, choices, and flags). All strings go through tr(). Use for branching talk, not a full visual-novel scene flow. Do not require Ink or Yarn.",
+        "url": "/.well-known/agent-skills/blazium-dialogue/SKILL.md",
+        "digest": "sha256:a04f2c64644cf7c5f239994aa670be167e32e6a908fea0ef03ad8b0cfb8a065a"
+      },
+      {
+        "name": "blazium-discord",
+        "type": "skill-md",
+        "description": "Integrates Blazium Discord on 0.8.x / 4.8.x: native Social SDK (presence, OAuth, friends, authenticate_with_server) and DiscordEmbeddedAppClient for Embedded Apps. Use for Discord identity or activity. Not generic web export.",
+        "url": "/.well-known/agent-skills/blazium-discord/SKILL.md",
+        "digest": "sha256:b7e9e647e93857287b95e2426423450b7fd291820bec8f01eae73583437c9a43"
+      },
+      {
+        "name": "blazium-enet-server",
+        "type": "skill-md",
+        "description": "Runs Blazium’s threaded ENetServer / ENetClient singletons. Use for dedicated servers and Variant packets. RCON admin → blazium-rcon. Not SceneMultiplayer RPC and not lobby matchmaking.",
+        "url": "/.well-known/agent-skills/blazium-enet-server/SKILL.md",
+        "digest": "sha256:c2e62eed9f7ccd08a94c0cb93b9ded19d3356eb1d89cd32e9fa24167f4be2737"
+      },
+      {
+        "name": "blazium-enet-webrtc",
+        "type": "skill-md",
+        "description": "Sets up Blazium ENet-over-WebRTC (WebRTCEnetSession, SignalClient) for NAT traversal. Not in the default editor — custom SCons, verify ClassDB.class_exists(\"WebRTCEnetSession\"). Use when lobby peers need DataChannels or WSS relay. Not dedicated ENetServer.",
+        "url": "/.well-known/agent-skills/blazium-enet-webrtc/SKILL.md",
+        "digest": "sha256:e60cad0435c3146409461a7daf6ac04b52ad583987d52411f6575d30207ebcb9"
+      },
+      {
+        "name": "blazium-environment",
+        "type": "skill-md",
+        "description": "Configures WorldEnvironment / Environment (glow, tonemap, SSAO, sky) on Prefer JustAMCP environment_create.",
+        "url": "/.well-known/agent-skills/blazium-environment/SKILL.md",
+        "digest": "sha256:e0fe8623e47ffd811f56833f2ce86881912f540ad9605a4e7a051e82e6a77c9e"
+      },
+      {
+        "name": "blazium-example-analytics-server",
+        "type": "skill-md",
+        "description": "Recreates the self-hosted Go analytics ingest from example_analytics_server (JSONL store, POST /v1/events, port 8091). Use when standing up a local analytics sink for a Blazium game. Not Games MCP cloud analytics and not in-game HTTPServer.",
+        "url": "/.well-known/agent-skills/blazium-example-analytics-server/SKILL.md",
+        "digest": "sha256:d5db4469486a7f1c56f482aea9b8178be7459af19a3184aaaa6772ce963ff9db"
+      },
+      {
+        "name": "blazium-example-crash-server",
+        "type": "skill-md",
+        "description": "Recreates the self-hosted Go crash ingest from example_crash_reporter_server (multipart /v1/reports, Breakpad stackwalk, port 8090). Use when standing up a local crash sink. Not the official sidecar product and not Games MCP.",
+        "url": "/.well-known/agent-skills/blazium-example-crash-server/SKILL.md",
+        "digest": "sha256:a3dc31ebf0170e1cdafd65e5931ddc791209ad33a6e83d6e7bcfabbd4d7e9e78"
+      },
+      {
+        "name": "blazium-example-crash-sidecar",
+        "type": "skill-md",
+        "description": "Recreates the example crash_reporter consent UI project (lists pending .dmp files, uploads after confirm). Use when forking a sidecar beside the game. Official product install stays on blazium-crash-reporter.",
+        "url": "/.well-known/agent-skills/blazium-example-crash-sidecar/SKILL.md",
+        "digest": "sha256:668e04b5922db7264f80faf13fab0d8bf6412372b29630fce116f63ca4df4505"
+      },
+      {
+        "name": "blazium-export-web",
+        "type": "skill-md",
+        "description": "Exports Blazium to HTML5 with COOP/COEP, YouTube Playables (YoutubePlayablesClient), and Discord Embedded Apps host/Docker webbuild. Use for browser, Playables, or *.discordsays.com. Not native Discord SDK.",
+        "url": "/.well-known/agent-skills/blazium-export-web/SKILL.md",
+        "digest": "sha256:c7e4dca96f661ba70d9a7015264a8fe26dee2a69735828d4e2c8a730c157745e"
+      },
+      {
+        "name": "blazium-export",
+        "type": "skill-md",
+        "description": "Exports Blazium desktop and mobile players (Win/Mac/Linux/Android) via presets, JustAMCP export_tools, and blazium-cli templates. Use when shipping a normal player or deploying to Android. Not web, retro, or wallpaper.",
+        "url": "/.well-known/agent-skills/blazium-export/SKILL.md",
+        "digest": "sha256:866461dabb2bc89685c86b905edce03173d32b5a38857f869b529c69b20f45fc"
+      },
+      {
+        "name": "blazium-game-feel",
+        "type": "skill-md",
+        "description": "Adds juice on Blazium 0.8.x with Tween, AnimationPlayer, particles, and camera punch (hit-stop, squash, screenshake). Use for feedback polish on an existing mover or Control. Movement controllers stay on blazium-2d-movement; clip libraries on blazium-animation.",
+        "url": "/.well-known/agent-skills/blazium-game-feel/SKILL.md",
+        "digest": "sha256:0c138c1f170e3d6b1ef0089bf3fbda40e351d0eb32e1100950dbec699cc18dce"
+      },
+      {
+        "name": "blazium-game-mcp",
+        "type": "skill-md",
+        "description": "Authors project-owned JustAMCP game tools in res://mcp/register.gd or register.luau via JustAMCPRuntime. Use when connecting user-blazium-game on :6507, adding play-mode/export MCP tools, or when the game list is empty. Do not use for the editor catalog (blazium-mcp), HTTP /v1 (blazium-cli-remote), or cloud Games MCP (blazium-games-mcp).",
+        "url": "/.well-known/agent-skills/blazium-game-mcp/SKILL.md",
+        "digest": "sha256:4e6aab645eaafc78262dcdf397b99aff72ef9ef2cbd1a854661c6541e698d576"
+      },
+      {
+        "name": "blazium-games-mcp",
+        "type": "skill-md",
+        "description": "Uses the Blazium Games cloud MCP (https://mcp.blazium.games/mcp) for store pages, analytics, crashes, deploy keys, and builds. Use for live-ops dashboard work. Never confuse with editor JustAMCP or game MCP.",
+        "url": "/.well-known/agent-skills/blazium-games-mcp/SKILL.md",
+        "digest": "sha256:647c483118371e890bd710e040a0644f4e5a4683a5a2a03040c48ef5a795e966"
+      },
+      {
+        "name": "blazium-games-publish",
+        "type": "skill-md",
+        "description": "Ships a game page on blazium.games (draft_game_page, bootstrap_game, deploy keys, builds). Use for first-party store publish, page copy, or CI deploy key. Not scene editing, not Steam, and not itch.",
+        "url": "/.well-known/agent-skills/blazium-games-publish/SKILL.md",
+        "digest": "sha256:83c454cdfe60ba3bd23d8814a98eb6414272aea00c6fed60a7ca3487f00ef710"
+      },
+      {
+        "name": "blazium-gdextension",
+        "type": "skill-md",
+        "description": "Wraps a hot path or a C library with godot-cpp. Use only after a profile shows GDScript or C# is too slow, or a C library must be wrapped. Not an engine rebuild.",
+        "url": "/.well-known/agent-skills/blazium-gdextension/SKILL.md",
+        "digest": "sha256:72cea06372504e294ae928484d1da147d4ef0a1188c42872771c84679d4cb9ab"
+      },
+      {
+        "name": "blazium-gdscript-templates",
+        "type": "skill-md",
+        "description": "Lists and applies official Blazium GDScript script templates (LoginClient, LobbyClient, Discord embed, YouTube Playables, SQLite, EditorPlugin). Use when starting from an engine template. Hand off domain APIs to other skills.",
+        "url": "/.well-known/agent-skills/blazium-gdscript-templates/SKILL.md",
+        "digest": "sha256:b6b26ce6244fdf67523ca636548b29eeb38186cd5c4e76acb0aed6a6eb2a982f"
+      },
+      {
+        "name": "blazium-gdscript",
+        "type": "skill-md",
+        "description": "Writes typed GDScript on Blazium 0.8.x / Godot 4.8.x (static types, signals, await, class_name). Use when authoring or fixing .gd files. Not C#, not Luau, not a scene layout skill, and not non-`blazium_4.8` syntax.",
+        "url": "/.well-known/agent-skills/blazium-gdscript/SKILL.md",
+        "digest": "sha256:a15c810a3ea87de29b6d64905b4bf28c4a92093ef28235de4fba1e913422de5a"
+      },
+      {
+        "name": "blazium-genre-battle-royale",
+        "type": "skill-md",
+        "description": "Composes a shrinking zone from pinned Blazium 0.8.x skills.",
+        "url": "/.well-known/agent-skills/blazium-genre-battle-royale/SKILL.md",
+        "digest": "sha256:6185f719b2bbac3795b81222b1a4e74dfa9ff64489c7b690467ec94b15f44285"
+      },
+      {
+        "name": "blazium-genre-card-game",
+        "type": "skill-md",
+        "description": "Composes a deck/hand/table card game from pinned Blazium 0.8.x skills (resources, UI, CSV, localization). Use when the request is deckbuilder, hand of cards, play/resolve, collectible table, or card combat kit. Not an RPG quest framework and not a visual-novel director.",
+        "url": "/.well-known/agent-skills/blazium-genre-card-game/SKILL.md",
+        "digest": "sha256:c3e304fd5618da8cbcc6df66ea8828577d793c98e8e6bbe9bc4bc315a6fb1b77"
+      },
+      {
+        "name": "blazium-genre-educational",
+        "type": "skill-md",
+        "description": "Composes a lesson step from pinned Blazium 0.8.x skills.",
+        "url": "/.well-known/agent-skills/blazium-genre-educational/SKILL.md",
+        "digest": "sha256:2ad3dbea87d1e960f10820c8b63342945f9da53e67eee94e110a1525b55c3c36"
+      },
+      {
+        "name": "blazium-genre-fighting",
+        "type": "skill-md",
+        "description": "Composes a 2D or 3D bout from pinned Blazium 0.8.x skills.",
+        "url": "/.well-known/agent-skills/blazium-genre-fighting/SKILL.md",
+        "digest": "sha256:ff974915fa31e567c2d5d3d916de376942390d5e087f4bcc0f36db5f63339088"
+      },
+      {
+        "name": "blazium-genre-flight",
+        "type": "skill-md",
+        "description": "Composes a flight attitude from pinned Blazium 0.8.x skills.",
+        "url": "/.well-known/agent-skills/blazium-genre-flight/SKILL.md",
+        "digest": "sha256:a5431407b7db34531379b71394fcbc7da138f0e492d4f66059d76b6859ca0da5"
+      },
+      {
+        "name": "blazium-genre-fps-shooter",
+        "type": "skill-md",
+        "description": "Composes an FPS or 3D shooter from pinned Blazium 0.8.x skills (3D, input, physics, navigation, multiplayer-core). Use when the request is first-person, hitscan, projectile gunplay, or CharacterBody3D look/fire. Not a 2D platformer and not a dedicated-server ops kit.",
+        "url": "/.well-known/agent-skills/blazium-genre-fps-shooter/SKILL.md",
+        "digest": "sha256:9c5a486e30cce79305a88c45c449bf9fb74668c63fcbacc43f72b188d2621ece"
+      },
+      {
+        "name": "blazium-genre-horror",
+        "type": "skill-md",
+        "description": "Composes a tension scene from pinned Blazium 0.8.x skills.",
+        "url": "/.well-known/agent-skills/blazium-genre-horror/SKILL.md",
+        "digest": "sha256:9d1c2688d2c80a994d8e46e847fbbcd999df16928331430a1aa7974560ebb8d1"
+      },
+      {
+        "name": "blazium-genre-idle",
+        "type": "skill-md",
+        "description": "Composes an idle or incremental clicker from pinned Blazium 0.8.x skills (BlaziumBigNum, user:// saves, juice, HUD, CSV balance). Use when the request is idle game, incremental, cookie clicker, prestige, or offline earnings. Load this adapter plus one pin at a time. Not BigNum-only and not a full idle framework.",
+        "url": "/.well-known/agent-skills/blazium-genre-idle/SKILL.md",
+        "digest": "sha256:f7ba5023b3fd0d3489c44b2befafc464d45a5185cb18e43c3ce77647f197cb28"
+      },
+      {
+        "name": "blazium-genre-moba",
+        "type": "skill-md",
+        "description": "Composes a lane and last-hits from pinned Blazium 0.8.x skills.",
+        "url": "/.well-known/agent-skills/blazium-genre-moba/SKILL.md",
+        "digest": "sha256:c2887c900e63992c01a2aa1326d0ce3ce92ffc6d72ec5412e22f8c369ded43db"
+      },
+      {
+        "name": "blazium-genre-open-world",
+        "type": "skill-md",
+        "description": "Composes a streamed region from pinned Blazium 0.8.x skills.",
+        "url": "/.well-known/agent-skills/blazium-genre-open-world/SKILL.md",
+        "digest": "sha256:459330c94b6a1f7b6a6680056116a8fd44e2eaad28b44e8000b786de8dc938c4"
+      },
+      {
+        "name": "blazium-genre-platformer",
+        "type": "skill-md",
+        "description": "Composes a 2D side-scroll or single-screen jump game from pinned Blazium 0.8.x skills. Use when the request is platformer, Mario-like, Metroidvania start, coyote jump, one-way platforms, or \"make a jump game\". Load this adapter plus one pin at a time. Not a platformer framework and not top-down.",
+        "url": "/.well-known/agent-skills/blazium-genre-platformer/SKILL.md",
+        "digest": "sha256:f9163869d3c02a95f8f19f6ee64b66087f2a3fd575a28ad83c07593f7449f842"
+      },
+      {
+        "name": "blazium-genre-puzzle",
+        "type": "skill-md",
+        "description": "Composes a grid, match, or logic puzzle from pinned Blazium 0.8.x skills (UI, input, tilemap, Autowork). Use when the request is slide puzzle, match-3, sokoban, legal move, undo, or win-condition grid. Not a platformer and not a card-combat kit.",
+        "url": "/.well-known/agent-skills/blazium-genre-puzzle/SKILL.md",
+        "digest": "sha256:75269a2ef21d0f98a846efb428fa95d9d99e966f68d4b5f8d8002aae3f018188"
+      },
+      {
+        "name": "blazium-genre-racing",
+        "type": "skill-md",
+        "description": "Composes a lap racer from pinned Blazium 0.8.x skills.",
+        "url": "/.well-known/agent-skills/blazium-genre-racing/SKILL.md",
+        "digest": "sha256:15394ec48266a7b2c6bfe97669de8157ca9823ff418f01492782f7d9234144c0"
+      },
+      {
+        "name": "blazium-genre-rhythm",
+        "type": "skill-md",
+        "description": "Composes a beat chart from pinned Blazium 0.8.x skills.",
+        "url": "/.well-known/agent-skills/blazium-genre-rhythm/SKILL.md",
+        "digest": "sha256:7909957e569ae31d7d8e42ee7fd0e127621b08799c505026546362bea8019308"
+      },
+      {
+        "name": "blazium-genre-roguelike",
+        "type": "skill-md",
+        "description": "Composes a run-based roguelike or proc-gen grid game from pinned Blazium 0.8.x skills (resources, CSV, SQLite, Autowork). Use when the request is roguelike, permadeath, run seed, dungeon crawl, or loot tables. Not a roguelike framework and not a real-time platformer.",
+        "url": "/.well-known/agent-skills/blazium-genre-roguelike/SKILL.md",
+        "digest": "sha256:b4d2bbfce9e84ded87020b696bf7c668cb8783b426e949d2e1c93b4c716a1949"
+      },
+      {
+        "name": "blazium-genre-romance",
+        "type": "skill-md",
+        "description": "Composes a relationship flag from pinned Blazium 0.8.x skills.",
+        "url": "/.well-known/agent-skills/blazium-genre-romance/SKILL.md",
+        "digest": "sha256:008647030944ded35f15684ff031cd90ab0f297fb2aa99bbb0baae838b11f2b8"
+      },
+      {
+        "name": "blazium-genre-rpg",
+        "type": "skill-md",
+        "description": "Composes an RPG from pinned Blazium 0.8.x skills (resources, localization, UI, GOAP, SQLite). Use when the request is party, quest, stats, inventory, or dialogue-driven RPG. Not a card-only combat kit and not a VN director.",
+        "url": "/.well-known/agent-skills/blazium-genre-rpg/SKILL.md",
+        "digest": "sha256:197b6fc9494eaae97a487a17784dcb0d58b6067b490001d7df2c23d735b90903"
+      },
+      {
+        "name": "blazium-genre-rts",
+        "type": "skill-md",
+        "description": "Composes selection and orders from pinned Blazium 0.8.x skills.",
+        "url": "/.well-known/agent-skills/blazium-genre-rts/SKILL.md",
+        "digest": "sha256:2727849a78d4d79f3c62420b2dec103aea188f79d29a8fec43dd6fa2ed7833d7"
+      },
+      {
+        "name": "blazium-genre-simulation",
+        "type": "skill-md",
+        "description": "Composes a tick and a stock from pinned Blazium 0.8.x skills.",
+        "url": "/.well-known/agent-skills/blazium-genre-simulation/SKILL.md",
+        "digest": "sha256:3acbdaeb89010e90a31c71cebe7a3aa5c10f0d0770bdc160df9a252cc06f7cf8"
+      },
+      {
+        "name": "blazium-genre-sports",
+        "type": "skill-md",
+        "description": "Composes a match clock from pinned Blazium 0.8.x skills.",
+        "url": "/.well-known/agent-skills/blazium-genre-sports/SKILL.md",
+        "digest": "sha256:a1b9c7e8f947f9164d070f05046d81fa1a8d7f2d6db3dae78e81356fe3edd8d1"
+      },
+      {
+        "name": "blazium-genre-stealth",
+        "type": "skill-md",
+        "description": "Composes vision and noise from pinned Blazium 0.8.x skills.",
+        "url": "/.well-known/agent-skills/blazium-genre-stealth/SKILL.md",
+        "digest": "sha256:8d88fc339b7f425949171dc649c285ade07d13c3403906cb0fb3c574e42e7dcc"
+      },
+      {
+        "name": "blazium-genre-survival-crafting",
+        "type": "skill-md",
+        "description": "Composes a gather/craft/needs loop from pinned Blazium 0.8.x skills (resources, SQLite, 3D). Use when the request is survival, crafting, hunger, heat, recipe, or base piece. Not a shop-only idle and not a pure FPS kit.",
+        "url": "/.well-known/agent-skills/blazium-genre-survival-crafting/SKILL.md",
+        "digest": "sha256:c04f0baeabd0013cc3638d842bb1b3f2b24abdb3bd96295b09b8f0ba095886de"
+      },
+      {
+        "name": "blazium-genre-tower-defense",
+        "type": "skill-md",
+        "description": "Composes a path-follow wave tower defense from pinned Blazium 0.8.x skills (navigation, tilemap, resources, UI). Use when the request is TD, waves, creep path, tower placement, or spend-to-build. Not an RTS sandbox and not an idle numbers kit.",
+        "url": "/.well-known/agent-skills/blazium-genre-tower-defense/SKILL.md",
+        "digest": "sha256:1e5ba6d67152a1165a2e5a2a773754abe4f6559b9bd3c941a3aed32e774c1491"
+      },
+      {
+        "name": "blazium-genre-visual-novel",
+        "type": "skill-md",
+        "description": "Composes a visual-novel scene flow from pinned Blazium 0.8.x skills (dialogue, localization, UI, audio, resources). Use when the request is VN, letterbox, CG swap, choice scene, or dialogue-plus-art loop. Not an RPG combat kit and not a talk-graph-only skill.",
+        "url": "/.well-known/agent-skills/blazium-genre-visual-novel/SKILL.md",
+        "digest": "sha256:3a20d8a30024850a4f08bef31c4cd1258998cc4eb98b95bebce76679aed5e359"
+      },
+      {
+        "name": "blazium-gif",
+        "type": "skill-md",
+        "description": "Imports, plays, and records GIFs (GIFTexture, GIFRecorder, ResourceImporterGIF). Use for animated GIF assets or short captures. Not AtlasTexture and not JustAMCP screenshots.",
+        "url": "/.well-known/agent-skills/blazium-gif/SKILL.md",
+        "digest": "sha256:f25948cfcd3b2e2c0b5ae907ed3bd40419e7a19ecc373b4be021fc4c2ad11c57"
+      },
+      {
+        "name": "blazium-goap",
+        "type": "skill-md",
+        "description": "Sets up Blazium’s native GOAP planner (BlaziumGoapAgent, goals, actions, world state). Use when an NPC needs planned action sequences. Not a simple FSM and not a behavior-tree rewrite.",
+        "url": "/.well-known/agent-skills/blazium-goap/SKILL.md",
+        "digest": "sha256:18cd64f9c449a14691be7683e7e5f9a37889c9df124f875f0cc98094dd8fb2f7"
+      },
+      {
+        "name": "blazium-httpserver",
+        "type": "skill-md",
+        "description": "Ships an in-game HTTP REST + SSE server (HTTPServer singleton) and JSON-RPC. Use for custom backends inside the game. Socket.IO client → blazium-socketio. Not editor remote_control or JustAMCP.",
+        "url": "/.well-known/agent-skills/blazium-httpserver/SKILL.md",
+        "digest": "sha256:88cab41d1102cefda24c4e9b547184cbd7f1ff3a07ee8dbabed73b113e81a37c"
+      },
+      {
+        "name": "blazium-hub",
+        "type": "skill-md",
+        "description": "Operates the Blazium desktop Hub (hub.json, hub-remote ensure, port 39218, blazium://hub). Use when focusing Hub or wiring hub_remote.json. Do not use for blazium-cli install verbs or running-editor HTTP (blazium-cli-remote).",
+        "url": "/.well-known/agent-skills/blazium-hub/SKILL.md",
+        "digest": "sha256:eac658134de8831a63f33573f8e7c8b3d1a60e8111ef407fb5ffb6b73896556f"
+      },
+      {
+        "name": "blazium-input",
+        "type": "skill-md",
+        "description": "Configures Blazium 0.8.x InputMap actions, remapping, deadzones, and multi-device bindings on Godot 4.8.x. Use when adding jump/move_* actions, rebinding, gamepad axes, or JustAMCP input_tools (simulate_action, simulate_key, input_record). Not movement math and not Autowork AutoworkInputSender setup.",
+        "url": "/.well-known/agent-skills/blazium-input/SKILL.md",
+        "digest": "sha256:76a1016ca432b20a7e6b46576ffc63318f01c747c7e3bed61931a362e078675e"
+      },
+      {
+        "name": "blazium-itch-publish",
+        "type": "skill-md",
+        "description": "Ships a Blazium build to itch.io with butler. Use for butler push / channels / status. Not a Blazium-only store and not SteamPipe.",
+        "url": "/.well-known/agent-skills/blazium-itch-publish/SKILL.md",
+        "digest": "sha256:883a9265ca094f2cf853150fa987afdb38c4a8cd17cf005e02a90fe8ef614d35"
+      },
+      {
+        "name": "blazium-jwt",
+        "type": "skill-md",
+        "description": "Encodes, decodes, and validates JWTs on Blazium 0.8.x with the in-engine jwttool module (JWT, JWTBuilder, DecodedJWT) on Godot 4.8.x. Use for HS256/RS256 sign/verify, claims, timing, and JTI revoke. Not LoginClient OAuth and not lobby rooms.",
+        "url": "/.well-known/agent-skills/blazium-jwt/SKILL.md",
+        "digest": "sha256:eed11d1dab322bb4cc5fcee905049656467664215f99f4de9ae14f332ae8e000"
+      },
+      {
+        "name": "blazium-level-design",
+        "type": "skill-md",
+        "description": "Lays out pacing, encounter beats, and tile or meter metrics for a Blazium space. Use when a level needs a beat map before paint. Cell paint stays on blazium-tilemap. Seeded layouts stay on blazium-procedural.",
+        "url": "/.well-known/agent-skills/blazium-level-design/SKILL.md",
+        "digest": "sha256:315a4796b09ff7104947d95d8c9897c755c678c0dc53d6886093c61bdfd701fd"
+      },
+      {
+        "name": "blazium-lobby",
+        "type": "skill-md",
+        "description": "Implements Blazium matchmaking rooms on 0.8.x / 4.8.x (LobbyClient / ScriptedLobbyClient, reconnect tokens in user://blazium.cfg). Use after a JWT from blazium-services when creating, joining, leaving, or reconnecting. Not raw @rpc, not WebRTCEnetSession, not ENetServer.",
+        "url": "/.well-known/agent-skills/blazium-lobby/SKILL.md",
+        "digest": "sha256:1df579b60aa5906095d3fc7d6c37fdd14c7b2f88bde180e80ca9e997dc28d9bc"
+      },
+      {
+        "name": "blazium-localization",
+        "type": "skill-md",
+        "description": "Sets up Blazium 0.8.x localization with TranslationServer, tr() keys, and CSV/PO translation files on Godot 4.8.x. Use when adding locales, wrapping UI strings, or switching locale in play mode. Large CSV pipelines pair with blazium-csv. Not Theme/layout and not raw table queries.",
+        "url": "/.well-known/agent-skills/blazium-localization/SKILL.md",
+        "digest": "sha256:a317fa0a457cf405794e864bd4f91e118ec087cfef7de1126984e523ced90536"
+      },
+      {
+        "name": "blazium-luau",
+        "type": "skill-md",
+        "description": "Writes first-class Blazium Luau (.luau): scripts, LSP, JustAMCP register.luau, sandboxed remote eval. Use when editing Luau in a Blazium project. AutoworkTest binds assert_* on newer engines; Hub release CI may still use error()/must().",
+        "url": "/.well-known/agent-skills/blazium-luau/SKILL.md",
+        "digest": "sha256:72c7dd38dd951c367cd9d23ff31a00e5ea2bd5c512b1069ea2cd032933fbbf2a"
+      },
+      {
+        "name": "blazium-mcp",
+        "type": "skill-md",
+        "description": "Connects the Blazium editor JustAMCP server (user-blazium-mcp on 127.0.0.1:6506). Discovers toolsets with blazium_list_toolsets / search_tools and reads blazium:// resources. Use when enabling or diagnosing editor MCP. Do not use when the editor is already connected and the job is scenes or tests — load blazium-nodes-scenes or blazium-autowork. Do not use for res://mcp game tools (blazium-game-mcp), HTTP /v1 (blazium-cli-remote), or cloud Games MCP (blazium-games-mcp).",
+        "url": "/.well-known/agent-skills/blazium-mcp/SKILL.md",
+        "digest": "sha256:f1b4aa406822428f200c5a1c8d176aadc67f8c0919523984934f217de79b9116"
+      },
+      {
+        "name": "blazium-multiplayer-core",
+        "type": "skill-md",
+        "description": "Implements Godot-style ENet multiplayer on Blazium 0.8.x / Godot 4.8.x: ENetMultiplayerPeer host/join, @rpc annotations, multiplayer authority, MultiplayerSpawner and MultiplayerSynchronizer. Use for peer RPC and scene replication only. Not LobbyClient, not WebRTCEnetSession, not ENetServer. Prefer JustAMCP networking_setup_multiplayer / networking_setup_rpc / networking_setup_sync.",
+        "url": "/.well-known/agent-skills/blazium-multiplayer-core/SKILL.md",
+        "digest": "sha256:25f4ec16c04be58420afb51230f04a8fabc4ce8459d8d21a0a53f9ec8b3b2389"
+      },
+      {
+        "name": "blazium-multiuser-editor",
+        "type": "skill-md",
+        "description": "Hosts or joins Blazium Multiuser Editor sessions (permissions, chat, kick, Autowork trigger). Use when collaborating on scenes. Not the full JustAMCP catalog.",
+        "url": "/.well-known/agent-skills/blazium-multiuser-editor/SKILL.md",
+        "digest": "sha256:1c8cb64cb4e7aa5b77681e1affecd598788263d8877f8facb61cb57b7c06a3e1"
+      },
+      {
+        "name": "blazium-navigation",
+        "type": "skill-md",
+        "description": "Bakes and queries Blazium 0.8.x navigation (NavigationRegion2D/3D, NavigationAgent2D/3D) on Godot 4.8.x. Use when pathfinding, baking nav, or carving obstacles. JustAMCP spatial_bake_navigation, navigation_set_layers, navigation_get_info. Not raw physics movement and not GOAP decisions.",
+        "url": "/.well-known/agent-skills/blazium-navigation/SKILL.md",
+        "digest": "sha256:37f34498ecdbb19b3ba14add2836339dc196bc543f8743177d63322c15621310"
+      },
+      {
+        "name": "blazium-new-project",
+        "type": "skill-md",
+        "description": "Bootstraps a version-controlled Blazium project via Hub/CLI (blazium://open) with Autowork, res://mcp, and .gitignore. Use when starting a new Blazium game. Does not implement gameplay. Not project.blazium settings-only and not an editor install via blazium-cli.",
+        "url": "/.well-known/agent-skills/blazium-new-project/SKILL.md",
+        "digest": "sha256:113ac4cd9b368dc859c56f445be1b354e7fe494abb94e9ca7f69c53c2fa64123"
+      },
+      {
+        "name": "blazium-nodes-scenes",
+        "type": "skill-md",
+        "description": "Designs Blazium 0.8.x scene trees (PackedScene instancing, autoloads, composition) on Godot 4.8.x. Use when creating .tscn files, spawning instances, or adding autoloads. Prefer JustAMCP scene_tools and node_tools (create_scene, add_node, instance_scene, save_scene, add_autoload). Not editor MCP connect and not signal wiring.",
+        "url": "/.well-known/agent-skills/blazium-nodes-scenes/SKILL.md",
+        "digest": "sha256:96a66def17365e590a8884405284a63cf99ce5339917e4c13037ba97e63de416"
+      },
+      {
+        "name": "blazium-performance",
+        "type": "skill-md",
+        "description": "Profiles a Blazium project with JustAMCP monitors (get_performance_monitors, profiling_detect_bottlenecks, profiling_monitor) plus Autowork soak. Use for FPS/memory bottlenecks. Not a generic profiler.",
+        "url": "/.well-known/agent-skills/blazium-performance/SKILL.md",
+        "digest": "sha256:a25f31bf7e21f7e30f77d0003a060e36c42af4f1a6a7930ed793e41009ae1c96"
+      },
+      {
+        "name": "blazium-physics-tuning",
+        "type": "skill-md",
+        "description": "Tunes default gravity, friction, bounce, and damping on physics materials so motion stops feeling floaty or icy. Use when jumps hang or bodies slide. Collision layers, masks, and raycasts stay on blazium-physics.",
+        "url": "/.well-known/agent-skills/blazium-physics-tuning/SKILL.md",
+        "digest": "sha256:25e09e71b6f09103fed8aa8d76361e1cd2546f15548d43eec5ac6a2ab214dffe"
+      },
+      {
+        "name": "blazium-physics",
+        "type": "skill-md",
+        "description": "Sets up Blazium 0.8.x / Godot 4.8.x collision layers, masks, Area2D/Area3D triggers, CharacterBody/RigidBody/StaticBody, and PhysicsDirectSpaceState ray / shape queries. Use when bodies overlap, raycasts miss, monitoring is off, or imported GLB collision is trimesh. Prefer JustAMCP physics_tools (setup_collision, setup_physics_body, validate_physics_setup). Not movement feel and not nav bake.",
+        "url": "/.well-known/agent-skills/blazium-physics/SKILL.md",
+        "digest": "sha256:7ad4f77f7e52b335ca67f1acea091bd26a5bc494a1ae5ec0e38a837a43fcd762"
+      },
+      {
+        "name": "blazium-pixel-perfect",
+        "type": "skill-md",
+        "description": "Configures pixel-perfect 2D rendering on Blazium 0.8.x (Camera2D snap, viewport stretch canvas_items + integer scale, nearest filter). Use when pixel art must stay crisp, design resolution is 320x180-class, or the camera crawls. Not tile painting and not sprite atlas slicing.",
+        "url": "/.well-known/agent-skills/blazium-pixel-perfect/SKILL.md",
+        "digest": "sha256:4d82140b53d4736ab74a6e4bb22b05aecb6cb8c89b5537434bb1cd85c740d1b1"
+      },
+      {
+        "name": "blazium-playtest",
+        "type": "skill-md",
+        "description": "Writes a playtest note with repro steps and one Autowork regression assert for the failure found in a session. Use after someone plays the build. Authoring the whole suite stays on blazium-autowork. Claim verdicts stay on blazium-verify.",
+        "url": "/.well-known/agent-skills/blazium-playtest/SKILL.md",
+        "digest": "sha256:9a1c28921ab04f6188223c2b9913b0eac1b75ebe9eb16b36c530b64c4cbb6bc9"
+      },
+      {
+        "name": "blazium-procedural",
+        "type": "skill-md",
+        "description": "Generates seeded maps, noise fields, room-and-corridor layouts, and weighted loot with RandomNumberGenerator and FastNoiseLite. Use when a seed must reproduce the same world. Genre composition stays on blazium-genre-*.",
+        "url": "/.well-known/agent-skills/blazium-procedural/SKILL.md",
+        "digest": "sha256:c3773261a12f766c2e7fbaedd05b16a50d66056602dc374f924ff94ec3032d7d"
+      },
+      {
+        "name": "blazium-project-config",
+        "type": "skill-md",
+        "description": "Creates or migrates project.blazium / project.godot and safe blazium/* ProjectSettings (JustAMCP, remote_control, Autowork, tags). Use when pinning the editor, enabling MCP/remote, migrating from Godot, or auditing dangerous flags such as allow_eval or bind 0.0.0.0. Not .env secrets and not a greenfield scaffold.",
+        "url": "/.well-known/agent-skills/blazium-project-config/SKILL.md",
+        "digest": "sha256:598a84b5d36afe71477564ef7ea6e5fdb428ff230db87d21a4dd3b8bcef50df5"
+      },
+      {
+        "name": "blazium-prototype",
+        "type": "skill-md",
+        "description": "Proves one mechanic as a throwaway vertical slice in an existing or just-opened Blazium project. Use for an idea-to-running playable proof. Project bootstrap, git, and res://mcp stay on blazium-new-project.",
+        "url": "/.well-known/agent-skills/blazium-prototype/SKILL.md",
+        "digest": "sha256:987ed3562ceda921adf91e47597fa726e3257a25dda07bd84208c275c598d662"
+      },
+      {
+        "name": "blazium-rcon",
+        "type": "skill-md",
+        "description": "Runs Source and BattlEye RCON (RCONServer / RCONClient / RCONPacket) with required poll(). Use for dedicated-server admin. Not ENet gameplay packets and not HTTP/SSE admin.",
+        "url": "/.well-known/agent-skills/blazium-rcon/SKILL.md",
+        "digest": "sha256:232fa41ac59462c3ca313b55017fc0676a55ae949bbd8280cb8c4e5fcbcc452b"
+      },
+      {
+        "name": "blazium-release-checklist",
+        "type": "skill-md",
+        "description": "Runs a launch and patch gate: export preset present, project version bumped, CI green, and store page fields filled. Use before shipping a Blazium build. Export steps stay on blazium-export. CI logs stay on blazium-ci-watch. Page copy stays on blazium-games-publish.",
+        "url": "/.well-known/agent-skills/blazium-release-checklist/SKILL.md",
+        "digest": "sha256:ac2cb0f1169ed27bf0cc98588f1a0144b0c13a0aa8c5297f4119cd5b45e9f014"
+      },
+      {
+        "name": "blazium-resources",
+        "type": "skill-md",
+        "description": "Authors Blazium 0.8.x Resource / .tres data (items, stats, configs) on Godot 4.8.x with class_name and @export fields. Use when defining custom Resource types or shared data assets. JustAMCP resource_tools (create_resource, read_resource_file, edit_resource_file). Not ScriptableObjects, CSV tables, or SQLite.",
+        "url": "/.well-known/agent-skills/blazium-resources/SKILL.md",
+        "digest": "sha256:a0d1982366565e127e5bfc7b9271a20251bee0daa27c5ee37989028d7be35a3b"
+      },
+      {
+        "name": "blazium-router",
+        "type": "skill-md",
+        "description": "Routes Blazium engine work to the smallest topic skill set. Detects project.blazium (before Godot), classifies the task, and names skills to read. Use at the start of Blazium, JustAMCP, Autowork, Hub/CLI, or project.blazium requests — or when unsure which blazium-* skill applies.",
+        "url": "/.well-known/agent-skills/blazium-router/SKILL.md",
+        "digest": "sha256:b28d3552d7f498ed822021daeca8e48c003d4d2cb671b48609a980dae21559c7"
+      },
+      {
+        "name": "blazium-save-systems",
+        "type": "skill-md",
+        "description": "Persists local game state on Blazium 0.8.x with a versioned schema, user:// slots, ConfigFile or ResourceSaver, and atomic temp-plus-rename writes. Use for save/load, save slots, autosave, or migrating old saves. Not ColdStorage VCS, lobby cloud state, or SQLite tables.",
+        "url": "/.well-known/agent-skills/blazium-save-systems/SKILL.md",
+        "digest": "sha256:472f0d1a4b8dd10d787760546a8192dd033ee63633ea970314edcad3aa041bdb"
+      },
+      {
+        "name": "blazium-semantic-search",
+        "type": "skill-md",
+        "description": "Queries Blazium’s lexical / hybrid / HTTP embedding asset index (semantic_search, semantic_find_similar, rebuild). Use when finding similar assets after tags exist. Do not train models or replace the tag dictionary.",
+        "url": "/.well-known/agent-skills/blazium-semantic-search/SKILL.md",
+        "digest": "sha256:d91a7cbb31d5f4f0baead2db11fb90b012db6a5658ecd74d2dc3d83507f0c483"
+      },
+      {
+        "name": "blazium-services",
+        "type": "skill-md",
+        "description": "Implements first-party Blazium 0.8.x login (Discord OAuth, Steam tickets, LoginClient templates) on Godot 4.8.x. Use when exchanging platform auth for a JWT. Deep JWT encode/decode stays on blazium-jwt. Not lobby rooms and not Games cloud MCP.",
+        "url": "/.well-known/agent-skills/blazium-services/SKILL.md",
+        "digest": "sha256:14f97ee818513c4740cda2789b5fe02e044aef5b5428d2d06794071d0602c4aa"
+      },
+      {
+        "name": "blazium-shaders",
+        "type": "skill-md",
+        "description": "Writes Godot Shading Language (.gdshader) canvas_item and spatial shaders on Blazium 0.8.x. Use when authoring or assigning shaders. Prefer JustAMCP shader_tools.",
+        "url": "/.well-known/agent-skills/blazium-shaders/SKILL.md",
+        "digest": "sha256:b604284bd5179371379ffa21adf7dba9dda4a48b7e01dbc516be000ba2b43626"
+      },
+      {
+        "name": "blazium-signals-groups",
+        "type": "skill-md",
+        "description": "Decouples Blazium nodes with typed signals, Callables, and groups on 4.8.x / 0.8.x. Use when connecting signals, call_group, or designing event flow. Prefer JustAMCP connect_signal / node_find_in_group.",
+        "url": "/.well-known/agent-skills/blazium-signals-groups/SKILL.md",
+        "digest": "sha256:1c35553d6ca4d3bfe7b7fa3529b75604c6f55ab2b93dbf1211aa9ab590b86464"
+      },
+      {
+        "name": "blazium-socketio",
+        "type": "skill-md",
+        "description": "Connects the in-engine SocketIOClient singleton (Engine.IO 4, namespaces, poll()). Use for Socket.IO clients inside a Blazium game. Not HTTPServer REST/SSE and not a Socket.IO server.",
+        "url": "/.well-known/agent-skills/blazium-socketio/SKILL.md",
+        "digest": "sha256:d9b998f8e2e8dd71a20a4a14fa5ae4fafdb655a21e05fe9a369d0b21d979bf9b"
+      },
+      {
+        "name": "blazium-specialty-export",
+        "type": "skill-md",
+        "description": "Exports Blazium novelty targets: LiveWallpaper, Screensaver (.scr), USB autorun.inf, and InterDVD happy-path bake. Use when the product is not a normal player. Compiler install stays on blazium-toolchain.",
+        "url": "/.well-known/agent-skills/blazium-specialty-export/SKILL.md",
+        "digest": "sha256:1c47186905c6015fcd84b84d322fac3822e351b8ce5f2c987eb378829b7780f6"
+      },
+      {
+        "name": "blazium-sprites",
+        "type": "skill-md",
+        "description": "Sets up Blazium 2D sprite atlases (AtlasTexture, SpriteFrames) on 4.8.x. Use when slicing sprites, building SpriteFrames, or packing atlases. Not GIF (blazium-gif) and not TileSet terrains (blazium-tilemap).",
+        "url": "/.well-known/agent-skills/blazium-sprites/SKILL.md",
+        "digest": "sha256:234896e9a1cb39dfb5a64b5a4445dd17367a3e34a4bf507095287932843cac95"
+      },
+      {
+        "name": "blazium-sqlite",
+        "type": "skill-md",
+        "description": "Uses Blazium’s native SQLite module (SQLite node, SQLiteDatabase, SQLiteQuery, backup). Use for relational saves and queries. Runtime DBs belong in user://. Not .tres catalogs or CSV import.",
+        "url": "/.well-known/agent-skills/blazium-sqlite/SKILL.md",
+        "digest": "sha256:63ed3f06f240682ed40a441b5b72f1a0bcfb204d76a71b4be53ddd0012bbe6b8"
+      },
+      {
+        "name": "blazium-steam-publish",
+        "type": "skill-md",
+        "description": "Ships a Blazium build to Steam (SteamPipe / steamcmd / depots). Use for store page + depot upload. Not Steamworks runtime JWT (authenticate_with_server).",
+        "url": "/.well-known/agent-skills/blazium-steam-publish/SKILL.md",
+        "digest": "sha256:ecbb03e0a180e8628308eb637fb00f54c3518b6d162c1b77aaeafece22409e39"
+      },
+      {
+        "name": "blazium-steam",
+        "type": "skill-md",
+        "description": "Integrates Blazium native Steam singleton on 0.8.x / 4.8.x (not GodotSteam): session tickets → JWT, achievements, stats, inventory. Use when authenticating with Steam or syncing Steamworks runtime data. Not SteamPipe.",
+        "url": "/.well-known/agent-skills/blazium-steam/SKILL.md",
+        "digest": "sha256:261bb5f7c87a347a9c1d47971a1385016ae0192047fcffc97160a6f2e8b55c3a"
+      },
+      {
+        "name": "blazium-streaming",
+        "type": "skill-md",
+        "description": "Connects streamer platforms in one skill: Twitch Helix + IRC, Kick REST, OBS WebSocket 5.x, Crowd Control. Use for chat-command → game effect → OBS scene. Not Discord.",
+        "url": "/.well-known/agent-skills/blazium-streaming/SKILL.md",
+        "digest": "sha256:95857bff1b3bd578f26ef0fbc3e06e0f92a14f17776a83d6223c49ddb0608f9e"
+      },
+      {
+        "name": "blazium-tiled",
+        "type": "skill-md",
+        "description": "Imports Tiled maps (TMX/TMJ) via tiled_importer (TiledTileson, TiledMap, TiledLayer, TiledTileset) and ResourceLoader. Use for .tmx/.tmj worlds. Not native TileMapLayer painting (blazium-tilemap).",
+        "url": "/.well-known/agent-skills/blazium-tiled/SKILL.md",
+        "digest": "sha256:0354417ae77894ac8565362ef69fb4775edc8653374eac3903c3c4b6dabbd4fa"
+      },
+      {
+        "name": "blazium-tilemap",
+        "type": "skill-md",
+        "description": "Builds Blazium 0.8.x 2D tile worlds with TileMapLayer and TileSet on Godot 4.8.x. Use when painting cells, autotile, terrains, or JustAMCP tilemap_tools (tilemap_set_cell, tilemap_fill_rect, tilemap_configure_atlas, validate_tilemap_structure). Tiled TMX/Tileson import → blazium-tiled. Not a player controller.",
+        "url": "/.well-known/agent-skills/blazium-tilemap/SKILL.md",
+        "digest": "sha256:095880f1d7ea3686b30eb17237cf0fe0f358433b5574b7eac153d87291ae3143"
+      },
+      {
+        "name": "blazium-toolchain",
+        "type": "skill-md",
+        "description": "Uses the GPL blazium-toolchain sidecar (ps1/ps2/n64/interdvd setup, build, run, iso, export-guest). Use when compiling retro or Interactive DVD products. Do not use for Windows wallpaper (blazium-specialty-export) or installing the editor (blazium-cli).",
+        "url": "/.well-known/agent-skills/blazium-toolchain/SKILL.md",
+        "digest": "sha256:0d3d7fc250ef024e546b75a23bc5c5918f774b6bb9834427461676c2e6a77727"
+      },
+      {
+        "name": "blazium-ui",
+        "type": "skill-md",
+        "description": "Builds Blazium 0.8.x Control UI (anchors, Containers, Theme, focus) on Godot 4.8.x. Use for HUDs, menus, layout, and JustAMCP theme_tools (create_theme, set_control_theme_color, setup_control, runtime_find_ui_elements). Prefer Label / RichTextLabel. Not InputMap and not localization tables.",
+        "url": "/.well-known/agent-skills/blazium-ui/SKILL.md",
+        "digest": "sha256:825ceeaac63a86464d699955db2130c822783a8a0c84038117d0acdc38bf9ff1"
+      },
+      {
+        "name": "blazium-verify",
+        "type": "skill-md",
+        "description": "Proves or disproves a falsifiable Blazium claim with one local surface: Autowork test_*, blazium-cli remote --json, or editor/game JustAMCP. Returns VERIFIED, NOT VERIFIED, or INCONCLUSIVE. Use when asked to verify, prove, or show evidence. Not a recap, not a screenshot, and not a host-specific browser or Grok code_execution harness.",
+        "url": "/.well-known/agent-skills/blazium-verify/SKILL.md",
+        "digest": "sha256:0e1d31ce308fcbf75969055d05462d535bce1cad24c5c4a5da2804b1f347dc01"
+      },
+      {
+        "name": "blazium-version-migration",
+        "type": "skill-md",
+        "description": "Moves a Godot 4.x project onto the Blazium 4.8 line. Use when the user asked to migrate. Keep the current pin otherwise. Godot 3 renames stay in blazium-gdscript.",
+        "url": "/.well-known/agent-skills/blazium-version-migration/SKILL.md",
+        "digest": "sha256:a425a9f43d64228280b75ab3a24ac5e4295f4d25370c594a898890421c4938c4"
+      },
+      {
+        "name": "blazium-visual-proof",
+        "type": "skill-md",
+        "description": "Proves a visual change with the same editor camera, a before screenshot, the change, an after screenshot, and blazium_runtime_compare_screenshots. Use when a scene, material, or particle edit must be shown, not described.",
+        "url": "/.well-known/agent-skills/blazium-visual-proof/SKILL.md",
+        "digest": "sha256:70ef5a566b6e34f95bf10c3b7cdaebca00c35bb9616ef2b4c79fac924c943cae"
+      },
+      {
+        "name": "blazium-xbox",
+        "type": "skill-md",
+        "description": "Guards Xbox GDK usage (GDK singleton, GDKResult). Not in the default editor — feature-detect a Windows GDK build first. Do not assume GDK is compiled in or enable it on non-Windows.",
+        "url": "/.well-known/agent-skills/blazium-xbox/SKILL.md",
+        "digest": "sha256:7e4d68547fb8f66376cda23a344d4ae6a15725b0ab7269ed250db1c660b825fd"
+      }
+    ]
+  }
+}

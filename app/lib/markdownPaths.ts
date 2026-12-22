@@ -1,0 +1,18 @@
+export const markdownPaths = [
+  "index.md",
+  "download.md",
+  "download/hub.md",
+  "download/cli.md",
+  "download/toolchain.md",
+  "download/crash-reporter.md",
+  "download/editor.md",
+  "news.md",
+  "features.md",
+  "platform.md",
+  "ai-agents.md",
+  "migrate.md",
+  "sponsors.md",
+  "developers.md",
+  "changelog.md",
+  "brand-kit.md",
+] as const;
