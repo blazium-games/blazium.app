@@ -56,6 +56,7 @@
   summary::marker { color: var(--color-accent); }
   summary:hover { text-decoration: underline; }
   small { color: var(--color-text-muted); }
+  time { white-space: nowrap; }
   blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 2px solid var(--color-accent); }
 }
 
