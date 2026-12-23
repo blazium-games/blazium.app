@@ -18,7 +18,15 @@ test("OpenCode file selection matches CLI 0.1.36 in every language", () => {
   }
 });
 
-test("the English connector Markdown renders both OpenCode paths and the correct preference", async () => {
+test("Codex setup gives the CLI version and 401 recovery steps in every language", () => {
+  for (const locale of LOCALES) {
+    const note = connectors[locale].codexSetup;
+    assert.match(note, /Blazium CLI.*0\.1\.40.*401.*Codex/, locale);
+    if (locale !== "en") assert.notEqual(note, connectors.en.codexSetup);
+  }
+});
+
+test("English Markdown matches the Codex and OpenCode setup notes", async () => {
   const server = await createServer({
     configFile: false,
     resolve: { tsconfigPaths: true },
@@ -29,6 +37,10 @@ test("the English connector Markdown renders both OpenCode paths and the correct
     const route = await server.ssrLoadModule("/app/routes/connectors.tsx");
     const markdown: string = await route["markdown"]();
     const sections = markdown.split(/^### /m);
+    const codex = sections.find(text => text.startsWith("Codex CLI\n"));
+    assert.ok(codex && codex.includes(connectors.en.codexSetup));
+    assert.ok(codex.includes("--agent codex --scope project"));
+    assert.equal(markdown.split(connectors.en.codexSetup).length, 2);
     for (const [version, id] of [["V1", "opencode-v1"], ["V2", "opencode"]] as const) {
       const section = sections.find(text => text.startsWith("OpenCode " + version + "\n"));
       assert.ok(section, version);

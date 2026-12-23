@@ -33,6 +33,7 @@ export async function markdown() {
     "## " + t.choose,
     ...agents.map(a => [
       "### " + a.name,
+      a.id === "codex" && t.codexSetup,
       a.editorCommand && "```sh\n" + a.editorCommand + "\n```",
       a.editorPath && markdownEditorPath(a.id, a.editorPath),
       a.editorTip, a.editorCommand && "Ask “" + t.ask + "”",
@@ -110,7 +111,7 @@ export default function Connectors() {
           <code>{header}</code>
         </div>
         <ol>
-          <li>{t.open} <Link to={lp("/download/cli")}>blazium-cli ≥ 0.1.36</Link></li>
+          <li>{t.open} <Link to={lp("/download/cli")}>blazium-cli</Link></li>
           <li>{t.token} <code>{token}</code></li>
           <li>{t.command} <code>CLI · stdio</code></li>
         </ol>
@@ -123,6 +124,7 @@ export default function Connectors() {
           {column.map(a => <details id={a.id} key={a.id}>
             <summary>{a.name}</summary>
             <div>
+              {a.id === "codex" && <p>{t.codexSetup}</p>}
               {a.id === "gemini" && <p>{t.enterprise}</p>}
               {a.editorCommand.endsWith("--scope global") && <p>{t.global}</p>}
               <Command name={a.name} value={a.editorCommand} />
