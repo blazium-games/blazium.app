@@ -141,9 +141,8 @@ export const esMx = {
     metaDescription: "No deberías estar aquí...",
     heading: "404 | Página no encontrada",
     home: "Inicio",
-    issueLead: "¿Encontraste un problema en el sitio web? Abre un ",
-    issueLink: "reporte en GitHub",
-    issueTail: ".",
+    issueLink: "¿Hay algún problema con esta página?",
+    issueTail: "Revisa el borrador en GitHub. Los reportes enviados son públicos.",
   },
   error: {
     pageNotFound: "Página no encontrada",

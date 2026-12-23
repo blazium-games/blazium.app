@@ -141,9 +141,8 @@ export const fr = {
     metaDescription: "Vous ne devriez pas être ici...",
     heading: "404 | Page introuvable",
     home: "Accueil",
-    issueLead: "Vous avez trouvé un problème sur le site ? Veuillez ouvrir une ",
-    issueLink: "issue sur GitHub",
-    issueTail: ".",
+    issueLink: "Un problème sur cette page ?",
+    issueTail: "Vérifiez le brouillon sur GitHub. Les signalements publiés sont publics.",
   },
   error: {
     pageNotFound: "Page introuvable",

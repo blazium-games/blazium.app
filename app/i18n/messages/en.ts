@@ -137,9 +137,8 @@ export const en = {
     metaDescription: "You are not supposed to be here...",
     heading: "404 | Page Not Found",
     home: "Home",
-    issueLead: "Found an issue with the website? Please open an ",
-    issueLink: "issue on GitHub",
-    issueTail: ".",
+    issueLink: "Something wrong with this page?",
+    issueTail: "Review a draft on GitHub. Submitted issues are public.",
   },
   error: {
     pageNotFound: "Page not found",

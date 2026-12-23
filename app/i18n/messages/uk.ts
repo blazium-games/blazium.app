@@ -141,9 +141,8 @@ export const uk = {
     metaDescription: "Вам сюди не слід...",
     heading: "404 | Сторінку не знайдено",
     home: "Головна",
-    issueLead: "Знайшли проблему на сайті? Будь ласка, відкрийте ",
-    issueLink: "звернення на GitHub",
-    issueTail: ".",
+    issueLink: "Щось не так із цією сторінкою?",
+    issueTail: "Перегляньте чернетку на GitHub. Надіслані звіти є публічними.",
   },
   error: {
     pageNotFound: "Сторінку не знайдено",

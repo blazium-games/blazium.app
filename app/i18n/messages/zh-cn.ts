@@ -141,9 +141,8 @@ export const zhCn = {
     metaDescription: "你不该出现在这里……",
     heading: "404 | 找不到页面",
     home: "首页",
-    issueLead: "发现网站有问题？请",
-    issueLink: "在 GitHub 上提交议题",
-    issueTail: "。",
+    issueLink: "此页面有问题吗？",
+    issueTail: "请在 GitHub 上检查草稿。提交的问题将公开显示。",
   },
   error: {
     pageNotFound: "找不到页面",

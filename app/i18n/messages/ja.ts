@@ -141,9 +141,8 @@ export const ja = {
     metaDescription: "このページは表示できません。",
     heading: "404 | ページが見つかりません",
     home: "ホーム",
-    issueLead: "ウェブサイトに問題を見つけましたか？",
-    issueLink: "GitHub で issue を開いてください",
-    issueTail: "。",
+    issueLink: "このページに問題がありますか？",
+    issueTail: "GitHub で下書きを確認できます。投稿すると一般に公開されます。",
   },
   error: {
     pageNotFound: "ページが見つかりません",

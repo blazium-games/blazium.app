@@ -10,9 +10,11 @@ import {
 } from "react-router";
 import { isbot } from "isbot";
 import { publicAsset } from "~/lib/publicAsset";
-import { LOCALE_META, LOCALES, localeFromPathname, type Locale } from "~/i18n/locale";
+import { LOCALE_META, LOCALES, localeFromPathname, localizePath } from "~/i18n/locale";
 import { pageUrls, SITE_ORIGIN } from "~/lib/siteUrl";
 import { markdownPaths } from "~/lib/markdownPaths";
+import { PageReport } from "comps/PageReport";
+import style from "css/404.module.css";
 import { messages } from "~/i18n/messages";
 
 export default ({ loaderData }: Route.ComponentProps) => {
@@ -25,7 +27,7 @@ export default ({ loaderData }: Route.ComponentProps) => {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="creator" content="Nicholas Santos Shiden (sshiiden)" />
         <meta name="publisher" content="Blazium Games" />
-        <meta name="referrer" content="no-referrer-when-downgrade" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
         <meta name="application-name" content="Blazium Game Engine" />
         <meta property="og:site_name" content="Blazium Engine" />
         <meta property="og:locale" content={meta.ogLocale} />
@@ -86,34 +88,30 @@ function markdownUrl(englishUrl: string) {
   return null;
 }
 
-function errorCopy(locale: Locale) {
-  return messages[locale].error;
-}
-
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  const location = useLocation();
-  const copy = errorCopy(localeFromPathname(location.pathname));
-  if (isRouteErrorResponse(error)) {
-    const isNotFound = error.status === 404;
-    return (
-      <main id="error-container">
-        <h2>
-          {isNotFound ? copy.pageNotFound : copy.error}
-        </h2>
-        <p>{
-          isNotFound ?
-            copy.notFoundBody :
-            error.statusText || copy.unexpected
-        }</p>
-      </main>
-    );
-  } else if (error && error instanceof Error) {
-    return (<>
-      {error.stack && (
-        <pre>
-          <code>{error.stack}</code>
-        </pre>
-      )}
-    </>);
-  }
+  const { pathname } = useLocation();
+  const locale = localeFromPathname(pathname);
+  const copy = messages[locale];
+  const status = isRouteErrorResponse(error) ? error.status : 500;
+  const title = status === 404 ? copy.error.pageNotFound : copy.error.error;
+  return (
+    <html lang={LOCALE_META[locale].htmlLang}>
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex, nofollow" />
+        <meta name="referrer" content="no-referrer" />
+        <title>{title + " · Blazium Engine"}</title>
+        <Links />
+      </head>
+      <body>
+        <main className={style["recovery"]}>
+          <h1>{status} · {title}</h1>
+          <p>{status === 404 ? copy.error.notFoundBody : copy.error.unexpected}</p>
+          <a className="button" href={localizePath("/", locale)}>{copy.notFound.home}</a>
+          <PageReport status={status} />
+        </main>
+      </body>
+    </html>
+  );
 }

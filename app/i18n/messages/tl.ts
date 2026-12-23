@@ -141,9 +141,8 @@ export const tl = {
     metaDescription: "Hindi ka dapat narito...",
     heading: "404 | Hindi nahanap ang pahina",
     home: "Tahanan",
-    issueLead: "May nakita kang isyu sa website? Mangyaring magbukas ng ",
-    issueLink: "isyu sa GitHub",
-    issueTail: ".",
+    issueLink: "May problema ba sa pahinang ito?",
+    issueTail: "Suriin ang draft sa GitHub. Makikita ng lahat ang isyung isusumite mo.",
   },
   error: {
     pageNotFound: "Hindi nahanap ang pahina",

@@ -141,9 +141,8 @@ export const ptBr = {
     metaDescription: "Você não deveria estar aqui...",
     heading: "404 | Página não encontrada",
     home: "Início",
-    issueLead: "Encontrou um problema no site? Abra uma ",
-    issueLink: "issue no GitHub",
-    issueTail: ".",
+    issueLink: "Algo errado nesta página?",
+    issueTail: "Confira o rascunho no GitHub. Os relatos enviados são públicos.",
   },
   error: {
     pageNotFound: "Página não encontrada",
