@@ -141,9 +141,8 @@ export const zhTw = {
     metaDescription: "你不該出現在這裡……",
     heading: "404 | 找不到頁面",
     home: "首頁",
-    issueLead: "發現網站有問題嗎？請",
-    issueLink: "在 GitHub 提出 issue",
-    issueTail: "。",
+    issueLink: "此頁面有問題嗎？",
+    issueTail: "請在 GitHub 上檢查草稿。提交的問題將公開顯示。",
   },
   error: {
     pageNotFound: "找不到頁面",

@@ -2,6 +2,7 @@ import type { Route } from "./+types/404";
 import style from "css/404.module.css";
 import { MetaTags } from "comps/metatags";
 import { data, Link, redirect } from "react-router";
+import { PageReport } from "comps/PageReport";
 import { LINKS } from "~/data/links";
 import { localeFromPathname, localizePath } from "~/i18n/locale";
 import { useI18n } from "~/i18n/use-i18n";
@@ -80,9 +81,7 @@ export default ({ }: Route.ComponentProps) => {
         </ul>
       </nav>
       <hr />
-      <p>
-        {m.notFound.issueLead}<Link to={LINKS.website_repo}>{m.notFound.issueLink}</Link>{m.notFound.issueTail}
-      </p>
+      <PageReport status={404} />
     </main>
   </>
 }

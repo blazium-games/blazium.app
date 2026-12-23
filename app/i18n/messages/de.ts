@@ -141,9 +141,8 @@ export const de = {
     metaDescription: "Hier solltest du nicht sein ...",
     heading: "404 | Seite nicht gefunden",
     home: "Startseite",
-    issueLead: "Du hast einen Fehler auf der Website gefunden? Öffne bitte ein ",
-    issueLink: "Issue auf GitHub",
-    issueTail: ".",
+    issueLink: "Stimmt etwas auf dieser Seite nicht?",
+    issueTail: "Prüfe den Entwurf auf GitHub. Eingereichte Meldungen sind öffentlich.",
   },
   error: {
     pageNotFound: "Seite nicht gefunden",

@@ -141,9 +141,8 @@ export const vi = {
     metaDescription: "Bạn không nên ở đây...",
     heading: "404 | Không tìm thấy trang",
     home: "Trang chủ",
-    issueLead: "Bạn thấy sự cố trên trang web? Vui lòng mở một ",
-    issueLink: "báo cáo trên GitHub",
-    issueTail: ".",
+    issueLink: "Trang này có vấn đề gì không?",
+    issueTail: "Xem lại bản nháp trên GitHub. Báo cáo đã gửi sẽ được công khai.",
   },
   error: {
     pageNotFound: "Không tìm thấy trang",

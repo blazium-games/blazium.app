@@ -141,9 +141,8 @@ export const esEs = {
     metaDescription: "No se supone que estés aquí...",
     heading: "404 | Página no encontrada",
     home: "Inicio",
-    issueLead: "¿Has encontrado un fallo en la web? Abre una ",
-    issueLink: "incidencia en GitHub",
-    issueTail: ".",
+    issueLink: "¿Hay algún problema con esta página?",
+    issueTail: "Revisa el borrador en GitHub. Los informes enviados son públicos.",
   },
   error: {
     pageNotFound: "Página no encontrada",

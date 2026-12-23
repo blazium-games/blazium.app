@@ -1,4 +1,8 @@
 .main {
+  hr {
+    margin-block: var(--spacing-l);
+  }
+
   ul {
     list-style: none;
     display: flex;
@@ -6,8 +10,28 @@
     margin-top: var(--spacing-m);
     flex-wrap: wrap;
   }
+}
 
-  p a {
+.recovery {
+  margin-block: auto;
+  padding-block: var(--spacing-m);
+  max-width: 52ch;
+  display: grid;
+  gap: var(--spacing-m);
+  justify-items: start;
+}
+
+.main, .recovery {
+  padding-inline: var(--spacing-m);
+  overflow-wrap: anywhere;
+
+  .report {
+    display: grid;
+    justify-items: start;
+    gap: var(--spacing-s);
+  }
+
+  .report a {
     text-decoration: underline dotted var(--color-accent);
     color: var(--color-text-muted);
 

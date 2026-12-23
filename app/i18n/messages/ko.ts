@@ -141,9 +141,8 @@ export const ko = {
     metaDescription: "이 페이지는 표시할 수 없습니다.",
     heading: "404 | 페이지를 찾을 수 없습니다",
     home: "홈",
-    issueLead: "웹사이트에서 문제를 찾으셨습니까? ",
-    issueLink: "GitHub에서 이슈를 열어 주십시오",
-    issueTail: ".",
+    issueLink: "이 페이지에 문제가 있나요?",
+    issueTail: "GitHub에서 초안을 확인하세요. 제출한 이슈는 공개됩니다.",
   },
   error: {
     pageNotFound: "페이지를 찾을 수 없습니다",
