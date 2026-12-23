@@ -68,7 +68,8 @@
   padding: .75rem;
   border: var(--card-border);
   border-radius: .35rem;
-  code { flex: 1 1 13rem; white-space: pre-wrap; }
+  code { flex: 1 1 13rem; min-width: 0; white-space: pre-wrap; }
+  code span { white-space: nowrap; }
   button { background: transparent; color: inherit; border: var(--card-border); border-radius: .25rem; padding: .55rem; min-height: 2.75rem; cursor: pointer; }
   button:hover { border-color: var(--color-accent); }
 }

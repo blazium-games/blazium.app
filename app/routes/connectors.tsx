@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { MetaTags } from "comps/metatags";
 import { useI18n } from "~/i18n/use-i18n";
-import { connectors } from "~/i18n/connectors";
+import { connectors, openCodeFileNote } from "~/i18n/connectors";
 import tips from "~/i18n/connectorTips.json";
 import { en } from "~/i18n/pages/en";
 import { agents, servers } from "~/data/connectors.json";
@@ -17,6 +17,12 @@ const other = agents.filter(agent => !agent.editorCommand);
 const token = "BLAZIUM_MCP_TOKEN";
 const header = "Authorization: Bearer <" + token + ">";
 
+function markdownEditorPath(id: string, path: string) {
+  const label = "`" + path + "`";
+  const note = openCodeFileNote("en", id);
+  return note ? label + " · `opencode.json`\n\n" + note : label;
+}
+
 export async function markdown() {
   const t = connectors.en;
   return [
@@ -28,7 +34,7 @@ export async function markdown() {
     ...agents.map(a => [
       "### " + a.name,
       a.editorCommand && "```sh\n" + a.editorCommand + "\n```",
-      a.editorPath && "`" + a.editorPath + "`",
+      a.editorPath && markdownEditorPath(a.id, a.editorPath),
       a.editorTip, a.editorCommand && "Ask “" + t.ask + "”",
       a.acp && "ACP preset available.", "[Vendor reference](" + a.docs + ") · " + a.checked,
     ].filter(Boolean).join("\n\n")),
@@ -41,21 +47,38 @@ export async function markdown() {
   ].join("\n\n") + "\n";
 }
 
-function Command({ value }: { value: string }) {
+function EditorPath({ id, path }: { id: string; path: string }) {
+  const { locale } = useI18n();
+  const note = openCodeFileNote(locale, id);
+  return <>
+    <code>{path}</code>
+    {note && <>{" · "}<code>opencode.json</code><p>{note}</p></>}
+  </>;
+}
+
+function Command({ name, value }: { name: string; value: string }) {
   const { locale } = useI18n();
   const t = connectors[locale];
+  const code = useRef<HTMLElement>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [status, setStatus] = useState("");
   async function copy() {
     try {
       await navigator.clipboard.writeText(value);
       setStatus(t.copied);
     } catch {
+      if (code.current) window.getSelection()?.selectAllChildren(code.current);
       setStatus(t.manual);
     }
   }
   return <div className={style["command"]}>
-    <code dir="ltr">{value}</code>
-    <button type="button" onClick={copy} onBlur={() => setStatus("")} aria-live="polite">{status || t.copy}</button>
+    <code ref={code} dir="ltr">
+      {value.split(" ").map((arg, i) => <Fragment key={i}>{i > 0 && " "}<span>{arg}</span></Fragment>)}
+    </code>
+    {ready ? <button type="button" onClick={copy} onBlur={() => setStatus("")}
+      aria-label={(status || t.copy) + " · " + name} aria-live="polite">{status || t.copy}</button>
+      : <small>{t.manual}</small>}
   </div>;
 }
 
@@ -87,7 +110,7 @@ export default function Connectors() {
           <code>{header}</code>
         </div>
         <ol>
-          <li>{t.open} <Link to={lp("/download/cli")}>blazium-cli ≥ 0.1.34</Link></li>
+          <li>{t.open} <Link to={lp("/download/cli")}>blazium-cli ≥ 0.1.36</Link></li>
           <li>{t.token} <code>{token}</code></li>
           <li>{t.command} <code>CLI · stdio</code></li>
         </ol>
@@ -102,8 +125,8 @@ export default function Connectors() {
             <div>
               {a.id === "gemini" && <p>{t.enterprise}</p>}
               {a.editorCommand.endsWith("--scope global") && <p>{t.global}</p>}
-              <Command value={a.editorCommand} />
-              <code>{a.editorPath}</code>
+              <Command name={a.name} value={a.editorCommand} />
+              <EditorPath id={a.id} path={a.editorPath} />
               {a.skillsFolder && <p>Skills · <code>{a.skillsFolder}</code></p>}
               <p>{notes[a.id] ?? a.editorTip}</p>
               <blockquote>{t.ask}</blockquote>
