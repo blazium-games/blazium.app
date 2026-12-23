@@ -1,3 +1,4 @@
+import style from "css/404.module.css";
 import { useLocation } from "react-router";
 import { localeFromPathname } from "~/i18n/locale";
 import { messages } from "~/i18n/messages";
@@ -7,11 +8,11 @@ export function PageReport({ status }: { status: number }) {
   const { pathname } = useLocation();
   const copy = messages[localeFromPathname(pathname)].notFound;
   return (
-    <p>
+    <p className={style["report"]}>
       <a href={pageReport(pathname, status)} rel="noreferrer" referrerPolicy="no-referrer">
         {copy.issueLink}
-      </a>{" "}
-      {copy.issueTail}
+      </a>
+      <span>{copy.issueTail}</span>
     </p>
   );
 }

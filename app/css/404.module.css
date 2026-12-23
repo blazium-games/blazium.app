@@ -25,7 +25,13 @@
   padding-inline: var(--spacing-m);
   overflow-wrap: anywhere;
 
-  p a {
+  .report {
+    display: grid;
+    justify-items: start;
+    gap: var(--spacing-s);
+  }
+
+  .report a {
     text-decoration: underline dotted var(--color-accent);
     color: var(--color-text-muted);
 
