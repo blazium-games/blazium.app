@@ -179,6 +179,21 @@ pre.code {
   }
 }
 
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-s);
+  min-height: 44px;
+  cursor: pointer;
+
+  input {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--color-accent);
+  }
+}
+
 .privacy {
   display: grid;
   gap: var(--spacing-xl);

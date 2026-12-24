@@ -207,6 +207,9 @@ export const de: PageCopy = {
     editor: "Mit Einwilligung kann ein konfigurierter Editor Sitzungsereignisse, Systemdaten und im identifizierten Modus eine Geräte-ID erfassen. Starte ihn mit --analytics=declined, um das abzulehnen. Die Umgebungsvariable BLAZIUM_CRASH_REPORTER_ENABLED=0 schaltet die Absturzerfassung ab.",
     hub: "Deaktiviere Absturzberichte und Nutzungsstatistiken unter Settings → Privacy. Hub übergibt die Auswahl auch an darüber gestartete Editoren.",
     reporter: "Send Report überträgt deine Beschreibung, System- und Builddaten und ausgewählte Anhänge. Speicherabbilder und Protokolle können persönliche Daten enthalten. Discard löscht den Bericht ohne Versand.",
+    siteTitle: "Diese Website",
+    site: "Mit deiner Einwilligung sendet uns diese Website Seitenfehler und wie schnell ihre Seiten laden und reagieren. Ein Bericht enthält die Seite, die Version der Website sowie Name und Hauptversion deines Browsers. Wir setzen dafür kein Cookie und speichern weder Namen noch Adresse oder ID. Deine Auswahl bleibt in diesem Browser und gilt ab der nächsten geladenen Seite.",
+    siteChoice: "Seitenfehler und Ladezeiten senden",
   },
   crashReporter: {
     name: "Blazium Crash Reporter",

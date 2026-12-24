@@ -207,6 +207,9 @@ export const fr: PageCopy = {
     editor: "Avec votre accord, un éditeur configuré peut enregistrer la session, les données système et, en mode identifié, un identifiant d’appareil. Lancez-le avec --analytics=declined pour refuser. La variable d’environnement BLAZIUM_CRASH_REPORTER_ENABLED=0 désactive la collecte des plantages.",
     hub: "Désactivez les rapports de plantage et les statistiques d’utilisation dans Settings → Privacy. Hub transmet ce choix aux éditeurs que vous lancez depuis Hub.",
     reporter: "Send Report envoie votre description, les détails du système et du build et les pièces jointes choisies. Les journaux et vidages mémoire peuvent contenir des données personnelles. Discard supprime le rapport sans l’envoyer.",
+    siteTitle: "Ce site web",
+    site: "Avec votre accord, ce site nous envoie les erreurs de ses pages ainsi que leur vitesse de chargement et de réponse. Un rapport contient la page, la version du site, et le nom et la version principale de votre navigateur. Nous n’utilisons pas de cookie pour cela et n’enregistrons ni nom, ni adresse, ni identifiant. Votre choix est conservé dans ce navigateur et s’applique dès la prochaine page chargée.",
+    siteChoice: "Envoyer les erreurs et la vitesse des pages",
   },
   crashReporter: {
     name: "Blazium Crash Reporter",

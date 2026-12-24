@@ -207,6 +207,9 @@ export const vi: PageCopy = {
     editor: "Khi bạn đồng ý, trình biên tập đã cấu hình có thể ghi lại sự kiện phiên, thông tin hệ thống và mã thiết bị trong chế độ định danh. Khởi chạy với --analytics=declined để từ chối. Đặt biến môi trường BLAZIUM_CRASH_REPORTER_ENABLED=0 để tắt ghi nhận sự cố.",
     hub: "Tắt báo cáo sự cố và thống kê sử dụng trong Settings → Privacy. Hub cũng truyền lựa chọn này cho các trình biên tập bạn mở từ Hub.",
     reporter: "Send Report gửi mô tả của bạn, thông tin hệ thống, bản dựng và tệp đính kèm đã chọn. Bản kết xuất và nhật ký có thể chứa dữ liệu cá nhân. Chọn Discard để xóa mà không gửi.",
+    siteTitle: "Trang web này",
+    site: "Khi bạn cho phép, trang web này gửi cho chúng tôi lỗi trang và tốc độ tải, phản hồi của trang. Báo cáo gồm tên trang, phiên bản của trang web, tên và phiên bản chính của trình duyệt. Chúng tôi không dùng cookie cho việc này và không lưu tên, địa chỉ hay mã định danh. Lựa chọn được lưu trong trình duyệt này và có hiệu lực từ trang tiếp theo bạn tải.",
+    siteChoice: "Gửi lỗi trang và tốc độ trang",
   },
   crashReporter: {
     name: "Blazium Crash Reporter",

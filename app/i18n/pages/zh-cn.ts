@@ -207,6 +207,9 @@ export const zhCn: PageCopy = {
     editor: "征得同意后，已配置的编辑器可记录会话事件和系统信息，身份识别模式还会记录设备 ID。以 --analytics=declined 启动即可拒绝。设置环境变量 BLAZIUM_CRASH_REPORTER_ENABLED=0 可关闭崩溃记录。",
     hub: "在 Settings → Privacy 中关闭崩溃报告和使用统计。Hub 也会将这一选择传递给通过它启动的编辑器。",
     reporter: "Send Report 会发送你的描述、系统和构建信息及选中的附件。转储和日志可能包含个人数据。选择 Discard 可删除报告而不发送。",
+    siteTitle: "本网站",
+    site: "经你允许，本网站会向我们发送页面错误以及页面加载和响应的速度。报告包含页面、网站版本以及浏览器名称和主版本号。我们不会为此使用 Cookie，也不会保存姓名、地址或 ID。你的选择保存在此浏览器中，从下一次加载页面起生效。",
+    siteChoice: "发送页面错误和页面速度",
   },
   crashReporter: {
     name: "Blazium Crash Reporter",

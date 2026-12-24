@@ -207,6 +207,9 @@ export const zhTw: PageCopy = {
     editor: "取得同意後，設定好的編輯器能記錄工作階段事件與系統資訊，識別模式也會記錄裝置 ID。以 --analytics=declined 啟動即可拒絕。設定環境變數 BLAZIUM_CRASH_REPORTER_ENABLED=0 可關閉當機記錄。",
     hub: "在 Settings → Privacy 關閉當機報告和使用統計。Hub 也會將這項選擇傳給透過它啟動的編輯器。",
     reporter: "Send Report 會傳送你的說明、系統與組建資訊及選取的附件。傾印和記錄檔可能包含個人資料。選取 Discard 即可刪除報告而不傳送。",
+    siteTitle: "本網站",
+    site: "經你允許，本網站會向我們傳送頁面錯誤，以及頁面載入和回應的速度。報告包含頁面、網站版本，以及瀏覽器名稱和主要版本。我們不會為此使用 Cookie，也不會儲存姓名、地址或 ID。你的選擇會存在這個瀏覽器中，從下次載入頁面起生效。",
+    siteChoice: "傳送頁面錯誤和頁面速度",
   },
   crashReporter: {
     name: "Blazium Crash Reporter",

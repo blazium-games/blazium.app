@@ -207,6 +207,9 @@ export const en = {
     editor: "With consent, a configured editor can record session events, system details and, in identified mode, a device ID. Start it with --analytics=declined to opt out. Set BLAZIUM_CRASH_REPORTER_ENABLED=0 in its environment to disable crash capture.",
     hub: "Turn off crash reports and usage statistics in Settings → Privacy. Hub also passes this choice to editors you launch from it.",
     reporter: "Send Report shares your description, system and build details and selected attachments. Dumps and logs can contain personal data. Choose Discard to delete a pending report without sending it.",
+    siteTitle: "This website",
+    site: "With your permission, this website sends us page errors and how fast its pages load and respond. A report holds the page, the version of the site, and the name and main version of your browser. We store no cookie, and no name, address or ID with it. Your choice is kept in this browser and starts with the next page you load.",
+    siteChoice: "Send page errors and page speed",
   },
   crashReporter: {
     name: "Blazium Crash Reporter",

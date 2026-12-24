@@ -207,6 +207,9 @@ export const tl: PageCopy = {
     editor: "Kapag pumayag ka, puwedeng itala ng editor ang mga event sa session, detalye ng system at device ID sa identified mode. Gamitin ang --analytics=declined sa pagsisimula para tumanggi. Itakda ang environment variable na BLAZIUM_CRASH_REPORTER_ENABLED=0 para ihinto ang pagtatala ng mga crash.",
     hub: "I-off ang mga ulat ng crash at istatistika ng paggamit sa Settings → Privacy. Ipinapasa rin ng Hub ang pagpili mo sa mga editor na binuksan mula rito.",
     reporter: "Ipinapadala ng Send Report ang paglalarawan mo, detalye ng system at build at mga piniling attachment. Maaaring may personal na data sa dump at log. Piliin ang Discard para burahin ang ulat nang hindi ipinapadala.",
+    siteTitle: "Ang website na ito",
+    site: "Kapag pumayag ka, ipinapadala sa amin ng website na ito ang mga error sa page at kung gaano kabilis mag-load at tumugon ang mga page. Laman ng ulat ang page, ang bersyon ng site, at ang pangalan at pangunahing bersyon ng browser mo. Wala kaming ginagamit na cookie at hindi kami nag-iimbak ng pangalan, address o ID. Nasa browser na ito ang pagpili mo at magsisimula ito sa susunod na page na bubuksan mo.",
+    siteChoice: "Ipadala ang mga error at bilis ng page",
   },
   crashReporter: {
     name: "Blazium Crash Reporter",
