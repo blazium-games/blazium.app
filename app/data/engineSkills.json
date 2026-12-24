@@ -1,5 +1,5 @@
 {
-  "revision": "1459f5b760a024ea3c21f5682a918baafcd42303",
+  "revision": "3bf5fffed5f3b8a96ab51c6969c586c308abfbfc",
   "index": {
     "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
     "skills": [
@@ -29,7 +29,7 @@
         "type": "skill-md",
         "description": "Configures and operates Blazium Agent Client Protocol (ACP) workflows: blazium-cli acp proxy for ACP IDEs (Zed, JetBrains, Neovim, VS Code, Blazium Editor JustAACP dock) and blazium-cli acp run / agent for headless CI automation and autowork fix loops. Use when setting up ACP agents, modes, slash commands, or workspace-confined headless runs. Do not use for plain MCP setup without ACP (blazium-mcp) or raw HTTP /v1 remote control (blazium-cli-remote).",
         "url": "/.well-known/agent-skills/blazium-acp/SKILL.md",
-        "digest": "sha256:7c7588d14c2ebb14040d4fa3d59f0d0630336cec9f5f1125188959ab08f08977"
+        "digest": "sha256:337eace3ca4e612a5d990fd9bd329309312ed316aa8d9e43d95ba998e06c2bd5"
       },
       {
         "name": "blazium-addons",
@@ -113,14 +113,14 @@
         "type": "skill-md",
         "description": "Controls a running Blazium editor or game via blazium-cli remote (HTTP /v1 remote_control, default port 6508). Use for status, exec, eval, logs, debugger, snapshot, instance discovery, doctor, and Autowork from CI. Do not use for editor JustAMCP (blazium-mcp), res://mcp game tools (blazium-game-mcp), or cloud Games MCP (blazium-games-mcp).",
         "url": "/.well-known/agent-skills/blazium-cli-remote/SKILL.md",
-        "digest": "sha256:0001269ccac5bf5c3b3a3da06d31a461ce1341ceeee6783641a5584de75173df"
+        "digest": "sha256:e101fcba63d1c7d80bf6fd7a0ce4926648b3f378ce9da1e6c2546d6478279bca"
       },
       {
         "name": "blazium-cli",
         "type": "skill-md",
         "description": "Installs and updates Blazium editors, templates, Hub, Crash Reporter, and the toolchain via top-level blazium-cli verbs. Use when the editor is missing or update apply --product is needed. Do not use for Hub UI (blazium-hub) or a running editor's HTTP /v1 (blazium-cli-remote).",
         "url": "/.well-known/agent-skills/blazium-cli/SKILL.md",
-        "digest": "sha256:3e5cc2e200d22163af553291e9fbd6d84dd1ed849cf46a82279f8161d15e8d40"
+        "digest": "sha256:2b671bf0d5a124a05492179263a514539e25f0fc92e231a43d3f6b2b8d81f543"
       },
       {
         "name": "blazium-clicker",
@@ -253,21 +253,21 @@
         "type": "skill-md",
         "description": "Authors project-owned JustAMCP game tools in res://mcp/register.gd or register.luau via JustAMCPRuntime. Use when connecting user-blazium-game on :6507, adding play-mode/export MCP tools, or when the game list is empty. Do not use for the editor catalog (blazium-mcp), HTTP /v1 (blazium-cli-remote), or cloud Games MCP (blazium-games-mcp).",
         "url": "/.well-known/agent-skills/blazium-game-mcp/SKILL.md",
-        "digest": "sha256:4e6aab645eaafc78262dcdf397b99aff72ef9ef2cbd1a854661c6541e698d576"
+        "digest": "sha256:ca2e3c7775c60c253b26ab659c9fc4df86e31bcb7ecd9030c858dc5d31463580"
       },
       {
         "name": "blazium-games-mcp",
         "type": "skill-md",
-        "description": "Uses the Blazium Games cloud MCP (https://mcp.blazium.games/mcp) for store pages, analytics, crashes, deploy keys, and builds. Use for live-ops dashboard work. Never confuse with editor JustAMCP or game MCP.",
+        "description": "Uses the Blazium Games cloud MCP (https://mcp.blazium.games/developer) for store pages, analytics, crashes, deploy keys, and builds. Use for live-ops dashboard work. Never confuse with editor JustAMCP or game MCP.",
         "url": "/.well-known/agent-skills/blazium-games-mcp/SKILL.md",
-        "digest": "sha256:647c483118371e890bd710e040a0644f4e5a4683a5a2a03040c48ef5a795e966"
+        "digest": "sha256:fbbed235f89f1d73fcf9e34bc6027c8bdc50cc744db56c3822a623a4fb6b4778"
       },
       {
         "name": "blazium-games-publish",
         "type": "skill-md",
         "description": "Ships a game page on blazium.games (draft_game_page, bootstrap_game, deploy keys, builds). Use for first-party store publish, page copy, or CI deploy key. Not scene editing, not Steam, and not itch.",
         "url": "/.well-known/agent-skills/blazium-games-publish/SKILL.md",
-        "digest": "sha256:83c454cdfe60ba3bd23d8814a98eb6414272aea00c6fed60a7ca3487f00ef710"
+        "digest": "sha256:b8eb8c65b3f4479718bdbe2c315896c60f5963e64076de938f7963d3eb1d924b"
       },
       {
         "name": "blazium-gdextension",
@@ -540,7 +540,7 @@
         "type": "skill-md",
         "description": "Connects the Blazium editor JustAMCP server (user-blazium-mcp on 127.0.0.1:6506). Discovers toolsets with blazium_list_toolsets / search_tools and reads blazium:// resources. Use when enabling or diagnosing editor MCP. Do not use when the editor is already connected and the job is scenes or tests — load blazium-nodes-scenes or blazium-autowork. Do not use for res://mcp game tools (blazium-game-mcp), HTTP /v1 (blazium-cli-remote), or cloud Games MCP (blazium-games-mcp).",
         "url": "/.well-known/agent-skills/blazium-mcp/SKILL.md",
-        "digest": "sha256:f1b4aa406822428f200c5a1c8d176aadc67f8c0919523984934f217de79b9116"
+        "digest": "sha256:5161f46535a4a8d02a5ce17a215869312a3d5a7671c26373187a33cf0e1da4be"
       },
       {
         "name": "blazium-multiplayer-core",
@@ -659,7 +659,7 @@
         "type": "skill-md",
         "description": "Routes Blazium engine work to the smallest topic skill set. Detects project.blazium (before Godot), classifies the task, and names skills to read. Use at the start of Blazium, JustAMCP, Autowork, Hub/CLI, or project.blazium requests — or when unsure which blazium-* skill applies.",
         "url": "/.well-known/agent-skills/blazium-router/SKILL.md",
-        "digest": "sha256:b28d3552d7f498ed822021daeca8e48c003d4d2cb671b48609a980dae21559c7"
+        "digest": "sha256:7c6e0975fdb4653e39cba5600504fa51b17badb65974b7be7433ba6e254e6034"
       },
       {
         "name": "blazium-save-systems",
@@ -680,7 +680,7 @@
         "type": "skill-md",
         "description": "Implements first-party Blazium 0.8.x login (Discord OAuth, Steam tickets, LoginClient templates) on Godot 4.8.x. Use when exchanging platform auth for a JWT. Deep JWT encode/decode stays on blazium-jwt. Not lobby rooms and not Games cloud MCP.",
         "url": "/.well-known/agent-skills/blazium-services/SKILL.md",
-        "digest": "sha256:14f97ee818513c4740cda2789b5fe02e044aef5b5428d2d06794071d0602c4aa"
+        "digest": "sha256:8741df61f3f2f6757b655a6dd494c6955c48a14a057763a4cad9a15a150750a5"
       },
       {
         "name": "blazium-shaders",
