@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Relatório de falhas",
-    description: "Os despejos de memória exigem um modelo de exportação para Windows ou Linux compilado com crash_reporter=yes. Confira o modelo antes de exportar.",
+    description: "Os despejos de memória funcionam no Windows e no Linux. Os modelos de exportação padrão ainda não incluem o módulo, então compile um com crash_reporter=yes.",
   },
   "General Analytics": {
     title: "Análise geral",

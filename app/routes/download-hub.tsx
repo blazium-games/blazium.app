@@ -31,11 +31,10 @@ const MEDIA: Record<string, { video?: string, image: string }> = {
   editors: { image: "/images/hub/editors.webp" },
   news: { video: "/videos/hub/news.mp4", image: "/images/hub/poster-news.webp" },
   addons: { image: "/images/hub/addons.webp" },
-  dashboard: { video: "/videos/hub/dashboard.mp4", image: "/images/hub/poster-dashboard.webp" },
-  tickets: { video: "/videos/hub/bug-window.mp4", image: "/images/hub/poster-bug-window.webp" },
+  dashboard: { image: "/images/hub/dashboard-publish.webp" },
 };
 
-const SCREENSHOTS = ["projects", "templates-detail", "editors", "dashboard-publish", "dashboard-bug-tickets"]
+const SCREENSHOTS = ["projects", "templates-detail", "editors", "dashboard-publish"]
   .map((n) => `/images/hub/${n}.webp`);
 
 export async function markdown() {

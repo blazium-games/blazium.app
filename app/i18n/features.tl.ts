@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Pag-uulat ng Crash",
-    description: "Kailangan ng export template para sa Windows o Linux na binuo gamit ang crash_reporter=yes para sa mga native crash dump. Suriin ang template bago mag-export.",
+    description: "Gumagana sa Windows at Linux ang mga native crash dump. Wala pa ang module sa mga karaniwang export template, kaya mag-build ng template gamit ang crash_reporter=yes.",
   },
   "General Analytics": {
     title: "Pangkalahatang Analytics",

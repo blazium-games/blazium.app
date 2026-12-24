@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "크래시 리포트",
-    description: "네이티브 크래시 덤프에는 crash_reporter=yes로 빌드한 Windows 또는 Linux용 내보내기 템플릿이 필요합니다. 내보내기 전에 확인하세요.",
+    description: "네이티브 크래시 덤프는 Windows와 Linux에서 작동합니다. 표준 내보내기 템플릿에는 아직 모듈이 없으므로 crash_reporter=yes로 빌드하세요.",
   },
   "General Analytics": {
     title: "범용 분석",

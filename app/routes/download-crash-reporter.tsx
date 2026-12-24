@@ -31,6 +31,12 @@ ${c.points.map(x => `- ${x}`).join("\n")}
 
 ${c.setup.map((x, i) => `${i + 1}. ${x}`).join("\n")}
 
+${c.serverNote}
+
+## ${c.coverageTitle}
+
+${c.coverage.map(x => `- **${x.name}:** ${x.where}`).join("\n")}
+
 [Blazium Games crash reporting guide](${LINKS.crashGuide}) · [${copy.dataConsent.title}](/data)
 
 ## Download${latest?.version ? ` (version ${latest.version})` : ""}
@@ -103,6 +109,16 @@ export default ({ loaderData }: Route.ComponentProps) => {
         <ol className={style["steps"]}>
           {c.setup.map(s => <li key={s}>{s}</li>)}
         </ol>
+        <p>{c.serverNote}</p>
+      </section>
+
+      <section className={style["section"]} aria-labelledby="cr-coverage">
+        <h2 id="cr-coverage">{c.coverageTitle}</h2>
+        <table className={style["table"]}>
+          <tbody>
+            {c.coverage.map(x => <tr key={x.name}><th scope="row">{x.name}</th><td>{x.where}</td></tr>)}
+          </tbody>
+        </table>
         <p className={style["resources"]}>
           <a href={LINKS.crashGuide}>Blazium Games · {m.nav.documentation}</a>
           <Link to={lp("/data")}>{p.dataConsent.title}</Link>

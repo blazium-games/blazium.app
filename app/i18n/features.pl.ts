@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Raportowanie awarii",
-    description: "Zrzuty pamięci po awarii wymagają szablonu eksportu dla Windows lub Linux skompilowanego z opcją crash_reporter=yes. Sprawdź szablon przed eksportem.",
+    description: "Zrzuty pamięci po awarii działają w systemach Windows i Linux. Standardowe szablony eksportu nie zawierają jeszcze modułu, więc skompiluj szablon z opcją crash_reporter=yes.",
   },
   "General Analytics": {
     title: "Ogólna analityka",

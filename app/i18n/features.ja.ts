@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "クラッシュレポート",
-    description: "ネイティブのクラッシュダンプには crash_reporter=yes でビルドした Windows または Linux 用のエクスポートテンプレートが必要です。エクスポート前に確認してください。",
+    description: "ネイティブのクラッシュダンプは Windows と Linux で使えます。標準のエクスポートテンプレートにはモジュールがまだ含まれていないため、crash_reporter=yes でビルドしてください。",
   },
   "General Analytics": {
     title: "汎用アナリティクス",

@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "當機回報",
-    description: "原生當機傾印需要以 crash_reporter=yes 編譯的 Windows 或 Linux 匯出範本。匯出前請先檢查範本。",
+    description: "原生當機傾印支援 Windows 和 Linux。標準匯出範本尚未包含此模組，請以 crash_reporter=yes 自行編譯。",
   },
   "General Analytics": {
     title: "通用分析",

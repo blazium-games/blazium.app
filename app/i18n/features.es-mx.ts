@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Reportes de fallos",
-    description: "Los volcados de memoria requieren una plantilla de exportación de Windows o Linux compilada con crash_reporter=yes. Compruébala antes de exportar.",
+    description: "Los volcados de memoria funcionan en Windows y Linux. Las plantillas de exportación estándar todavía no incluyen el módulo, así que compila una con crash_reporter=yes.",
   },
   "General Analytics": {
     title: "Analítica general",

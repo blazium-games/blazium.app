@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Báo cáo sự cố",
-    description: "Để tạo bản kết xuất khi gặp sự cố, bạn cần mẫu xuất Windows hoặc Linux được biên dịch với crash_reporter=yes. Hãy kiểm tra mẫu trước khi xuất.",
+    description: "Bản kết xuất khi gặp sự cố hoạt động trên Windows và Linux. Các mẫu xuất tiêu chuẩn chưa có mô-đun này, vì vậy hãy biên dịch một mẫu với crash_reporter=yes.",
   },
   "General Analytics": {
     title: "Phân tích tổng quát",

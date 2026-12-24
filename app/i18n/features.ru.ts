@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Отчёты о сбоях",
-    description: "Для создания дампов при сбоях нужен шаблон экспорта для Windows или Linux, собранный с crash_reporter=yes. Проверьте шаблон до экспорта.",
+    description: "Дампы при сбоях работают в Windows и Linux. Стандартные шаблоны экспорта пока не содержат этот модуль, поэтому соберите шаблон с crash_reporter=yes.",
   },
   "General Analytics": {
     title: "Общая аналитика",

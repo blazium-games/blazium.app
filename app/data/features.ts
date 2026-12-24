@@ -463,7 +463,7 @@ export const featuresList = {
     img: "/images/features/modules/crash-reporter.webp",
     title: "Crash Reporting",
     video: testRun("crash-reporter"),
-    description: "Native crash dumps require a Windows or Linux export template built with crash_reporter=yes. Check your template before exporting.",
+    description: "Native crash dumps work on Windows and Linux. The standard export templates don't include the module yet, so build one with crash_reporter=yes.",
     links: [
       linkTo("gh", "Crash Reporter module tests", "crash_reporter_module_tests"),
     ],
