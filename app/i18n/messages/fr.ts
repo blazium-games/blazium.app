@@ -10,6 +10,8 @@ export const fr = {
     author: "Blazium Games et les contributeurs",
   },
   nav: {
+    menu: "Menu",
+    closeMenu: "Fermer le menu",
     download: "Télécharger",
     features: "Fonctionnalités",
     news: "Actualités",

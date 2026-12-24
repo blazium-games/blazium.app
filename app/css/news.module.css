@@ -23,12 +23,13 @@
   border-left-color: var(--color-accent);
   height: 100%;
   display: grid;
-  grid-template-columns: 3fr 4fr;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+  overflow-wrap: anywhere;
   grid-template-rows: auto 1fr auto;
   gap: var(--spacing-2xs) var(--spacing-xs);
 
   @media (width<480px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   h2 {

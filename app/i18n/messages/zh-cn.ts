@@ -10,6 +10,8 @@ export const zhCn = {
     author: "Blazium Games 与贡献者",
   },
   nav: {
+    menu: "菜单",
+    closeMenu: "关闭菜单",
     download: "下载",
     features: "功能",
     news: "新闻",

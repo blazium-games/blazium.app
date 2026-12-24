@@ -10,6 +10,8 @@ export const zhTw = {
     author: "Blazium Games 與貢獻者",
   },
   nav: {
+    menu: "選單",
+    closeMenu: "關閉選單",
     download: "下載",
     features: "功能",
     news: "新聞",

@@ -10,6 +10,8 @@ export const tl = {
     author: "Blazium Games at mga nag-ambag",
   },
   nav: {
+    menu: "Menu",
+    closeMenu: "Isara ang menu",
     download: "I-download",
     features: "Mga Tampok",
     news: "Balita",

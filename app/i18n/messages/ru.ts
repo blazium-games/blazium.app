@@ -10,6 +10,8 @@ export const ru = {
     author: "Blazium Games и участники",
   },
   nav: {
+    menu: "Меню",
+    closeMenu: "Закрыть меню",
     download: "Скачать",
     features: "Возможности",
     news: "Новости",

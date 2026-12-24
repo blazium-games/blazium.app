@@ -10,6 +10,8 @@ export const ja = {
     author: "Blazium Games とコントリビューター",
   },
   nav: {
+    menu: "メニュー",
+    closeMenu: "メニューを閉じる",
     download: "ダウンロード",
     features: "機能",
     news: "ニュース",
