@@ -10,6 +10,8 @@ export const esEs = {
     author: "Blazium Games y colaboradores",
   },
   nav: {
+    menu: "Menú",
+    closeMenu: "Cerrar menú",
     download: "Descargar",
     features: "Características",
     news: "Noticias",

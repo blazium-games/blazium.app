@@ -37,6 +37,7 @@ function LanguageSwitch() {
 }
 
 export const Header = () => {
+  const { pathname } = useLocation();
   const { m, p, lp } = useI18n();
   return (
     <header className={style["header"]}>
@@ -59,12 +60,12 @@ export const Header = () => {
           <Link to={LINKS.documentation}>{m.nav.documentation}</Link>
         </nav>
         <LanguageSwitch />
-        <button className="secondary" popoverTarget="mobile-menu" popoverTargetAction="show">
+        <button type="button" className="secondary" aria-label={m.nav.menu} aria-haspopup="dialog" popoverTarget="mobile-menu" popoverTargetAction="show">
           <IoMenu />
         </button>
       </div>
-      <dialog id="mobile-menu" popover="manual" key={new Date().getMilliseconds()}>
-        <button className="secondary" popoverTarget="mobile-menu" popoverTargetAction="hide">
+      <dialog id="mobile-menu" aria-label={m.nav.menu} popover="auto" key={pathname}>
+        <button type="button" className="secondary" aria-label={m.nav.closeMenu} popoverTarget="mobile-menu" popoverTargetAction="hide">
           <IoClose />
         </button>
         <nav>

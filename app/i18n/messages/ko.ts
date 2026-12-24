@@ -10,6 +10,8 @@ export const ko = {
     author: "Blazium Games 및 기여자",
   },
   nav: {
+    menu: "메뉴",
+    closeMenu: "메뉴 닫기",
     download: "다운로드",
     features: "기능",
     news: "뉴스",

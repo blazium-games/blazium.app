@@ -6,6 +6,8 @@ export const en = {
     author: "Blazium Games & contributors",
   },
   nav: {
+    menu: "Menu",
+    closeMenu: "Close menu",
     download: "Download",
     features: "Features",
     news: "News",

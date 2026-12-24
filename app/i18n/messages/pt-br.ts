@@ -10,6 +10,8 @@ export const ptBr = {
     author: "Blazium Games e colaboradores",
   },
   nav: {
+    menu: "Menu",
+    closeMenu: "Fechar menu",
     download: "Baixar",
     features: "Recursos",
     news: "Notícias",

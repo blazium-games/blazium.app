@@ -39,7 +39,25 @@
     nav {
       margin-top: var(--spacing-xl);
       display: flex;
+      flex-wrap: wrap;
       gap: var(--spacing-xs);
+
+      > a {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      @media (width < 380px) {
+        > a {
+          flex-grow: 1;
+          justify-content: center;
+        }
+
+        > a:first-child {
+          flex-basis: 100%;
+        }
+      }
     }
   }
 

@@ -10,6 +10,8 @@ export const uk = {
     author: "Blazium Games і дописувачі",
   },
   nav: {
+    menu: "Меню",
+    closeMenu: "Закрити меню",
     download: "Завантажити",
     features: "Можливості",
     news: "Новини",

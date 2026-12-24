@@ -78,7 +78,11 @@
     top: 0;
   }
 
-  @media (width<600px) {
+  @media (width<1100px) {
+    .headerTools > .langSwitch {
+      max-width: min(12rem, 42vw);
+    }
+
     >nav>div,
     .headerTools > nav {
       display: none;
@@ -96,6 +100,7 @@
   }
 
   dialog {
+    overflow-y: auto;
     background-color: var(--color-bg-dark);
     padding: var(--spacing-s) var(--spacing-xs);
     height: 100%;
@@ -116,7 +121,8 @@
     }
 
     nav~nav {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      overflow-wrap: anywhere;
 
       span {
         grid-column: span 2;

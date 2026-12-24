@@ -10,6 +10,8 @@ export const vi = {
     author: "Blazium Games và những người đóng góp",
   },
   nav: {
+    menu: "Trình đơn",
+    closeMenu: "Đóng trình đơn",
     download: "Tải xuống",
     features: "Tính năng",
     news: "Tin tức",
