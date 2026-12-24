@@ -1,0 +1,49 @@
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { test } from "node:test";
+import type { PageCopy } from "../app/i18n/pages/en.ts";
+
+const ENDPOINT = "https://api.blazium.online/api/v1/public/crashes";
+// Screens the Hub draws only from its demo data.
+const DEMO_ONLY = ["dashboard-overview", "dashboard-analytics", "dashboard-bug-tickets", "poster-crash-window", "poster-bug-window"];
+
+const files = readdirSync("app/i18n/pages").filter(name => name !== "index.ts");
+const pages: [string, PageCopy][] = await Promise.all(files.map(async name =>
+  [name, Object.values(await import(`../app/i18n/pages/${name}`))[0] as PageCopy] as [string, PageCopy]));
+
+test("every language explains crash setup without a secret or a server", () => {
+  assert.equal(pages.length, 15);
+  for (const [name, page] of pages) {
+    const setup = page.crashReporter.setup;
+    assert.equal(setup.length, 5, name);
+    assert.ok(setup[0]!.includes("crash_reporter=yes"), name);
+    assert.ok(setup[2]!.includes(`endpoint=${ENDPOINT}`), name);
+    assert.ok(setup[3]!.includes("app_id") && setup[3]!.includes("build_id"), name);
+    assert.ok(page.crashReporter.serverNote.includes("Send reports"), name);
+    assert.equal(page.crashReporter.coverage.length, 4, name);
+    assert.match(page.crashReporter.coverage[0]!.where, /Windows.*Linux/, name);
+  }
+});
+
+test("pages do not show Hub screens that real projects never see", () => {
+  for (const [name, page] of pages)
+    for (const item of page.hub.gallery) assert.ok(!DEMO_ONLY.includes(item.file), `${name} ${item.file}`);
+  const en = pages.find(([name]) => name === "en.ts")![1];
+  for (const text of [en.hub.features.find(item => item.id === "tickets")!.body, en.platform.hubBody])
+    assert.match(text, /Stack traces and logs are on (the website|your Blazium Games dashboard)\./);
+  for (const route of ["download-hub", "platform"]) {
+    const source = readFileSync(`app/routes/${route}.tsx`, "utf8");
+    for (const file of DEMO_ONLY) assert.ok(!source.includes(file), `${route} ${file}`);
+  }
+});
+
+test("every language says the standard templates lack the crash module", () => {
+  const sources = ["app/data/features.ts", ...readdirSync("app/i18n").filter(name => /^features\..+\.ts$/.test(name) && name !== "features.ts").map(name => `app/i18n/${name}`)];
+  assert.equal(sources.length, 15);
+  assert.ok(readFileSync("app/data/features.ts", "utf8").includes("The standard export templates don't include the module yet"));
+  for (const path of sources) {
+    const [, description] = readFileSync(path, "utf8").match(/"?Crash Reporting"?[\s\S]*?description: "([^"]*)"/) ?? [];
+    const sentences = description?.match(/[.。](?=\s|$|[^\x00-\x7f])/g) ?? [];
+    assert.ok(description?.includes("crash_reporter=yes") && sentences.length >= 2, path);
+  }
+});

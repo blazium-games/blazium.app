@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Rapports de plantage",
-    description: "Les vidages mémoire nécessitent un modèle d’export Windows ou Linux compilé avec crash_reporter=yes. Vérifiez le modèle avant l’export.",
+    description: "Les vidages mémoire fonctionnent sous Windows et Linux. Les modèles d'export standard ne contiennent pas encore le module : compilez-en un avec crash_reporter=yes.",
   },
   "General Analytics": {
     title: "Analytique générale",

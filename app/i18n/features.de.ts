@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Absturzberichte",
-    description: "Für native Speicherabbilder brauchst du eine Exportvorlage für Windows oder Linux, die mit crash_reporter=yes gebaut wurde. Prüfe die Vorlage vor dem Export.",
+    description: "Native Speicherabbilder funktionieren unter Windows und Linux. Die Standard-Exportvorlagen enthalten das Modul noch nicht, baue daher eine mit crash_reporter=yes.",
   },
   "General Analytics": {
     title: "Allgemeine Analytics",

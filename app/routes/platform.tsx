@@ -145,7 +145,7 @@ export default ({ }: Route.ComponentProps) => {
           </div>
           <small className={own["operator"]}>{t.operator}</small>
         </div>
-        <img src={publicAsset("/images/hub/dashboard-overview.webp")} alt={t.hubAlt} width={1366} height={768} fetchPriority="high" />
+        <img src={publicAsset("/images/hub/dashboard-publish.webp")} alt={t.hubAlt} width={1366} height={768} fetchPriority="high" />
       </header>
 
       <section className={own["group"]} aria-labelledby="players">
@@ -195,7 +195,7 @@ export default ({ }: Route.ComponentProps) => {
               <Link to={lp("/download/hub")} className="button">{t.hubLink}</Link>
             </div>
           </div>
-          <img src={publicAsset("/images/hub/dashboard-publish.webp")} alt={t.hubAlt} width={1366} height={768} loading="lazy" />
+          <img src={publicAsset("/images/hub/projects.webp")} alt={p.hub.features[0]!.alt} width={1366} height={768} loading="lazy" />
         </article>
       </section>
 

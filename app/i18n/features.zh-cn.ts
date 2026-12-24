@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "崩溃报告",
-    description: "原生崩溃转储需要使用 crash_reporter=yes 编译的 Windows 或 Linux 导出模板。请在导出前检查模板。",
+    description: "原生崩溃转储支持 Windows 和 Linux。标准导出模板尚未包含该模块，请使用 crash_reporter=yes 自行编译。",
   },
   "General Analytics": {
     title: "通用数据分析",

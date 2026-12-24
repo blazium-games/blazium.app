@@ -153,6 +153,10 @@
       }
     }
 
+    &:not(:has(img, video)) {
+      grid-template-columns: 1fr;
+    }
+
     p {
       margin-top: var(--spacing-s);
       line-height: var(--line-h-loose);

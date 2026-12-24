@@ -23,7 +23,7 @@ const base_content =
 - License: MIT. No royalties, fees or accounts.
 - Editor platforms: Windows (64-bit, 32-bit, ARM64), Linux (64-bit, 32-bit), Android, Meta Quest, PICO and web. C# (.NET) editors for Windows and Linux.
 - Scripting: GDScript, C#, and experimental Luau.
-- Built-in extras compared with Godot: Steam, Discord Social SDK and Activities, Twitch, Kick and OBS clients, an MCP server for AI agents, a multi-user editor, the Autowork test framework, SQLite, CSV/INI/.env files, an HTTP server and RCON. Native crash dumps require a Windows or Linux export template built with crash_reporter=yes. Analytics needs analytics=yes, consent and a verified delivery path.
+- Built-in extras compared with Godot: Steam, Discord Social SDK and Activities, Twitch, Kick and OBS clients, an MCP server for AI agents, a multi-user editor, the Autowork test framework, SQLite, CSV/INI/.env files, an HTTP server and RCON. Native crash dumps work on Windows and Linux with an export template built with crash_reporter=yes. The standard templates do not include it yet. The Analytics module needs a template built with analytics=yes and the player's consent. It queues events on the device until the game calls Analytics.flush().
 - Easiest way to start: Blazium Hub (${HOST}/download/hub), a free desktop app for Windows and Linux.
 
 ## Blazium Hub
@@ -73,7 +73,7 @@ Blazium (blazium.app) is a free, open-source game engine based on Godot. Blazium
 - [Blazium Engine standalone editor](${HOST}/download/editor): Release and nightly editor builds, C# versions and export templates.
 - [Blazium CLI](${HOST}/download/cli): Command-line tool for editors, starters, projects, remote control of a running editor, tests, AI agents (skills, MCP) and Steam and itch.io uploads. Also on npm as @blazium-engine/cli.
 - [Blazium Toolchain](${HOST}/download/toolchain): Builds Blazium games for PlayStation 1, 2 and 3, PSP, Nintendo 64, GameCube, Wii, Wii U, Switch and Interactive DVD, and runs them in emulators. GPL-3.0-or-later; on npm as @blazium-engine/toolchain.
-- [Blazium Crash Reporter](${HOST}/download/crash-reporter): Review and send pending reports on Windows and Linux. Set app_id and the exact build_id for a registered game build. [Blazium Games setup guide](https://docs.blazium.games/docs/crash-reporting).
+- [Blazium Crash Reporter](${HOST}/download/crash-reporter): Players review and send crash reports on Windows and Linux. A game needs only its app_id and build_id, with no secret and no server. Also lists what works on each platform. [Blazium Games setup guide](https://docs.blazium.games/docs/crash-reporting).
 - [Data and consent](${HOST}/data): Editor and Hub controls, crash reports and attachments.
 - [Blazium for AI coding assistants](${HOST}/ai-agents): Blazium Skills (skill packs; npm @blazium-engine/skills; https://github.com/blazium-games/blazium-skills) and Blazium Subagents (a 51-agent studio; npm @blazium-engine/subagents; https://github.com/blazium-games/blazium-subagents) for AI coding assistants, plus the editor MCP server (port 6506), game MCP (6507), remote control (6508), ACP via blazium-cli acp, and Autowork tests. Markdown: ${HOST}/ai-agents.md
 - [Blazium Engine connectors](${HOST}/connectors) · Local editor MCP setup for ${agents.filter(a => a.editorCommand).map(a => a.name).join(", ")}. Markdown ${HOST}/connectors.md. Hosted store and player connections use https://docs.blazium.games/docs/connectors.

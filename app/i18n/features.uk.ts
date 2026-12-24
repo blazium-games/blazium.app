@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Звіти про збої",
-    description: "Для дампів пам’яті після збою потрібен шаблон експорту для Windows або Linux, зібраний із crash_reporter=yes. Перевірте шаблон перед експортом.",
+    description: "Дампи пам’яті після збою працюють у Windows і Linux. Стандартні шаблони експорту поки не містять цього модуля, тому зберіть шаблон із crash_reporter=yes.",
   },
   "General Analytics": {
     title: "Загальна аналітика",
