@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
+import { gameHealth } from "../app/i18n/gameHealth.ts";
+import { LOCALES } from "../app/i18n/locale.ts";
 import type { PageCopy } from "../app/i18n/pages/en.ts";
 
 const ENDPOINT = "https://api.blazium.online/api/v1/public/crashes";
@@ -16,7 +18,8 @@ test("every language explains crash setup without a secret or a server", () => {
   for (const [name, page] of pages) {
     const setup = page.crashReporter.setup;
     assert.equal(setup.length, 5, name);
-    assert.ok(setup[0]!.includes("crash_reporter=yes"), name);
+    assert.ok(setup[0]!.includes("0.9.99") && setup[0]!.includes("crash_reporter=yes"), name);
+    assert.ok(page.crashReporter.coverage[0]!.where.includes("0.9.99"), name);
     assert.ok(setup[2]!.includes(`endpoint=${ENDPOINT}`), name);
     assert.ok(setup[3]!.includes("app_id") && setup[3]!.includes("build_id"), name);
     assert.ok(page.crashReporter.serverNote.includes("Send reports"), name);
@@ -37,13 +40,22 @@ test("pages do not show Hub screens that real projects never see", () => {
   }
 });
 
-test("every language says the standard templates lack the crash module", () => {
+test("every language says which export templates have crash reports and analytics", () => {
   const sources = ["app/data/features.ts", ...readdirSync("app/i18n").filter(name => /^features\..+\.ts$/.test(name) && name !== "features.ts").map(name => `app/i18n/${name}`)];
   assert.equal(sources.length, 15);
-  assert.ok(readFileSync("app/data/features.ts", "utf8").includes("The standard export templates don't include the module yet"));
   for (const path of sources) {
-    const [, description] = readFileSync(path, "utf8").match(/"?Crash Reporting"?[\s\S]*?description: "([^"]*)"/) ?? [];
-    const sentences = description?.match(/[.。](?=\s|$|[^\x00-\x7f])/g) ?? [];
-    assert.ok(description?.includes("crash_reporter=yes") && sentences.length >= 2, path);
+    const text = readFileSync(path, "utf8");
+    assert.doesNotMatch(text, /(?:crash_reporter|analytics)=yes/, path);
+    assert.equal(text.match(/description: "[^"]*0\.9\.99[^"]*"/g)?.length, 2, path);
+  }
+});
+
+test("every language has the page about running games, with the same steps and numbers", () => {
+  for (const locale of LOCALES) {
+    const copy = gameHealth[locale];
+    assert.deepEqual([copy.cards.length, copy.shots.length, copy.start.length], [6, 3, 5], locale);
+    for (const name of ["Connect Project to Blazium Games", "Set up reporting for this project", "0.9.99", "chauffeur build", "Send test report"])
+      assert.ok(copy.start.join(" ").includes(name), `${locale} ${name}`);
+    assert.match(copy.history, /Free.*45.*Grow.*Scale.*5/, locale);
   }
 });

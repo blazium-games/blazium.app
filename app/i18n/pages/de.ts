@@ -225,8 +225,8 @@ export const de: PageCopy = {
     sentAlt: "Der Crash Reporter nach dem Senden: die Berichts-ID wird angezeigt und der Bericht ist aus der Liste verschwunden",
     setupTitle: "In dein Spiel einbauen",
     setup: [
-      "Native Speicherabbilder funktionieren unter Windows und Linux. Die Standard-Exportvorlagen von Blazium enthalten den Crash Reporter noch nicht. Baue deshalb eine Vorlage mit crash_reporter=yes und wähle sie in deinem Export-Preset als eigene Vorlage aus.",
-      "Lade den Crash Reporter für deine Plattform herunter und lege ihn neben die ausführbare Datei deines Spiels.",
+      "Exportiere mit den offiziellen Exportvorlagen für Windows oder Linux von Blazium 0.9.99 oder neuer. Sie enthalten den Crash Reporter, der aus bleibt, bis du ihn einschaltest. Eine selbst gebaute Vorlage braucht crash_reporter=yes.",
+      "Beim Export legt der Editor den Crash Reporter neben dein Spiel. Du kannst ihn auch auf dieser Seite herunterladen und selbst dort ablegen.",
       "Setze unter application/crash_reporter/ die Werte enabled=true, upload_mode=Sidecar, require_user_consent=true und endpoint=https://api.blazium.online/api/v1/public/crashes.",
       "Kopiere app_id und build_id von der Seite Edit → Builds deines Spiels auf Blazium Games. Beide sind nicht geheim, und du brauchst keinen eigenen Server. Jedes System, jede Architektur und jeder Kanal ist ein eigener Build.",
       "Erstelle einen separaten Testbuild und lass ihn abstürzen. Der Crash Reporter öffnet sich sofort oder beim nächsten Start des Spiels. Prüfe und sende den Bericht und suche seine ID unter Crash reports in deinem Dashboard auf Blazium Games.",
@@ -234,7 +234,7 @@ export const de: PageCopy = {
     serverNote: "Wenn du einen eigenen Spielserver betreibst, kann er Abstürze, Startereignisse und Fehlermeldungen mit einem Serverschlüssel senden, für den Send reports aktiviert ist. Bewahre den Schlüssel auf dem Server auf und lege ihn nie ins Spiel.",
     coverageTitle: "Was auf welcher Plattform funktioniert",
     coverage: [
-      { name: "Native Speicherabbilder aus Blazium Engine", where: "Windows und Linux, mit einer Vorlage, die mit crash_reporter=yes gebaut wurde" },
+      { name: "Native Speicherabbilder aus Blazium Engine", where: "Windows und Linux, mit den offiziellen Exportvorlagen ab 0.9.99" },
       { name: "Absturzberichte aus deinem eigenen Code", where: "Jede Plattform, die HTTPS-Anfragen senden kann" },
       { name: "Startereignisse", where: "Jede Plattform, die HTTPS-Anfragen senden kann" },
       { name: "Fehlermeldungen", where: "Ein fertiges Formular im Browser-Player oder dein eigenes Formular über HTTPS. Schalte zuerst den Bug Reporter für das Spiel ein." },
@@ -295,7 +295,7 @@ export const de: PageCopy = {
     plans: [
       { feature: "Preis", free: "$0", grow: "$29 pro Spiel und Monat", scale: "$99 pro Spiel und Monat" },
       { feature: "Store-Seite, Verkauf, Release-Kanäle, Web-Player, Launcher, Discord Activities", free: "Ja", grow: "Ja", scale: "Ja" },
-      { feature: "Verlauf von Abstürzen, Fehlern und Analysen", free: "45 Tage", grow: "360 Tage", scale: "5 Jahre" },
+      { feature: "Verlauf von Abstürzen, Fehlern, Analysen und Leistung", free: "45 Tage", grow: "1 Jahr", scale: "5 Jahre" },
       { feature: "Offene Lobbys pro Spiel / Spieler pro Lobby", free: "32 / 4", grow: "128 / 16", scale: "1.024 / 32" },
       { feature: "STUN/TURN-Relay", free: "Nein", grow: "Ja", scale: "Ja" },
       { feature: "Andere Stores (Steam, Epic, Google Play, iOS und mehr)", free: "Nein", grow: "Ja", scale: "Ja" },

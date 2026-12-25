@@ -157,11 +157,11 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Raportowanie awarii",
-    description: "Zrzuty pamięci po awarii działają w systemach Windows i Linux. Standardowe szablony eksportu nie zawierają jeszcze modułu, więc skompiluj szablon z opcją crash_reporter=yes.",
+    description: "Zrzuty pamięci po awarii działają w systemach Windows i Linux. Oficjalne szablony eksportu zawierają moduł od wersji 0.9.99. Jest wyłączony, dopóki go nie włączysz.",
   },
   "General Analytics": {
     title: "Ogólna analityka",
-    description: "Szablon z opcją analytics=yes może zapisywać zdarzenia lokalnie. Uzyskaj zgodę, wywołaj Analytics.flush() w skrypcie i sprawdź, czy serwer przyjął zdarzenia.",
+    description: "Oficjalne szablony eksportu od wersji 0.9.99 mogą zapisywać zdarzenia lokalnie. Uzyskaj zgodę, wywołaj Analytics.flush() w skrypcie i sprawdź, czy serwer przyjął zdarzenia.",
   },
   "POGR Integration": {
     title: "Integracja POGR",

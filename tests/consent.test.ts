@@ -21,8 +21,7 @@ for (const locale of LOCALES) {
     assert.ok(copy.migrate.compareRows.some(row => row.blazium.includes("Windows") && row.blazium.includes("Linux")));
     const file = locale === "en" ? "app/data/features.ts" : "app/i18n/features." + locale + ".ts";
     const features = readFileSync(file, "utf8");
-    assert.match(features, /crash_reporter=yes/);
-    assert.match(features, /analytics=yes/);
+    assert.match(features, /0\.9\.99/);
     assert.match(features, /Analytics\.flush\(\)/);
   });
 }

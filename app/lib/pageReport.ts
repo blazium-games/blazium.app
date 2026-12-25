@@ -3,7 +3,7 @@ import { localeFromPathname, stripLocale } from "../i18n/locale.ts";
 import { markdownPaths } from "./markdownPaths.ts";
 import { SITE_ORIGIN } from "./siteUrl.ts";
 
-const knownPages = new Set(markdownPaths.map(file => file === "index.md" ? "/" : "/" + file.slice(0, -3)));
+const knownPages = new Set(["/error-test", ...markdownPaths.map(file => file === "index.md" ? "/" : "/" + file.slice(0, -3))]);
 
 /** The public name of a page, the same in every language, or "" for any other address. */
 export function publicPageName(pathname: string) {

@@ -157,11 +157,11 @@ export const features = {
   },
   "Crash Reporting": {
     title: "クラッシュレポート",
-    description: "ネイティブのクラッシュダンプは Windows と Linux で使えます。標準のエクスポートテンプレートにはモジュールがまだ含まれていないため、crash_reporter=yes でビルドしてください。",
+    description: "ネイティブのクラッシュダンプは Windows と Linux で使えます。公式エクスポートテンプレートには 0.9.99 からモジュールが含まれています。有効にするまではオフです。",
   },
   "General Analytics": {
     title: "汎用アナリティクス",
-    description: "analytics=yes でビルドしたテンプレートはイベントをローカルに保存できます。同意を得たうえでスクリプトから Analytics.flush() を呼び、サーバーが受け付けたか確認してください。",
+    description: "0.9.99 以降の公式エクスポートテンプレートはイベントをローカルに保存できます。同意を得たうえでスクリプトから Analytics.flush() を呼び、サーバーが受け付けたか確認してください。",
   },
   "POGR Integration": {
     title: "POGR 連携",

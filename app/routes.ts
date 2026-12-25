@@ -22,6 +22,7 @@ function pageRoutes(id: string): RouteConfigEntry[] {
 
     route("data", "routes/data.tsx", { id: `${id}-data` }),
     route("features", "routes/features.tsx", { id: `${id}-features` }),
+    route("game-health", "routes/game-health.tsx", { id: `${id}-game-health` }),
     route("platform", "routes/platform.tsx", { id: `${id}-platform` }),
     route("ai-agents", "routes/ai-agents.tsx", { id: `${id}-ai-agents` }),
     route("connectors", "routes/connectors.tsx", { id: `${id}-connectors` }),
@@ -45,7 +46,10 @@ export default [
 
   ...markdownPaths.map(entry => route(entry, "routes/metadata/dotmd.tsx", { id: entry })),
 
-  layout("routes/layout.tsx", { id: "layout-en" }, pageRoutes("en")),
+  layout("routes/layout.tsx", { id: "layout-en" }, [
+    route("error-test", "routes/error-test.tsx"),
+    ...pageRoutes("en"),
+  ]),
   ...LOCALES.filter((locale) => locale !== "en").map((locale) =>
     route(locale, "routes/layout.tsx", { id: `layout-${locale}` }, pageRoutes(locale)),
   ),

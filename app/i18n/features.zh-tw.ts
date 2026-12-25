@@ -157,11 +157,11 @@ export const features = {
   },
   "Crash Reporting": {
     title: "當機回報",
-    description: "原生當機傾印支援 Windows 和 Linux。標準匯出範本尚未包含此模組，請以 crash_reporter=yes 自行編譯。",
+    description: "原生當機傾印支援 Windows 和 Linux。官方匯出範本從 0.9.99 起包含此模組。在你開啟之前保持關閉。",
   },
   "General Analytics": {
     title: "通用分析",
-    description: "以 analytics=yes 編譯的範本能在本機儲存事件。取得同意後，在腳本中呼叫 Analytics.flush()，並確認伺服器已接受事件。",
+    description: "0.9.99 及更新版本的官方匯出範本能在本機儲存事件。取得同意後，在腳本中呼叫 Analytics.flush()，並確認伺服器已接受事件。",
   },
   "POGR Integration": {
     title: "POGR 整合",

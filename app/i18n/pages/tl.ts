@@ -225,8 +225,8 @@ export const tl: PageCopy = {
     sentAlt: "Ang crash reporter pagkatapos magpadala: ipinapakita ang report id at wala na sa listahan ang report",
     setupTitle: "Idagdag sa laro mo",
     setup: [
-      "Gumagana sa Windows at Linux ang mga native crash dump. Wala pa ang crash reporter sa mga karaniwang export template ng Blazium, kaya mag-build ng template gamit ang crash_reporter=yes at piliin ito bilang custom template sa export preset mo.",
-      "I-download ang crash reporter para sa platform mo at ilagay sa tabi ng executable ng laro mo.",
+      "Mag-export gamit ang opisyal na export template ng Blazium 0.9.99 o mas bago para sa Windows o Linux. Kasama na rito ang crash reporter, na naka-off hanggang i-on mo. Kailangan ng crash_reporter=yes ang template na ikaw ang nag-build.",
+      "Kapag nag-export ka, inilalagay ng editor ang crash reporter sa tabi ng laro mo. Puwede mo rin itong i-download sa page na ito at ikaw mismo ang maglagay.",
       "Sa application/crash_reporter/, itakda ang enabled=true, upload_mode=Sidecar, require_user_consent=true at endpoint=https://api.blazium.online/api/v1/public/crashes.",
       "Kopyahin ang app_id at build_id mula sa pahinang Edit → Builds ng laro mo sa Blazium Games. Hindi lihim ang mga ito, at hindi mo kailangan ng server. Hiwalay na build ang bawat system, architecture at channel.",
       "Gumawa ng hiwalay na test build at i-crash ito. Bubukas agad ang crash reporter o sa susunod na pagbukas ng laro. Suriin ang report, ipadala ito at hanapin ang ID nito sa Crash reports ng Blazium Games dashboard mo.",
@@ -234,7 +234,7 @@ export const tl: PageCopy = {
     serverNote: "Kung may sarili kang game server, puwede itong magpadala ng mga crash, launch event at bug report gamit ang server key na naka-on ang Send reports. Itago ang key sa server at huwag kailanman ilagay sa laro.",
     coverageTitle: "Ano ang gumagana sa bawat platform",
     coverage: [
-      { name: "Mga native crash dump mula sa Blazium Engine", where: "Windows at Linux, gamit ang template na binuo gamit ang crash_reporter=yes" },
+      { name: "Mga native crash dump mula sa Blazium Engine", where: "Windows at Linux, gamit ang mga opisyal na export template mula 0.9.99" },
       { name: "Mga crash report mula sa sarili mong code", where: "Bawat platform na kayang magpadala ng HTTPS request" },
       { name: "Mga launch event", where: "Bawat platform na kayang magpadala ng HTTPS request" },
       { name: "Mga bug report", where: "Handang form sa browser player, o sarili mong form sa HTTPS. I-on muna ang bug reporter ng laro." },
@@ -295,7 +295,7 @@ export const tl: PageCopy = {
     plans: [
       { feature: "Presyo", free: "$0", grow: "$29 kada laro kada buwan", scale: "$99 kada laro kada buwan" },
       { feature: "Store page, pagbebenta, release channel, web player, launcher, Discord Activities", free: "Oo", grow: "Oo", scale: "Oo" },
-      { feature: "History ng crash, bug at analytics", free: "45 araw", grow: "360 araw", scale: "5 taon" },
+      { feature: "History ng crash, bug, analytics at performance", free: "45 araw", grow: "1 taon", scale: "5 taon" },
       { feature: "Bukas na lobby kada laro / player kada lobby", free: "32 / 4", grow: "128 / 16", scale: "1,024 / 32" },
       { feature: "STUN/TURN relay", free: "Wala", grow: "Oo", scale: "Oo" },
       { feature: "Ibang store (Steam, Epic, Google Play, iOS at iba pa)", free: "Wala", grow: "Oo", scale: "Oo" },

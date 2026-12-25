@@ -17,8 +17,8 @@ const bucketOf = (value: number) => value > 0 ? Math.min(Math.max(Math.ceil((Mat
 /** Our own files in a server stack, newest call first. */
 export function serverFrames(stack: string) {
   return stack.split("\n").flatMap(row => {
-    const [, name = "", file, line, column] = /^\s+at (?:(?:async )?(?:new )?([\w$.]{1,128}) \()?.*?[\\/]build[\\/]server[\\/](?:[\w.-]+[\\/])*([\w.-]+\.js):(\d+):(\d+)\)?$/.exec(row) || [];
-    return file ? [{ file: "res://assets/" + file, line: Number(line), column: Number(column), function: name }] : [];
+    const [, name = "", file, line, column] = /^\s+at (?:(?:async )?(?:new )?([\w$.]{1,128}) \()?.*?[\\/]build[\\/](server[\\/](?:[\w.-]+[\\/])*[\w.-]+\.js):(\d+):(\d+)\)?$/.exec(row) || [];
+    return file ? [{ file: "res://" + file.replaceAll("\\", "/"), line: Number(line), column: Number(column), function: name }] : [];
   }).slice(0, 15);
 }
 
@@ -26,6 +26,8 @@ export function serverFrames(stack: string) {
 export class ServerHealth {
   /** The deploy: React Router's hash of this build's files. */
   release = "";
+  /** Reads the packed source maps of this build (scripts/source-maps.mjs). They are sent once and make stacks readable for staff. */
+  sourceMaps: (() => Promise<Uint8Array<ArrayBuffer>>) | undefined;
   private times = new Map<string, Times>();
   private failures = new Map<string, Failure>();
   private waiting: Batch[] = [];
@@ -70,7 +72,29 @@ export class ServerHealth {
     }
   }
 
+  private async sendSourceMaps() {
+    const read = this.sourceMaps;
+    if (!read || !this.release) return;
+    this.sourceMaps = undefined;
+    const body = await read().catch(() => undefined);
+    if (!body) return; // A build without maps.
+    const status = await this.send("source-maps", this.release, "application/gzip", body);
+    if (status === 0 || status === 429 || status >= 500) this.sourceMaps = read;
+    else if (status >= 400) console.error(`site health: the store refused the source maps (${status})`);
+  }
+
+  private send(path: string, build: string, type: string, body: BodyInit) {
+    return fetch(`${this.api}/server/${path}`, {
+      method: "POST",
+      redirect: "error", // a redirect would take the key along
+      headers: { "Content-Type": type, "X-Server-Key": this.key, "X-Build-Id": build },
+      body,
+      signal: AbortSignal.timeout(10_000),
+    }).then(answer => answer.status, () => 0);
+  }
+
   async flush() {
+    if (!this.on) return;
     const [start, end] = [this.since / 1000, Date.now() / 1000];
     this.since = Date.now();
     const windows = [...this.times.values()].map(({ route, status, buckets, ...times }) => ({
@@ -85,15 +109,10 @@ export class ServerHealth {
     // Ids make a second try safe. What the store cannot take for minutes is lost.
     const batches = this.waiting.splice(0).slice(-MAX_WAITING);
     for (const batch of batches) {
-      const status = await fetch(`${this.api}/server/${batch.path}`, {
-        method: "POST",
-        redirect: "error", // a redirect would take the key along
-        headers: { "Content-Type": "application/json", "X-Server-Key": this.key, "X-Build-Id": batch.build },
-        body: batch.body,
-        signal: AbortSignal.timeout(10_000),
-      }).then(answer => answer.status, () => 0);
+      const status = await this.send(batch.path, batch.build, "application/json", batch.body);
       if (status === 0 || status === 429 || status >= 500) this.waiting.push(batch);
       else if (status >= 400) console.error(`site health: the store refused ${batch.path} (${status})`);
     }
+    await this.sendSourceMaps();
   }
 }
