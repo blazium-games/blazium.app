@@ -207,6 +207,9 @@ export const esMx: PageCopy = {
     editor: "Con tu permiso, el editor configurado puede registrar eventos de sesión, datos del sistema y, en modo identificado, un identificador del dispositivo. Inícialo con --analytics=declined para rechazarlo. La variable de entorno BLAZIUM_CRASH_REPORTER_ENABLED=0 desactiva la captura de errores.",
     hub: "Desactiva los informes de errores y las estadísticas de uso en Settings → Privacy. Hub también transmite tu selección a los editores que inicies desde él.",
     reporter: "Send Report envía tu descripción, los datos del sistema y de la compilación y los adjuntos seleccionados. Los volcados y registros pueden incluir datos personales. Discard elimina el informe sin enviarlo.",
+    siteTitle: "Este sitio web",
+    site: "Con tu permiso, este sitio web nos envía los errores de las páginas y qué tan rápido cargan y responden. El informe incluye la página, la versión del sitio y el nombre y la versión principal de tu navegador. No usamos cookies para esto ni guardamos nombre, dirección o ID. Tu elección se guarda en este navegador y se aplica a partir de la próxima página que cargues.",
+    siteChoice: "Enviar errores y velocidad de las páginas",
   },
   crashReporter: {
     name: "Blazium Crash Reporter",

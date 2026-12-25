@@ -207,6 +207,9 @@ export const pl: PageCopy = {
     editor: "Za zgodą użytkownika skonfigurowany edytor może rejestrować zdarzenia sesji, informacje o systemie i w trybie identyfikacji także ID urządzenia. Uruchom edytor z opcją --analytics=declined, aby odmówić. Zmienna środowiskowa BLAZIUM_CRASH_REPORTER_ENABLED=0 wyłącza rejestrowanie awarii.",
     hub: "Wyłącz raporty o awariach i statystyki użycia w Settings → Privacy. Hub przekazuje to ustawienie również do uruchamianych przez siebie edytorów.",
     reporter: "Send Report wysyła opis, informacje o systemie i kompilacji oraz wybrane załączniki. Zrzuty i logi mogą zawierać dane osobowe. Discard usuwa raport bez wysyłania.",
+    siteTitle: "Ta strona",
+    site: "Za twoją zgodą ta strona wysyła nam błędy podstron oraz informacje o tym, jak szybko się wczytują i reagują. Raport zawiera nazwę podstrony, wersję witryny oraz nazwę i główną wersję przeglądarki. Nie używamy do tego plików cookie i nie zapisujemy imienia, adresu ani identyfikatora. Wybór jest zapisany w tej przeglądarce i działa od następnej wczytanej strony.",
+    siteChoice: "Wysyłaj błędy i szybkość stron",
   },
   crashReporter: {
     name: "Blazium Crash Reporter",

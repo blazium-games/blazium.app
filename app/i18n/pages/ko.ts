@@ -207,6 +207,9 @@ export const ko: PageCopy = {
     editor: "동의하면 설정된 편집기가 세션 이벤트와 시스템 정보를 기록할 수 있습니다. 식별 모드에서는 기기 ID도 포함됩니다. 거부하려면 --analytics=declined로 실행하세요. 환경 변수 BLAZIUM_CRASH_REPORTER_ENABLED=0으로 크래시 기록을 끌 수 있습니다.",
     hub: "Settings → Privacy에서 크래시 보고서와 사용 통계를 끄세요. Hub를 통해 시작한 편집기에도 이 설정이 전달됩니다.",
     reporter: "Send Report를 누르면 설명, 시스템 및 빌드 정보와 선택한 첨부 파일을 전송합니다. 덤프와 로그에 개인 정보가 포함될 수 있습니다. Discard를 누르면 보내지 않고 삭제합니다.",
+    siteTitle: "이 웹사이트",
+    site: "허용하면 이 웹사이트가 페이지 오류와 페이지가 열리고 반응하는 속도를 보냅니다. 보고서에는 페이지, 사이트 버전, 브라우저 이름과 주 버전이 들어 있습니다. 쿠키를 사용하지 않으며 이름, 주소, ID를 저장하지 않습니다. 선택은 이 브라우저에 저장되고 다음에 여는 페이지부터 적용됩니다.",
+    siteChoice: "페이지 오류와 속도 보내기",
   },
   crashReporter: {
     name: "Blazium Crash Reporter",

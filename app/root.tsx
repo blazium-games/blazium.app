@@ -8,6 +8,7 @@ import {
   ScrollRestoration,
   useLocation,
 } from "react-router";
+import { useEffect } from "react";
 import { isbot } from "isbot";
 import { publicAsset } from "~/lib/publicAsset";
 import { LOCALE_META, LOCALES, localeFromPathname, localizePath } from "~/i18n/locale";
@@ -16,10 +17,29 @@ import { markdownPaths } from "~/lib/markdownPaths";
 import { PageReport } from "comps/PageReport";
 import style from "css/404.module.css";
 import { messages } from "~/i18n/messages";
+import { startSiteHealth } from "~/lib/siteHealth";
+import { routeName, siteHealth } from "~/lib/siteHealth.server";
+
+// Before hydration, so hydration errors are seen too. Left out of the build while unset.
+const pageHealth = typeof window !== "undefined" && import.meta.env.VITE_PAGE_HEALTH_URL
+  ? startSiteHealth(import.meta.env.VITE_PAGE_HEALTH_URL)
+  : undefined;
+
+// Time until the answer starts, by route.
+export const middleware: Route.MiddlewareFunction[] = [
+  async ({ pattern }, next) => {
+    const began = performance.now();
+    const response = await next();
+    siteHealth.response(routeName(pattern), response.status, performance.now() - began);
+    return response;
+  },
+];
 
 export default ({ loaderData }: Route.ComponentProps) => {
   const locale = loaderData.locale;
   const meta = LOCALE_META[locale];
+  const { pathname, search } = useLocation();
+  useEffect(() => { pageHealth?.check(); }, [pathname, search]);
   return (
     <html lang={meta.htmlLang}>
       <head>
@@ -89,6 +109,8 @@ function markdownUrl(englishUrl: string) {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  // React gives an error of a page to this component and not to the window.
+  useEffect(() => { pageHealth?.report(error); }, [error]);
   const { pathname } = useLocation();
   const locale = localeFromPathname(pathname);
   const copy = messages[locale];
