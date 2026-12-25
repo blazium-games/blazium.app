@@ -153,7 +153,6 @@ export const ptBr = {
     unexpected: "Ocorreu um erro inesperado.",
   },
   units: {
-    webEditor: "Editor web",
     bit64: "64 bits",
     bit32: "32 bits",
   },

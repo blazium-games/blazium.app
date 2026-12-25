@@ -153,7 +153,6 @@ export const ja = {
     unexpected: "予期しないエラーが発生しました。",
   },
   units: {
-    webEditor: "Web エディタ",
     bit64: "64ビット",
     bit32: "32ビット",
   },

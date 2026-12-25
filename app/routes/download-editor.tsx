@@ -174,7 +174,7 @@ export default ({ loaderData }: Route.ComponentProps) => {
               <span>{m.download.operatingSystem}</span>
               <select name="os">
                 {data.options.osList.map(os => (
-                  <option key={os} value={os}>{getPrettyOS(os, locale)}</option>
+                  <option key={os} value={os}>{getPrettyOS(os)}</option>
                 ))}
               </select>
             </label>

@@ -41,7 +41,7 @@ export function ToolDownloads({ data, npm, early }: { data: ToolData; npm?: stri
           <li key={d.sha256}>
             <a download href={d.download_url} className="button" title={`SHA-256 ${d.sha256}`}>
               {getIconOS(d.platform)}
-              {getPrettyOS(d.platform, locale)} {getPrettyArch(d.arch, locale)}
+              {getPrettyOS(d.platform)} {getPrettyArch(d.arch, locale)}
             </a>
           </li>
         ))}

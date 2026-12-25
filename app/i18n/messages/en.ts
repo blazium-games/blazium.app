@@ -149,7 +149,6 @@ export const en = {
     unexpected: "An unexpected error occurred.",
   },
   units: {
-    webEditor: "Web Editor",
     bit64: "64-bit",
     bit32: "32-bit",
   },

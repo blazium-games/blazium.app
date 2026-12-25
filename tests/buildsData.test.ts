@@ -12,7 +12,7 @@ mock.method(globalThis, "fetch", async (url: string) => {
     return Response.json(versions.map((version) => ({ version, version_url: `https://cdn.test/${version}` })));
   }
   const version = url.split("/").pop();
-  return Response.json([{ filename: `BlaziumEditor_v${version}_windows.arm64.zip` }]);
+  return Response.json(["windows.arm64", "web"].map((os) => ({ filename: `BlaziumEditor_v${version}_${os}.zip` })));
 });
 
 const { getBuildsData, getVersions } = await import("../app/components/builds_data.server.ts");
@@ -43,4 +43,10 @@ test("a new release shows up after ten minutes, and a failed update keeps the ol
   await releases();
   await settle();
   assert.deepEqual(await releases(), ["0.9.126"]);
+});
+
+test("the web editor is not offered", async () => {
+  const data = JSON.stringify(await getBuildsData());
+  assert.match(data, /windows\.arm64/);
+  assert.doesNotMatch(data, /_web\.zip/);
 });
