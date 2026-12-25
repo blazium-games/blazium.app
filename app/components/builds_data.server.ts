@@ -136,8 +136,11 @@ function parseFilename(filename: string) {
   const { info } = baseMatch.groups;
   if (!info) return null;
 
-  // Web, Android, Horizon OS, PICO OS
-  if (info.startsWith("web") || info.startsWith("android")) {
+  // The web editor is not offered.
+  if (info.startsWith("web")) return null;
+
+  // Android, Horizon OS, PICO OS
+  if (info.startsWith("android")) {
     return {
       os: info,
       arch: undefined,

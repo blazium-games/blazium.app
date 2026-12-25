@@ -2,7 +2,7 @@ import type { IconType } from "react-icons";
 import type { Locale } from "~/i18n/locale";
 import { messages } from "~/i18n/messages";
 import { BsHeadsetVr } from "react-icons/bs";
-import { FaApple, FaHtml5, FaMeta } from "react-icons/fa6";
+import { FaApple, FaMeta } from "react-icons/fa6";
 import { ImAndroid, ImWindows } from "react-icons/im";
 import { PiLinuxLogoFill } from "react-icons/pi";
 
@@ -13,7 +13,6 @@ export type OperatingSystem = (
   | "windows"
   | "macos"
   | "darwin"
-  | "web"
   | "android"
   | "android.pico"
   | "android.meta"
@@ -159,12 +158,11 @@ export type ToolManifest = {
   }>,
 };
 
-export function getPrettyOS(os: OperatingSystem, locale: Locale = "en") {
+export function getPrettyOS(os: OperatingSystem) {
   switch (os) {
     case "android": return "Android";
     case "android.meta": return "Horizon OS";
     case "android.pico": return "PICO OS";
-    case "web": return messages[locale].units.webEditor;
     case "macos":
     case "darwin": return "macOS";
     case "windows": return "Windows";
@@ -178,7 +176,6 @@ export function getIconOS(os: OperatingSystem) {
     case "android": return <ImAndroid />;
     case "android.meta": return <FaMeta />;
     case "android.pico": return <BsHeadsetVr />;
-    case "web": return <FaHtml5 />;
     case "darwin":
     case "macos": return <FaApple />;
     case "windows": return <ImWindows />;

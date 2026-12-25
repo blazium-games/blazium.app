@@ -153,7 +153,6 @@ export const vi = {
     unexpected: "Đã xảy ra một lỗi không mong muốn.",
   },
   units: {
-    webEditor: "Trình soạn thảo web",
     bit64: "64 bit",
     bit32: "32 bit",
   },

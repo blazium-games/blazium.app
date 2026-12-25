@@ -153,7 +153,6 @@ export const ru = {
     unexpected: "Произошла непредвиденная ошибка.",
   },
   units: {
-    webEditor: "Веб-редактор",
     bit64: "64-бит",
     bit32: "32-бит",
   },

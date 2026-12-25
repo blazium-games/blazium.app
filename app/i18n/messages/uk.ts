@@ -153,7 +153,6 @@ export const uk = {
     unexpected: "Сталася неочікувана помилка.",
   },
   units: {
-    webEditor: "Веб-редактор",
     bit64: "64-біт",
     bit32: "32-біт",
   },

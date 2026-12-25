@@ -159,7 +159,7 @@ export default ({ loaderData }: Route.ComponentProps) => {
                 <li key={d.sha256}>
                   <Link download to={d.download_url} className={i === 0 ? "button" : "button secondary"} title={`${h.checksum} ${d.sha256}`}>
                     {getIconOS(d.platform)}
-                    {getPrettyOS(d.platform, locale)} {getPrettyArch(d.arch, locale)}
+                    {getPrettyOS(d.platform)} {getPrettyArch(d.arch, locale)}
                   </Link>
                 </li>
               ))}

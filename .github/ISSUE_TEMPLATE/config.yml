@@ -1,10 +1,6 @@
 blank_issues_enabled: true
 
 contact_links:
-  - name: Blazium Web Editor
-    url: https://github.com/blazium-games/blazium
-    about: Please report issues with the web editor on the Blazium repository, not here.
-
   - name: Blazium proposals
     url: https://blazium.app/chat
     about: Please submit feature proposals on the Blazium Discord server, not here.

@@ -153,7 +153,6 @@ export const zhTw = {
     unexpected: "發生未預期的錯誤。",
   },
   units: {
-    webEditor: "網頁編輯器",
     bit64: "64 位元",
     bit32: "32 位元",
   },

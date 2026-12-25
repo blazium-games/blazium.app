@@ -153,7 +153,6 @@ export const zhCn = {
     unexpected: "发生了意外错误。",
   },
   units: {
-    webEditor: "Web 编辑器",
     bit64: "64 位",
     bit32: "32 位",
   },

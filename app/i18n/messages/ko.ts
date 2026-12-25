@@ -153,7 +153,6 @@ export const ko = {
     unexpected: "예기치 않은 오류가 발생했습니다.",
   },
   units: {
-    webEditor: "웹 에디터",
     bit64: "64비트",
     bit32: "32비트",
   },

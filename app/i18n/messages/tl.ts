@@ -153,7 +153,6 @@ export const tl = {
     unexpected: "May nangyaring hindi inaasahang kamalian.",
   },
   units: {
-    webEditor: "Editor sa Web",
     bit64: "64-bit",
     bit32: "32-bit",
   },
