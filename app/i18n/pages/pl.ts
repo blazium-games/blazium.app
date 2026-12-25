@@ -4,7 +4,7 @@ export const pl: PageCopy = {
   seo: {
     siteName: "Blazium Engine",
     homeTitle: "Blazium Engine: darmowy silnik gier 2D i 3D o otwartym kodzie",
-    homeDescription: "Blazium to darmowy silnik gier o otwartym kodzie oparty na Godot. Twórz gry i aplikacje 2D i 3D z wbudowaną obsługą Steam, Discorda, trybu wieloosobowego, agentów AI i testów. Licencja MIT, bez opłat licencyjnych.",
+    homeDescription: "Blazium to darmowy silnik gier o otwartym kodzie zbudowany na Godot. Twórz gry i aplikacje 2D i 3D z wbudowaną obsługą Steam, Discorda, trybu wieloosobowego, agentów AI i testów. Licencja MIT, bez opłat licencyjnych.",
     imageAlt: "Blazium Engine: darmowy silnik gier o otwartym kodzie",
     home: "Strona główna",
     featuresDescription: "Wszystkie funkcje Blazium Engine w jednym miejscu: edytor, GDScript, C# i Luau, fizyka, platformy eksportu, sieć, narzędzia do streamowania oraz integracje ze Steam, Discordem i Microsoft GDK.",
@@ -28,7 +28,7 @@ export const pl: PageCopy = {
   },
   home: {
     heroTitle: "Darmowy silnik gier, w którym dodatki są już w środku.",
-    heroBody: "Blazium to silnik o otwartym kodzie oparty na Godot, więc Twoja wiedza i poradniki z Godot nadal się przydają. Dodaje obsługę Steam i Discorda, tryb wieloosobowy, serwer dla agentów AI, wspólną edycję i automatyczne testy. Licencja MIT: bez opłat licencyjnych, bez kosztów, bez konta.",
+    heroBody: "Blazium to silnik o otwartym kodzie zbudowany na Godot, więc Twoja wiedza i poradniki z Godot nadal się przydają. Dodaje obsługę Steam i Discorda, tryb wieloosobowy, serwer dla agentów AI, wspólną edycję i automatyczne testy. Licencja MIT: bez opłat licencyjnych, bez kosztów, bez konta.",
     getHub: "Pobierz Blazium Hub",
     whyKicker: "Dlaczego Blazium",
     whyTitle: "Wszystko, co potrafi Godot, plus to, co inaczej musiałbyś napisać sam",
@@ -55,7 +55,7 @@ export const pl: PageCopy = {
     getEditor: "Pobierz samodzielny edytor",
     faqTitle: "Najczęstsze pytania",
     faq: [
-      { q: "Czym jest Blazium Engine?", a: "Blazium Engine to darmowy silnik gier o otwartym kodzie do tworzenia gier i aplikacji 2D i 3D. To rozwijany przez społeczność fork Godot, który dodaje moduły do Steam, Discorda, trybu wieloosobowego, agentów AI (MCP), wspólnej edycji i automatycznych testów." },
+      { q: "Czym jest Blazium Engine?", a: "Blazium Engine to darmowy silnik gier o otwartym kodzie do tworzenia gier i aplikacji 2D i 3D. Jest zbudowany na Godot, rozwija go społeczność i dodaje moduły do Steam, Discorda, trybu wieloosobowego, agentów AI (MCP), wspólnej edycji i automatycznych testów." },
       { q: "Czy Blazium jest darmowy?", a: "Tak. Blazium jest darmowy i otwarty na licencji MIT. Nie ma opłat licencyjnych, kosztów ani kont, a swoje gry możesz sprzedawać gdziekolwiek." },
       { q: "Czym Blazium różni się od Godot?", a: "Blazium zachowuje edytor, sceny, GDScript i C# z Godot i dodaje wbudowane moduły, których Godot nie ma: integracje ze Steam, Discordem, YouTube Playables, Twitchem i OBS, serwer MCP dla agentów AI, edycję wieloosobową, framework testów Autowork, CLI i Blazium Hub." },
       { q: "Czy mogę otworzyć projekt z Godot w Blazium?", a: "Zwykle tak. Blazium podąża za Godot 4: linia 0.6 bazuje na Godot 4.3, a linia 0.9 na Godot 4.8. Otwórz projekt w odpowiedniej wersji Blazium, a powinien działać z niewielkimi zmianami lub bez nich. Najpierw zrób kopię zapasową." },
@@ -395,7 +395,7 @@ export const pl: PageCopy = {
     description: "Jak otworzyć projekt z Godota 3, Godota 4 lub Redota w Blazium Engine: którą wersję Blazium wybrać, co konwertuje edytor, co zostaje bez zmian i na co uważać. Za darmo, na licencji MIT.",
     kicker: "Przechodzisz z Godota lub Redota",
     heading: "Przynieś swój projekt z Godota. Zachowaj swoją wiedzę.",
-    tagline: "Blazium należy do rodziny Godota, więc twoje sceny, skrypty i nawyki przechodzą razem z tobą.",
+    tagline: "Blazium jest zbudowany na Godot, więc twoje sceny, skrypty i nawyki przechodzą razem z tobą.",
     intro: "Blazium otwiera projekty z Godota i Redota bezpośrednio. Edytor, węzły, GDScript i C# działają tak, jak znasz. Przy pierwszym otwarciu Blazium proponuje zmianę nazwy project.godot na project.blazium i zachowuje kopię zapasową. Możesz też zostawić project.godot i niczego nie zmieniać.",
     getHub: "Pobierz Blazium Hub",
     readSteps: "Zobacz kroki",

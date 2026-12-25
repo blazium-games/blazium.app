@@ -5,8 +5,8 @@ type Messages = typeof en;
 export const pl = {
   meta: {
     title: "Silnik gier Blazium",
-    description: "Blazium Engine to darmowy, otwartoźródłowy fork Godot do tworzenia wieloplatformowych gier i aplikacji 2D oraz 3D, z narzędziami, integracjami z platformami i usprawnieniami, których potrzebujesz.",
-    keywords: "blazium, blazium engine, blazium games, godot, fork godot, silnik gier, otwartoźródłowy silnik gier, oss, darmowy silnik gier, licencja mit, gamedev, indie, tworzenie gier niezależnych, 2d, 3d, xr, wieloplatformowy, wieloosobowy, usługi gier, sieć, steam, luau, tworzony przez społeczność, darmowy i otwartoźródłowy, narzędzia do tworzenia gier, studio niezależne, blazium.app, alternatywa dla godot, otwartoźródłowy gamedev, silnik gier 2d, silnik gier 3d",
+    description: "Blazium Engine to darmowy, otwartoźródłowy silnik gier zbudowany na Godot, do tworzenia wieloplatformowych gier i aplikacji 2D oraz 3D, z narzędziami, integracjami z platformami i usprawnieniami, których potrzebujesz.",
+    keywords: "blazium, blazium engine, blazium games, godot, zbudowany na godot, powered by godot, silnik gier, otwartoźródłowy silnik gier, oss, darmowy silnik gier, licencja mit, gamedev, indie, tworzenie gier niezależnych, 2d, 3d, xr, wieloplatformowy, wieloosobowy, usługi gier, sieć, steam, luau, tworzony przez społeczność, darmowy i otwartoźródłowy, narzędzia do tworzenia gier, studio niezależne, blazium.app, alternatywa dla godot, otwartoźródłowy gamedev, silnik gier 2d, silnik gier 3d",
     author: "Blazium Games i współtwórcy",
   },
   nav: {
@@ -33,7 +33,7 @@ export const pl = {
   home: {
     kicker: "Silnik gier Blazium",
     heroTitle: "Stabilny, bogaty w funkcje i tworzony przez społeczność.",
-    heroBody: "Blazium Engine to darmowy, otwartoźródłowy fork Godot do tworzenia wieloplatformowych gier i aplikacji 2D oraz 3D, z narzędziami, integracjami z platformami i usprawnieniami, których potrzebujesz.",
+    heroBody: "Blazium Engine to darmowy, otwartoźródłowy silnik gier zbudowany na Godot, do tworzenia wieloplatformowych gier i aplikacji 2D oraz 3D, z narzędziami, integracjami z platformami i usprawnieniami, których potrzebujesz.",
     latestNews: "Najnowsze aktualności",
     viewAll: "Zobacz wszystkie",
     featuresKicker: "Funkcje Blazium Engine",

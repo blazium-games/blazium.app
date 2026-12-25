@@ -4,7 +4,7 @@ export const tl: PageCopy = {
   seo: {
     siteName: "Blazium Engine",
     homeTitle: "Blazium Engine: libre at open-source na 2D at 3D game engine",
-    homeDescription: "Ang Blazium ay libre at open-source na game engine na batay sa Godot. Gumawa ng 2D at 3D na laro at app na may nakapaloob nang Steam, Discord, multiplayer, AI agent at mga tool sa pag-test. MIT license, walang royalty.",
+    homeDescription: "Ang Blazium ay libre at open-source na game engine na binuo sa ibabaw ng Godot. Gumawa ng 2D at 3D na laro at app na may nakapaloob nang Steam, Discord, multiplayer, AI agent at mga tool sa pag-test. MIT license, walang royalty.",
     imageAlt: "Blazium Engine: isang libre at open-source na game engine",
     home: "Home",
     featuresDescription: "Lahat ng feature ng Blazium Engine sa iisang lugar: ang editor, GDScript, C# at Luau, physics, mga export target, networking, mga tool sa streaming, at integration sa Steam, Discord at Microsoft GDK.",
@@ -28,7 +28,7 @@ export const tl: PageCopy = {
   },
   home: {
     heroTitle: "Isang libreng game engine na kasama na ang mga extra.",
-    heroBody: "Ang Blazium ay open-source na engine na batay sa Godot, kaya magagamit mo pa rin ang alam mo sa Godot at ang mga tutorial nito. Dinadagdagan nito ng suporta sa Steam at Discord, multiplayer, server para sa AI agent, sabayang pag-edit at automated na test. MIT license: walang royalty, walang bayad, walang account.",
+    heroBody: "Ang Blazium ay open-source na engine na binuo sa ibabaw ng Godot, kaya magagamit mo pa rin ang alam mo sa Godot at ang mga tutorial nito. Dinadagdagan nito ng suporta sa Steam at Discord, multiplayer, server para sa AI agent, sabayang pag-edit at automated na test. MIT license: walang royalty, walang bayad, walang account.",
     getHub: "Kunin ang Blazium Hub",
     whyKicker: "Bakit Blazium",
     whyTitle: "Lahat ng kaya ng Godot, kasama ang mga bagay na kailangan mo sanang gawin mismo",
@@ -55,7 +55,7 @@ export const tl: PageCopy = {
     getEditor: "Kunin ang standalone editor",
     faqTitle: "Mga madalas itanong",
     faq: [
-      { q: "Ano ang Blazium Engine?", a: "Ang Blazium Engine ay libre at open-source na game engine para sa 2D at 3D na laro at app. Isa itong community-driven na fork ng Godot na nagdadagdag ng mga module para sa Steam, Discord, multiplayer, AI agent (MCP), sabayang pag-edit at automated na test." },
+      { q: "Ano ang Blazium Engine?", a: "Ang Blazium Engine ay libre at open-source na game engine para sa 2D at 3D na laro at app. Binuo ito sa ibabaw ng Godot, hinuhubog ng komunidad, at nagdadagdag ng mga module para sa Steam, Discord, multiplayer, AI agent (MCP), sabayang pag-edit at automated na test." },
       { q: "Libre ba ang Blazium?", a: "Oo. Libre at open source ang Blazium sa ilalim ng MIT license. Walang royalty, bayad o account, at maibebenta mo ang ginawa mo kahit saan." },
       { q: "Ano ang pinagkaiba ng Blazium sa Godot?", a: "Pinapanatili ng Blazium ang editor, scene, GDScript at C# ng Godot, at may built-in na module na wala sa Godot: integration sa Steam, Discord, YouTube Playables, Twitch at OBS, MCP server para sa AI agent, multi-user na pag-edit, ang Autowork test framework, isang CLI at ang Blazium Hub." },
       { q: "Mabubuksan ko ba ang Godot project ko sa Blazium?", a: "Kadalasan, oo. Sinusundan ng Blazium ang Godot 4: ang 0.6 line ay batay sa Godot 4.3 at ang 0.9 line ay batay sa Godot 4.8. Buksan ang project mo sa katugmang bersyon ng Blazium at dapat itong gumana nang may kaunti o walang pagbabago. Mag-backup muna." },
@@ -395,7 +395,7 @@ export const tl: PageCopy = {
     description: "Paano buksan ang Godot 3, Godot 4 o Redot na proyekto sa Blazium Engine: aling bersyon ng Blazium ang pipiliin, ano ang kino-convert ng editor, ano ang hindi nagbabago, at mga dapat tandaan. Libre at may MIT license.",
     kicker: "Galing sa Godot o Redot",
     heading: "Dalhin ang Godot project mo. Dala mo pa rin ang alam mo.",
-    tagline: "Kabilang ang Blazium sa pamilya ng Godot, kaya kasama mo ang mga scene, script at nakasanayan mo.",
+    tagline: "Binuo ang Blazium sa ibabaw ng Godot, kaya kasama mo ang mga scene, script at nakasanayan mo.",
     intro: "Direktang binubuksan ng Blazium ang mga proyekto ng Godot at Redot. Gumagana ang editor, mga node, GDScript at C# gaya ng alam mo na. Sa unang bukas, itatanong ng Blazium kung papalitan ang pangalan ng project.godot at gagawing project.blazium, at magtatabi ito ng backup. Puwede mo ring panatilihin ang project.godot at walang babaguhin.",
     getHub: "Kunin ang Blazium Hub",
     readSteps: "Tingnan ang mga hakbang",

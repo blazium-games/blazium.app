@@ -4,7 +4,7 @@ export const ja: PageCopy = {
   seo: {
     siteName: "Blazium Engine",
     homeTitle: "Blazium Engine：無料でオープンソースの 2D / 3D ゲームエンジン",
-    homeDescription: "Blazium は Godot をベースにした無料・オープンソースのゲームエンジンです。Steam、Discord、マルチプレイヤー、AI エージェント、テスト用のツールを最初から内蔵し、2D / 3D のゲームやアプリを作れます。MIT ライセンスでロイヤリティは不要です。",
+    homeDescription: "Blazium は Godot を土台に構築された無料・オープンソースのゲームエンジンです。Steam、Discord、マルチプレイヤー、AI エージェント、テスト用のツールを最初から内蔵し、2D / 3D のゲームやアプリを作れます。MIT ライセンスでロイヤリティは不要です。",
     imageAlt: "Blazium Engine：無料でオープンソースのゲームエンジン",
     home: "ホーム",
     featuresDescription: "Blazium Engine の全機能を一覧で。エディター、GDScript・C#・Luau、物理演算、エクスポート先、ネットワーク、配信ツール、Steam・Discord・Microsoft GDK との連携。",
@@ -28,7 +28,7 @@ export const ja: PageCopy = {
   },
   home: {
     heroTitle: "便利な機能が最初から入った、無料のゲームエンジン。",
-    heroBody: "Blazium は Godot をベースにしたオープンソースのエンジンなので、Godot の知識やチュートリアルがそのまま使えます。さらに Steam と Discord への対応、マルチプレイヤー、AI エージェント用サーバー、共同編集、自動テストを追加しています。MIT ライセンス：ロイヤリティなし、料金なし、アカウント不要。",
+    heroBody: "Blazium は Godot を土台に構築されたオープンソースのエンジンなので、Godot の知識やチュートリアルがそのまま使えます。さらに Steam と Discord への対応、マルチプレイヤー、AI エージェント用サーバー、共同編集、自動テストを追加しています。MIT ライセンス：ロイヤリティなし、料金なし、アカウント不要。",
     getHub: "Blazium Hub を入手",
     whyKicker: "Blazium を選ぶ理由",
     whyTitle: "Godot でできることすべてに、自分で作るはずだった機能をプラス",
@@ -55,7 +55,7 @@ export const ja: PageCopy = {
     getEditor: "単体のエディターを入手",
     faqTitle: "よくある質問",
     faq: [
-      { q: "Blazium Engine とは何ですか？", a: "Blazium Engine は 2D / 3D のゲームやアプリを作るための、無料でオープンソースのゲームエンジンです。コミュニティ主導の Godot フォークで、Steam、Discord、マルチプレイヤー、AI エージェント（MCP）、共同編集、自動テストのモジュールを追加しています。" },
+      { q: "Blazium Engine とは何ですか？", a: "Blazium Engine は 2D / 3D のゲームやアプリを作るための、無料でオープンソースのゲームエンジンです。Godot を土台に構築され、コミュニティ主導で開発されています。Steam、Discord、マルチプレイヤー、AI エージェント（MCP）、共同編集、自動テストのモジュールを追加しています。" },
       { q: "Blazium は無料ですか？", a: "はい。Blazium は MIT ライセンスの無料オープンソースソフトウェアです。ロイヤリティ、料金、アカウントは不要で、作ったものはどこでも販売できます。" },
       { q: "Blazium と Godot の違いは？", a: "Blazium は Godot のエディター、シーン、GDScript、C# はそのままに、Godot にないモジュールを内蔵しています：Steam、Discord、YouTube Playables、Twitch、OBS 連携、AI エージェント用の MCP サーバー、複数人での編集、Autowork テストフレームワーク、CLI、Blazium Hub。" },
       { q: "Godot のプロジェクトを Blazium で開けますか？", a: "多くの場合は開けます。Blazium は Godot 4 に追従しており、0.6 系は Godot 4.3、0.9 系は Godot 4.8 がベースです。対応するバージョンの Blazium で開けば、ほとんど変更なしで動くはずです。念のため先にバックアップを取ってください。" },
@@ -395,7 +395,7 @@ export const ja: PageCopy = {
     description: "Godot 3、Godot 4、RedotのプロジェクトをBlazium Engineで開く方法。どのBlaziumバージョンを選ぶか、エディターが何を変換するか、何がそのまま使えるか、注意点をまとめています。無料、MITライセンス。",
     kicker: "GodotやRedotから来た方へ",
     heading: "Godotのプロジェクトをそのまま。スキルもそのまま。",
-    tagline: "BlaziumはGodotファミリーのエンジンです。シーンもスクリプトも使い慣れた操作も、そのまま持ってこられます。",
+    tagline: "BlaziumはGodotを土台に構築されています。シーンもスクリプトも使い慣れた操作も、そのまま持ってこられます。",
     intro: "BlaziumはGodotとRedotのプロジェクトをそのまま開けます。エディター、ノード、GDScript、C#はいつもどおりに動きます。初めて開くと、project.godotをproject.blaziumに名前変更するか尋ねられ、バックアップも残ります。project.godotのまま何も変えずに使うこともできます。",
     getHub: "Blazium Hubを入手",
     readSteps: "手順を見る",

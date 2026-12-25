@@ -5,8 +5,8 @@ type Messages = typeof en;
 export const ko = {
   meta: {
     title: "Blazium 게임 엔진",
-    description: "Blazium Engine은 크로스 플랫폼 2D 및 3D 게임과 애플리케이션을 만들기 위한 무료 오픈 소스 Godot 포크입니다. 필요한 도구, 플랫폼 연동, 개선 사항을 갖추고 있습니다.",
-    keywords: "blazium, 블레이지움, blazium engine, blazium games, godot, godot 포크, 게임 엔진, 오픈 소스 게임 엔진, 오픈 소스, 무료 게임 엔진, MIT 라이선스, 게임 개발, 인디, 인디 게임 개발, 2d, 3d, xr, 크로스 플랫폼, 멀티플레이어, 게임 서비스, 네트워킹, steam, luau, 커뮤니티 주도, 무료 오픈 소스, 게임 개발 도구, 인디 스튜디오, blazium.app, godot 대안, 오픈 소스 게임 개발, 2d 게임 엔진, 3d 게임 엔진",
+    description: "Blazium Engine은 크로스 플랫폼 2D 및 3D 게임과 애플리케이션을 만들기 위해 Godot 위에 구축된 무료 오픈 소스 게임 엔진입니다. 필요한 도구, 플랫폼 연동, 개선 사항을 갖추고 있습니다.",
+    keywords: "blazium, 블레이지움, blazium engine, blazium games, godot, godot 기반, powered by godot, 게임 엔진, 오픈 소스 게임 엔진, 오픈 소스, 무료 게임 엔진, MIT 라이선스, 게임 개발, 인디, 인디 게임 개발, 2d, 3d, xr, 크로스 플랫폼, 멀티플레이어, 게임 서비스, 네트워킹, steam, luau, 커뮤니티 주도, 무료 오픈 소스, 게임 개발 도구, 인디 스튜디오, blazium.app, godot 대안, 오픈 소스 게임 개발, 2d 게임 엔진, 3d 게임 엔진",
     author: "Blazium Games 및 기여자",
   },
   nav: {
@@ -33,7 +33,7 @@ export const ko = {
   home: {
     kicker: "Blazium 게임 엔진",
     heroTitle: "안정적이고, 기능이 풍부하며, 커뮤니티 주도입니다.",
-    heroBody: "Blazium Engine은 크로스 플랫폼 2D 및 3D 게임과 애플리케이션을 만들기 위한 무료 오픈 소스 Godot 포크입니다. 필요한 도구, 플랫폼 연동, 개선 사항을 갖추고 있습니다.",
+    heroBody: "Blazium Engine은 크로스 플랫폼 2D 및 3D 게임과 애플리케이션을 만들기 위해 Godot 위에 구축된 무료 오픈 소스 게임 엔진입니다. 필요한 도구, 플랫폼 연동, 개선 사항을 갖추고 있습니다.",
     latestNews: "최신 뉴스",
     viewAll: "모두 보기",
     featuresKicker: "Blazium Engine의 기능",

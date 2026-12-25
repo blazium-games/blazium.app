@@ -1,8 +1,8 @@
 export const en = {
   meta: {
     title: "Blazium Game Engine",
-    description: "Blazium Engine is a free, open-source fork of Godot for building cross-platform 2D and 3D games and applications, with the tools, platform integrations, and improvements you need.",
-    keywords: "blazium, blazium engine, blazium games, godot, godot fork, game engine, open source game engine, oss, free game engine, mit license, gamedev, indie, indie game development, 2d, 3d, xr, cross platform, multiplayer, game services, networking, steam, luau, community driven, free and open source, game development tools, indie studio, blazium.app, godot alternative, open source gamedev, 2d game engine, 3d game engine",
+    description: "Blazium Engine is a free, open-source game engine built on Godot for making cross-platform 2D and 3D games and applications, with the tools, platform integrations, and improvements you need.",
+    keywords: "blazium, blazium engine, blazium games, godot, built on godot, powered by godot, game engine, open source game engine, oss, free game engine, mit license, gamedev, indie, indie game development, 2d, 3d, xr, cross platform, multiplayer, game services, networking, steam, luau, community driven, free and open source, game development tools, indie studio, blazium.app, godot alternative, open source gamedev, 2d game engine, 3d game engine",
     author: "Blazium Games & contributors",
   },
   nav: {
@@ -29,7 +29,7 @@ export const en = {
   home: {
     kicker: "Blazium Game Engine",
     heroTitle: "Stable, feature rich and community-driven.",
-    heroBody: "Blazium Engine is a free, open-source fork of Godot for building cross-platform 2D and 3D games and applications, with the tools, platform integrations, and improvements you need.",
+    heroBody: "Blazium Engine is a free, open-source game engine built on Godot for making cross-platform 2D and 3D games and applications, with the tools, platform integrations, and improvements you need.",
     latestNews: "Latest News",
     viewAll: "View All",
     featuresKicker: "Blazium Engine Features",

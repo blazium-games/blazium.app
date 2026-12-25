@@ -4,7 +4,7 @@ export const vi: PageCopy = {
   seo: {
     siteName: "Blazium Engine",
     homeTitle: "Blazium Engine: game engine 2D và 3D miễn phí, mã nguồn mở",
-    homeDescription: "Blazium là game engine miễn phí, mã nguồn mở dựa trên Godot. Làm game và ứng dụng 2D, 3D với Steam, Discord, chơi mạng, tác tử AI và công cụ kiểm thử có sẵn. Giấy phép MIT, không thu phí bản quyền.",
+    homeDescription: "Blazium là game engine miễn phí, mã nguồn mở được xây dựng trên Godot. Làm game và ứng dụng 2D, 3D với Steam, Discord, chơi mạng, tác tử AI và công cụ kiểm thử có sẵn. Giấy phép MIT, không thu phí bản quyền.",
     imageAlt: "Blazium Engine: game engine miễn phí, mã nguồn mở",
     home: "Trang chủ",
     featuresDescription: "Mọi tính năng của Blazium Engine ở một nơi: trình biên tập, GDScript, C# và Luau, vật lý, nền tảng xuất bản, mạng, công cụ livestream và tích hợp Steam, Discord, Microsoft GDK.",
@@ -28,7 +28,7 @@ export const vi: PageCopy = {
   },
   home: {
     heroTitle: "Game engine miễn phí, có sẵn những thứ bạn cần.",
-    heroBody: "Blazium là engine mã nguồn mở dựa trên Godot, nên kỹ năng và hướng dẫn Godot của bạn vẫn dùng được. Engine bổ sung hỗ trợ Steam và Discord, chơi mạng, máy chủ cho tác tử AI, biên tập cùng nhau và kiểm thử tự động. Giấy phép MIT: không phí bản quyền, không lệ phí, không cần tài khoản.",
+    heroBody: "Blazium là engine mã nguồn mở được xây dựng trên Godot, nên kỹ năng và hướng dẫn Godot của bạn vẫn dùng được. Engine bổ sung hỗ trợ Steam và Discord, chơi mạng, máy chủ cho tác tử AI, biên tập cùng nhau và kiểm thử tự động. Giấy phép MIT: không phí bản quyền, không lệ phí, không cần tài khoản.",
     getHub: "Tải Blazium Hub",
     whyKicker: "Vì sao chọn Blazium",
     whyTitle: "Mọi thứ Godot làm được, cộng thêm những gì bạn lẽ ra phải tự viết",
@@ -55,7 +55,7 @@ export const vi: PageCopy = {
     getEditor: "Tải trình biên tập độc lập",
     faqTitle: "Câu hỏi thường gặp",
     faq: [
-      { q: "Blazium Engine là gì?", a: "Blazium Engine là game engine miễn phí, mã nguồn mở để làm game và ứng dụng 2D, 3D. Đây là bản fork Godot do cộng đồng phát triển, bổ sung mô-đun cho Steam, Discord, chơi mạng, tác tử AI (MCP), biên tập cùng nhau và kiểm thử tự động." },
+      { q: "Blazium Engine là gì?", a: "Blazium Engine là game engine miễn phí, mã nguồn mở để làm game và ứng dụng 2D, 3D. Engine được xây dựng trên Godot, do cộng đồng phát triển và bổ sung mô-đun cho Steam, Discord, chơi mạng, tác tử AI (MCP), biên tập cùng nhau và kiểm thử tự động." },
       { q: "Blazium có miễn phí không?", a: "Có. Blazium miễn phí và mã nguồn mở theo giấy phép MIT. Không có phí bản quyền, lệ phí hay tài khoản, và bạn có thể bán sản phẩm ở bất cứ đâu." },
       { q: "Blazium khác Godot thế nào?", a: "Blazium giữ trình biên tập, scene, GDScript và C# của Godot, đồng thời có sẵn những mô-đun Godot không có: tích hợp Steam, Discord, YouTube Playables, Twitch và OBS, máy chủ MCP cho tác tử AI, biên tập nhiều người, framework kiểm thử Autowork, CLI và Blazium Hub." },
       { q: "Tôi có mở được dự án Godot trong Blazium không?", a: "Thường là được. Blazium theo sát Godot 4: dòng 0.6 dựa trên Godot 4.3, dòng 0.9 dựa trên Godot 4.8. Mở dự án bằng phiên bản Blazium tương ứng và dự án sẽ chạy với rất ít hoặc không cần thay đổi. Hãy sao lưu trước." },
@@ -395,7 +395,7 @@ export const vi: PageCopy = {
     description: "Cách mở dự án Godot 3, Godot 4 hoặc Redot trong Blazium Engine: chọn phiên bản Blazium nào, trình chỉnh sửa chuyển đổi những gì, những gì giữ nguyên và các điểm cần lưu ý. Miễn phí, giấy phép MIT.",
     kicker: "Nếu bạn đến từ Godot hoặc Redot",
     heading: "Mang theo dự án Godot. Giữ nguyên kỹ năng.",
-    tagline: "Blazium thuộc họ Godot, nên cảnh, script và thói quen làm việc của bạn đều đi theo.",
+    tagline: "Blazium được xây dựng trên Godot, nên cảnh, script và thói quen làm việc của bạn đều đi theo.",
     intro: "Blazium mở trực tiếp dự án Godot và Redot. Trình chỉnh sửa, node, GDScript và C# hoạt động như bạn đã quen. Lần mở đầu tiên, Blazium hỏi có đổi tên project.godot thành project.blazium không và giữ lại bản sao lưu. Bạn cũng có thể giữ project.godot và không thay đổi gì.",
     getHub: "Tải Blazium Hub",
     readSteps: "Xem các bước",

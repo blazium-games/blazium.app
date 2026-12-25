@@ -5,8 +5,8 @@ type Messages = typeof en;
 export const tl = {
   meta: {
     title: "Blazium Game Engine",
-    description: "Ang Blazium Engine ay isang libre at open-source na fork ng Godot para sa paggawa ng mga cross-platform na laro at aplikasyon sa 2D at 3D, kasama ang mga kagamitan, integrasyon sa platform, at mga pagpapahusay na kailangan mo.",
-    keywords: "blazium, blazium engine, blazium games, godot, fork ng godot, game engine, open source na game engine, libre, lisensyang MIT, gamedev, indie, paggawa ng indie game, 2d, 3d, xr, cross-platform, multiplayer, serbisyo ng laro, networking, steam, luau, hinuhubog ng komunidad, libre at open source, mga kagamitan sa paggawa ng laro, indie studio, blazium.app, alternatibo sa godot, 2d game engine, 3d game engine",
+    description: "Ang Blazium Engine ay isang libre at open-source na game engine na binuo sa ibabaw ng Godot para sa paggawa ng mga cross-platform na laro at aplikasyon sa 2D at 3D, kasama ang mga kagamitan, integrasyon sa platform, at mga pagpapahusay na kailangan mo.",
+    keywords: "blazium, blazium engine, blazium games, godot, binuo sa godot, powered by godot, game engine, open source na game engine, libre, lisensyang MIT, gamedev, indie, paggawa ng indie game, 2d, 3d, xr, cross-platform, multiplayer, serbisyo ng laro, networking, steam, luau, hinuhubog ng komunidad, libre at open source, mga kagamitan sa paggawa ng laro, indie studio, blazium.app, alternatibo sa godot, 2d game engine, 3d game engine",
     author: "Blazium Games at mga nag-ambag",
   },
   nav: {
@@ -33,7 +33,7 @@ export const tl = {
   home: {
     kicker: "Blazium Game Engine",
     heroTitle: "Matatag, hitik sa tampok, at hinuhubog ng komunidad.",
-    heroBody: "Ang Blazium Engine ay isang libre at open-source na fork ng Godot para sa paggawa ng mga cross-platform na laro at aplikasyon sa 2D at 3D, kasama ang mga kagamitan, integrasyon sa platform, at mga pagpapahusay na kailangan mo.",
+    heroBody: "Ang Blazium Engine ay isang libre at open-source na game engine na binuo sa ibabaw ng Godot para sa paggawa ng mga cross-platform na laro at aplikasyon sa 2D at 3D, kasama ang mga kagamitan, integrasyon sa platform, at mga pagpapahusay na kailangan mo.",
     latestNews: "Pinakabagong Balita",
     viewAll: "Tingnan Lahat",
     featuresKicker: "Mga Tampok ng Blazium Engine",

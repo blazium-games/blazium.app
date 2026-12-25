@@ -4,7 +4,7 @@ export const zhCn: PageCopy = {
   seo: {
     siteName: "Blazium Engine",
     homeTitle: "Blazium Engine：免费开源的 2D 和 3D 游戏引擎",
-    homeDescription: "Blazium 是基于 Godot 的免费开源游戏引擎。内置 Steam、Discord、多人联机、AI 智能体和测试工具，可制作 2D 和 3D 游戏与应用。MIT 许可，无需分成。",
+    homeDescription: "Blazium 是基于 Godot 构建的免费开源游戏引擎。内置 Steam、Discord、多人联机、AI 智能体和测试工具，可制作 2D 和 3D 游戏与应用。MIT 许可，无需分成。",
     imageAlt: "Blazium Engine：免费开源的游戏引擎",
     home: "首页",
     featuresDescription: "Blazium Engine 的全部功能一览：编辑器、GDScript、C# 和 Luau、物理、导出平台、网络、直播工具，以及 Steam、Discord 和 Microsoft GDK 集成。",
@@ -28,7 +28,7 @@ export const zhCn: PageCopy = {
   },
   home: {
     heroTitle: "一款免费的游戏引擎，常用扩展已经内置。",
-    heroBody: "Blazium 是基于 Godot 的开源引擎，你的 Godot 经验和教程都能直接沿用。它还加入了 Steam 和 Discord 支持、多人联机、AI 智能体服务器、协同编辑和自动化测试。MIT 许可：无分成、无费用、无需账号。",
+    heroBody: "Blazium 是基于 Godot 构建的开源引擎，你的 Godot 经验和教程都能直接沿用。它还加入了 Steam 和 Discord 支持、多人联机、AI 智能体服务器、协同编辑和自动化测试。MIT 许可：无分成、无费用、无需账号。",
     getHub: "获取 Blazium Hub",
     whyKicker: "为什么选择 Blazium",
     whyTitle: "Godot 能做的都能做，还附带你原本要自己写的功能",
@@ -55,7 +55,7 @@ export const zhCn: PageCopy = {
     getEditor: "获取独立编辑器",
     faqTitle: "常见问题",
     faq: [
-      { q: "什么是 Blazium Engine？", a: "Blazium Engine 是一款用于制作 2D 和 3D 游戏与应用的免费开源游戏引擎。它是社区驱动的 Godot 分支，增加了 Steam、Discord、多人联机、AI 智能体（MCP）、协同编辑和自动化测试等模块。" },
+      { q: "什么是 Blazium Engine？", a: "Blazium Engine 是一款用于制作 2D 和 3D 游戏与应用的免费开源游戏引擎。它基于 Godot 构建，由社区驱动，增加了 Steam、Discord、多人联机、AI 智能体（MCP）、协同编辑和自动化测试等模块。" },
       { q: "Blazium 免费吗？", a: "是的。Blazium 基于 MIT 许可免费开源。没有分成、费用或账号要求，你做的作品可以在任何地方销售。" },
       { q: "Blazium 和 Godot 有什么区别？", a: "Blazium 保留了 Godot 的编辑器、场景、GDScript 和 C#，并内置了 Godot 没有的模块：Steam、Discord、YouTube Playables、Twitch 和 OBS 集成，面向 AI 智能体的 MCP 服务器，多人编辑，Autowork 测试框架，CLI 和 Blazium Hub。" },
       { q: "我能在 Blazium 中打开 Godot 项目吗？", a: "通常可以。Blazium 跟随 Godot 4：0.6 系列基于 Godot 4.3，0.9 系列基于 Godot 4.8。用对应版本的 Blazium 打开项目，通常只需很少改动或无需改动。请先备份。" },
@@ -395,7 +395,7 @@ export const zhCn: PageCopy = {
     description: "如何在 Blazium Engine 中打开 Godot 3、Godot 4 或 Redot 项目：该选哪个 Blazium 版本、编辑器会转换什么、哪些内容保持不变，以及注意事项。免费，MIT 许可。",
     kicker: "从 Godot 或 Redot 过来",
     heading: "带上你的 Godot 项目，经验照样用得上。",
-    tagline: "Blazium 属于 Godot 家族，你的场景、脚本和习惯都能一起带过来。",
+    tagline: "Blazium 基于 Godot 构建，你的场景、脚本和习惯都能一起带过来。",
     intro: "Blazium 可以直接打开 Godot 和 Redot 项目。编辑器、节点、GDScript 和 C# 的用法都和你熟悉的一样。第一次打开时，Blazium 会询问是否把 project.godot 重命名为 project.blazium，并保留一份备份。你也可以保留 project.godot，什么都不改。",
     getHub: "获取 Blazium Hub",
     readSteps: "查看步骤",

@@ -5,8 +5,8 @@ type Messages = typeof en;
 export const ja = {
   meta: {
     title: "Blazium ゲームエンジン",
-    description: "Blazium Engine は、クロスプラットフォームの 2D / 3D ゲームとアプリケーションを作るための、無料でオープンソースの Godot フォークです。必要なツール、プラットフォーム連携、改良を備えています。",
-    keywords: "blazium, ブレージアム, Blazium Engine, ゲームエンジン, godot, godot フォーク, オープンソース, 無料, MIT, インディーゲーム, ゲーム開発, 2d, 3d, クロスプラットフォーム, マルチプレイヤー, steam, luau, blazium.app, 2d ゲームエンジン, 3d ゲームエンジン",
+    description: "Blazium Engine は、クロスプラットフォームの 2D / 3D ゲームとアプリケーションを作るための、Godot を土台に構築された無料でオープンソースのゲームエンジンです。必要なツール、プラットフォーム連携、改良を備えています。",
+    keywords: "blazium, ブレージアム, Blazium Engine, ゲームエンジン, godot, godot ベース, powered by godot, オープンソース, 無料, MIT, インディーゲーム, ゲーム開発, 2d, 3d, クロスプラットフォーム, マルチプレイヤー, steam, luau, blazium.app, 2d ゲームエンジン, 3d ゲームエンジン",
     author: "Blazium Games とコントリビューター",
   },
   nav: {
@@ -33,7 +33,7 @@ export const ja = {
   home: {
     kicker: "Blazium ゲームエンジン",
     heroTitle: "安定していて、機能が豊富で、コミュニティ主導。",
-    heroBody: "Blazium Engine は、クロスプラットフォームの 2D / 3D ゲームとアプリケーションを作るための、無料でオープンソースの Godot フォークです。必要なツール、プラットフォーム連携、改良を備えています。",
+    heroBody: "Blazium Engine は、クロスプラットフォームの 2D / 3D ゲームとアプリケーションを作るための、Godot を土台に構築された無料でオープンソースのゲームエンジンです。必要なツール、プラットフォーム連携、改良を備えています。",
     latestNews: "最新ニュース",
     viewAll: "すべて見る",
     featuresKicker: "Blazium Engine の機能",

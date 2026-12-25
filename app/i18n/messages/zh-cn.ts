@@ -5,8 +5,8 @@ type Messages = typeof en;
 export const zhCn = {
   meta: {
     title: "Blazium 游戏引擎",
-    description: "Blazium Engine 是 Godot 的免费开源分支，用于制作跨平台的 2D 与 3D 游戏和应用程序，并带有你需要的工具、平台集成与改进。",
-    keywords: "blazium, blazium engine, blazium games, 游戏引擎, godot, godot 分支, 开源游戏引擎, 免费游戏引擎, MIT 许可, 独立游戏, 游戏开发, 2d, 3d, xr, 跨平台, 多人游戏, 游戏服务, 网络, steam, luau, 社区驱动, 免费开源, 游戏开发工具, 独立工作室, blazium.app, godot 替代, 开源游戏开发, 2d 游戏引擎, 3d 游戏引擎",
+    description: "Blazium Engine 是基于 Godot 构建的免费开源游戏引擎，用于制作跨平台的 2D 与 3D 游戏和应用程序，并带有你需要的工具、平台集成与改进。",
+    keywords: "blazium, blazium engine, blazium games, 游戏引擎, godot, 基于 godot 构建, powered by godot, 开源游戏引擎, 免费游戏引擎, MIT 许可, 独立游戏, 游戏开发, 2d, 3d, xr, 跨平台, 多人游戏, 游戏服务, 网络, steam, luau, 社区驱动, 免费开源, 游戏开发工具, 独立工作室, blazium.app, godot 替代, 开源游戏开发, 2d 游戏引擎, 3d 游戏引擎",
     author: "Blazium Games 与贡献者",
   },
   nav: {
@@ -33,7 +33,7 @@ export const zhCn = {
   home: {
     kicker: "Blazium 游戏引擎",
     heroTitle: "稳定、功能丰富，由社区驱动。",
-    heroBody: "Blazium Engine 是 Godot 的免费开源分支，用于制作跨平台的 2D 与 3D 游戏和应用程序，并带有你需要的工具、平台集成与改进。",
+    heroBody: "Blazium Engine 是基于 Godot 构建的免费开源游戏引擎，用于制作跨平台的 2D 与 3D 游戏和应用程序，并带有你需要的工具、平台集成与改进。",
     latestNews: "最新新闻",
     viewAll: "查看全部",
     featuresKicker: "Blazium Engine 的功能",

@@ -5,8 +5,8 @@ type Messages = typeof en;
 export const vi = {
   meta: {
     title: "Công cụ làm game Blazium",
-    description: "Blazium Engine là một nhánh miễn phí, mã nguồn mở của Godot, dùng để xây dựng trò chơi và ứng dụng 2D và 3D đa nền tảng, với những công cụ, tích hợp nền tảng và cải tiến mà bạn cần.",
-    keywords: "blazium, blazium engine, blazium games, godot, nhánh godot, công cụ làm game, mã nguồn mở, miễn phí, giấy phép MIT, phát triển game, indie, game độc lập, 2d, 3d, xr, đa nền tảng, nhiều người chơi, dịch vụ game, kết nối mạng, steam, luau, do cộng đồng dẫn dắt, công cụ phát triển game, studio độc lập, blazium.app, thay thế godot, công cụ game 2d, công cụ game 3d",
+    description: "Blazium Engine là công cụ làm game miễn phí, mã nguồn mở, được xây dựng trên Godot, dùng để tạo trò chơi và ứng dụng 2D và 3D đa nền tảng, với những công cụ, tích hợp nền tảng và cải tiến mà bạn cần.",
+    keywords: "blazium, blazium engine, blazium games, godot, xây dựng trên godot, powered by godot, công cụ làm game, mã nguồn mở, miễn phí, giấy phép MIT, phát triển game, indie, game độc lập, 2d, 3d, xr, đa nền tảng, nhiều người chơi, dịch vụ game, kết nối mạng, steam, luau, do cộng đồng dẫn dắt, công cụ phát triển game, studio độc lập, blazium.app, thay thế godot, công cụ game 2d, công cụ game 3d",
     author: "Blazium Games và những người đóng góp",
   },
   nav: {
@@ -33,7 +33,7 @@ export const vi = {
   home: {
     kicker: "Công cụ làm game Blazium",
     heroTitle: "Ổn định, giàu tính năng và do cộng đồng dẫn dắt.",
-    heroBody: "Blazium Engine là một nhánh miễn phí, mã nguồn mở của Godot, dùng để xây dựng trò chơi và ứng dụng 2D và 3D đa nền tảng, với những công cụ, tích hợp nền tảng và cải tiến mà bạn cần.",
+    heroBody: "Blazium Engine là công cụ làm game miễn phí, mã nguồn mở, được xây dựng trên Godot, dùng để tạo trò chơi và ứng dụng 2D và 3D đa nền tảng, với những công cụ, tích hợp nền tảng và cải tiến mà bạn cần.",
     latestNews: "Tin mới nhất",
     viewAll: "Xem tất cả",
     featuresKicker: "Tính năng của Blazium Engine",
