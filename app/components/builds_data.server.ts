@@ -7,22 +7,38 @@ import type {
   VersionData,
 } from "~/types";
 
-const maxAge = 1000 * 60 * 60 * 6; // 6 Hours
+const maxAge = 1000 * 60 * 10; // 10 minutes, so that a new release shows up soon
+const retryAfter = 1000 * 60; // after a failed update, keep the old list and try again
 
-var buildsData: BuildsData | null = null;
+let buildsData: BuildsData | null = null;
+let nextLoad = 0;
+let loading: Promise<BuildsData> | null = null;
 
-export async function getBuildsData() {
-  if (buildsData !== null && (Date.now() - buildsData.timestamp) <= maxAge) {
+export async function getBuildsData(): Promise<BuildsData> {
+  if (buildsData !== null && Date.now() < nextLoad) {
     return buildsData;
   }
 
-  buildsData = {
-    timestamp: 0,
-    release: await getBuildTypeData("release") ?? [],
-    nightly: await getBuildTypeData("nightly") ?? [],
-  }
+  loading ??= loadBuildsData().finally(() => {
+    loading = null;
+  });
 
-  buildsData.timestamp = Date.now();
+  // Visitors get the list we have while the new one loads.
+  return buildsData ?? loading;
+}
+
+async function loadBuildsData(): Promise<BuildsData> {
+  const [release, nightly] = await Promise.all([
+    getBuildTypeData("release").catch(() => null),
+    getBuildTypeData("nightly").catch(() => null),
+  ]);
+
+  buildsData = {
+    timestamp: Date.now(),
+    release: release ?? buildsData?.release ?? [],
+    nightly: nightly ?? buildsData?.nightly ?? [],
+  };
+  nextLoad = Date.now() + (release && nightly ? maxAge : retryAfter);
 
   return buildsData;
 }
