@@ -5,8 +5,8 @@ type Messages = typeof en;
 export const de = {
   meta: {
     title: "Blazium-Spiel-Engine",
-    description: "Blazium Engine ist ein kostenloser Open-Source-Fork von Godot. Damit baust du plattformübergreifende 2D- und 3D-Spiele und Anwendungen, mit den Werkzeugen, Plattform-Integrationen und Verbesserungen, die du brauchst.",
-    keywords: "blazium, blazium engine, blazium games, godot, godot-fork, spiel-engine, open-source-spiel-engine, oss, kostenlose spiel-engine, mit-lizenz, gamedev, indie, indie-spielentwicklung, 2d, 3d, xr, plattformübergreifend, multiplayer, spieldienste, netzwerk, steam, luau, community, frei und quelloffen, spieleentwicklung, werkzeuge, indie-studio, blazium.app, godot-alternative, 2d-spiel-engine, 3d-spiel-engine",
+    description: "Blazium Engine ist eine kostenlose Open-Source-Spiele-Engine, die auf Godot aufbaut. Damit baust du plattformübergreifende 2D- und 3D-Spiele und Anwendungen, mit den Werkzeugen, Plattform-Integrationen und Verbesserungen, die du brauchst.",
+    keywords: "blazium, blazium engine, blazium games, godot, auf godot aufgebaut, powered by godot, spiel-engine, open-source-spiel-engine, oss, kostenlose spiel-engine, mit-lizenz, gamedev, indie, indie-spielentwicklung, 2d, 3d, xr, plattformübergreifend, multiplayer, spieldienste, netzwerk, steam, luau, community, frei und quelloffen, spieleentwicklung, werkzeuge, indie-studio, blazium.app, godot-alternative, 2d-spiel-engine, 3d-spiel-engine",
     author: "Blazium Games und Mitwirkende",
   },
   nav: {
@@ -33,7 +33,7 @@ export const de = {
   home: {
     kicker: "Blazium-Spiel-Engine",
     heroTitle: "Stabil, funktionsreich und von der Community getragen.",
-    heroBody: "Blazium Engine ist ein kostenloser Open-Source-Fork von Godot. Damit baust du plattformübergreifende 2D- und 3D-Spiele und Anwendungen, mit den Werkzeugen, Plattform-Integrationen und Verbesserungen, die du brauchst.",
+    heroBody: "Blazium Engine ist eine kostenlose Open-Source-Spiele-Engine, die auf Godot aufbaut. Damit baust du plattformübergreifende 2D- und 3D-Spiele und Anwendungen, mit den Werkzeugen, Plattform-Integrationen und Verbesserungen, die du brauchst.",
     latestNews: "Aktuelle Neuigkeiten",
     viewAll: "Alle anzeigen",
     featuresKicker: "Funktionen von Blazium Engine",

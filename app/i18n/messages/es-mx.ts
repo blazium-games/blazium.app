@@ -5,8 +5,8 @@ type Messages = typeof en;
 export const esMx = {
   meta: {
     title: "Motor de juegos Blazium",
-    description: "Blazium Engine es un fork gratuito y de código abierto de Godot para crear juegos y aplicaciones 2D y 3D multiplataforma, con las herramientas, las integraciones con plataformas y las mejoras que necesitas.",
-    keywords: "blazium, blazium engine, blazium games, godot, fork de godot, motor de juegos, motor de juegos de código abierto, código abierto, motor de juegos gratuito, licencia mit, desarrollo de juegos, indie, desarrollo de juegos indie, 2d, 3d, xr, multiplataforma, multijugador, servicios de juegos, redes, steam, luau, impulsado por la comunidad, gratuito y de código abierto, herramientas de desarrollo de juegos, estudio indie, blazium.app, alternativa a godot, desarrollo de juegos de código abierto, motor de juegos 2d, motor de juegos 3d",
+    description: "Blazium Engine es un motor de juegos gratuito y de código abierto, creado sobre Godot, para crear juegos y aplicaciones 2D y 3D multiplataforma, con las herramientas, las integraciones con plataformas y las mejoras que necesitas.",
+    keywords: "blazium, blazium engine, blazium games, godot, creado sobre godot, powered by godot, motor de juegos, motor de juegos de código abierto, código abierto, motor de juegos gratuito, licencia mit, desarrollo de juegos, indie, desarrollo de juegos indie, 2d, 3d, xr, multiplataforma, multijugador, servicios de juegos, redes, steam, luau, impulsado por la comunidad, gratuito y de código abierto, herramientas de desarrollo de juegos, estudio indie, blazium.app, alternativa a godot, desarrollo de juegos de código abierto, motor de juegos 2d, motor de juegos 3d",
     author: "Blazium Games y colaboradores",
   },
   nav: {
@@ -33,7 +33,7 @@ export const esMx = {
   home: {
     kicker: "Motor de juegos Blazium",
     heroTitle: "Estable, con muchas funciones e impulsado por la comunidad.",
-    heroBody: "Blazium Engine es un fork gratuito y de código abierto de Godot para crear juegos y aplicaciones 2D y 3D multiplataforma, con las herramientas, las integraciones con plataformas y las mejoras que necesitas.",
+    heroBody: "Blazium Engine es un motor de juegos gratuito y de código abierto, creado sobre Godot, para crear juegos y aplicaciones 2D y 3D multiplataforma, con las herramientas, las integraciones con plataformas y las mejoras que necesitas.",
     latestNews: "Últimas noticias",
     viewAll: "Ver todo",
     featuresKicker: "Funciones de Blazium Engine",

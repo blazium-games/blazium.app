@@ -4,7 +4,7 @@ export const de: PageCopy = {
   seo: {
     siteName: "Blazium Engine",
     homeTitle: "Blazium Engine: kostenlose Open-Source-Engine für 2D- und 3D-Spiele",
-    homeDescription: "Blazium ist eine kostenlose Open-Source-Spiele-Engine auf Basis von Godot. Erstelle 2D- und 3D-Spiele und Apps mit eingebauter Unterstützung für Steam, Discord, Multiplayer, KI-Agenten und Tests. MIT-Lizenz, keine Lizenzgebühren.",
+    homeDescription: "Blazium ist eine kostenlose Open-Source-Spiele-Engine, die auf Godot aufbaut. Erstelle 2D- und 3D-Spiele und Apps mit eingebauter Unterstützung für Steam, Discord, Multiplayer, KI-Agenten und Tests. MIT-Lizenz, keine Lizenzgebühren.",
     imageAlt: "Blazium Engine: eine kostenlose Open-Source-Spiele-Engine",
     home: "Startseite",
     featuresDescription: "Alle Funktionen der Blazium Engine an einem Ort: der Editor, GDScript, C# und Luau, Physik, Exportziele, Netzwerk, Streaming-Tools sowie Integrationen für Steam, Discord und Microsoft GDK.",
@@ -28,7 +28,7 @@ export const de: PageCopy = {
   },
   home: {
     heroTitle: "Eine kostenlose Spiele-Engine, bei der die Extras schon drin sind.",
-    heroBody: "Blazium ist eine Open-Source-Engine auf Basis von Godot, dein Godot-Wissen und alle Tutorials gelten also weiter. Dazu kommen Steam- und Discord-Unterstützung, Multiplayer, ein Server für KI-Agenten, gemeinsames Bearbeiten und automatische Tests. MIT-Lizenz: keine Lizenzgebühren, keine Kosten, kein Konto.",
+    heroBody: "Blazium ist eine Open-Source-Engine, die auf Godot aufbaut, dein Godot-Wissen und alle Tutorials gelten also weiter. Dazu kommen Steam- und Discord-Unterstützung, Multiplayer, ein Server für KI-Agenten, gemeinsames Bearbeiten und automatische Tests. MIT-Lizenz: keine Lizenzgebühren, keine Kosten, kein Konto.",
     getHub: "Blazium Hub holen",
     whyKicker: "Warum Blazium",
     whyTitle: "Alles, was Godot kann, plus das, was du sonst selbst bauen müsstest",
@@ -55,7 +55,7 @@ export const de: PageCopy = {
     getEditor: "Eigenständigen Editor holen",
     faqTitle: "Häufige Fragen",
     faq: [
-      { q: "Was ist die Blazium Engine?", a: "Die Blazium Engine ist eine kostenlose Open-Source-Spiele-Engine für 2D- und 3D-Spiele und Apps. Sie ist ein von der Community getragener Fork von Godot und ergänzt Module für Steam, Discord, Multiplayer, KI-Agenten (MCP), gemeinsames Bearbeiten und automatische Tests." },
+      { q: "Was ist die Blazium Engine?", a: "Die Blazium Engine ist eine kostenlose Open-Source-Spiele-Engine für 2D- und 3D-Spiele und Apps. Sie baut auf Godot auf, wird von der Community getragen und ergänzt Module für Steam, Discord, Multiplayer, KI-Agenten (MCP), gemeinsames Bearbeiten und automatische Tests." },
       { q: "Ist Blazium kostenlos?", a: "Ja. Blazium ist kostenlos und Open Source unter der MIT-Lizenz. Es gibt keine Lizenzgebühren, Kosten oder Konten, und du darfst deine Werke überall verkaufen." },
       { q: "Was unterscheidet Blazium von Godot?", a: "Blazium behält Godots Editor, Szenen, GDScript und C# und bringt eingebaute Module mit, die Godot nicht hat: Integrationen für Steam, Discord, YouTube Playables, Twitch und OBS, einen MCP-Server für KI-Agenten, Mehrbenutzer-Bearbeitung, das Autowork-Testframework, eine CLI und Blazium Hub." },
       { q: "Kann ich mein Godot-Projekt in Blazium öffnen?", a: "In der Regel ja. Blazium folgt Godot 4: Die 0.6-Reihe basiert auf Godot 4.3, die 0.9-Reihe auf Godot 4.8. Öffne dein Projekt in der passenden Blazium-Version, dann sollte es mit wenigen oder gar keinen Änderungen laufen. Mach vorher ein Backup." },
@@ -395,7 +395,7 @@ export const de: PageCopy = {
     description: "So öffnest du ein Godot-3-, Godot-4- oder Redot-Projekt in der Blazium Engine: welche Blazium-Version passt, was der Editor umwandelt, was unverändert bleibt und worauf du achten musst. Kostenlos und MIT-lizenziert.",
     kicker: "Du kommst von Godot oder Redot",
     heading: "Bring dein Godot-Projekt mit. Dein Wissen bleibt.",
-    tagline: "Blazium gehört zur Godot-Familie, also kommen deine Szenen, Skripte und Gewohnheiten mit.",
+    tagline: "Blazium baut auf Godot auf, also kommen deine Szenen, Skripte und Gewohnheiten mit.",
     intro: "Blazium öffnet Godot- und Redot-Projekte direkt. Editor, Nodes, GDScript und C# funktionieren so, wie du es kennst. Beim ersten Öffnen bietet Blazium an, project.godot in project.blazium umzubenennen, und legt eine Sicherung an. Du kannst project.godot auch behalten und nichts ändern.",
     getHub: "Blazium Hub holen",
     readSteps: "Zu den Schritten",

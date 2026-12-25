@@ -19,7 +19,7 @@ const base_content =
 ## Key facts
 
 - Name: Blazium Engine (also "Blazium"). Made by Blazium Games and contributors.
-- What it is: a free, open-source 2D and 3D game engine, forked from Godot. The 0.6 line is based on Godot 4.3; the 0.9 line is based on Godot 4.8.
+- What it is: a free, open-source 2D and 3D game engine, built on and powered by Godot. The 0.6 line is built on Godot 4.3; the 0.9 line is built on Godot 4.8.
 - License: MIT. No royalties, fees or accounts.
 - Editor platforms: Windows (64-bit, 32-bit, ARM64), Linux (64-bit, 32-bit), Android, Meta Quest, PICO and web. C# (.NET) editors for Windows and Linux.
 - Scripting: GDScript, C#, and experimental Luau.
@@ -60,7 +60,7 @@ This site is documentation/marketing, not an API service. There are no API keys 
 
 ## Blazium and Blazium Games
 
-Blazium (blazium.app) is a free, open-source game engine based on Godot. Blazium Games (https://blazium.games) is a separate indie game store and hosted backend for games made with Godot, Unity, Unreal, or Blazium. You do not need the engine to publish on Blazium Games. Pricing: Free to start; Grow is $29 and Scale is $99 per game per month.
+Blazium (blazium.app) is a free, open-source game engine built on Godot. Blazium Games (https://blazium.games) is a separate indie game store and hosted backend for games made with Godot, Unity, Unreal, or Blazium. You do not need the engine to publish on Blazium Games. Pricing: Free to start; Grow is $29 and Scale is $99 per game per month.
 
 - [Blazium Games](https://blazium.games): Indie game store and hosted backend.
 - [Blazium Games platform overview](${HOST}/platform): What Blazium Games does for players and developers: store, launcher, release channels, payments and payouts, plans (Free, Grow $29, Scale $99 per game per month; $0.25 + 8% per sale), multiplayer lobbies, Scripted API, achievements, crash reports, distribution to other stores, SDKs and MCP servers.

@@ -3,7 +3,7 @@
   "host": {
     "displayName": "Blazium Engine",
     "identifier": "blazium.app",
-    "description": "Blazium Engine is a free, open-source fork of Godot for building cross-platform 2D and 3D games and applications, with the tools, platform integrations, and improvements you need.",
+    "description": "Blazium Engine is a free, open-source game engine built on Godot for making cross-platform 2D and 3D games and applications, with the tools, platform integrations, and improvements you need.",
     "url": "https://blazium.app",
     "documentationUrl": "https://docs.blazium.app"
   },

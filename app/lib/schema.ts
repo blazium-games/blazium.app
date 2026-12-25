@@ -24,7 +24,7 @@ export function organizationNode(): JsonLd {
     alternateName: "Blazium",
     url: SITE_URL,
     logo: { "@type": "ImageObject", url: LOGO_URL, width: 1024, height: 1024 },
-    description: "Blazium Games builds Blazium Engine, a free and open-source game engine based on Godot, together with its community.",
+    description: "Blazium Games builds Blazium Engine, a free and open-source game engine built on Godot, together with its community.",
     email: "business@divine.games",
     sameAs: [
       LINKS.github,

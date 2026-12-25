@@ -37,7 +37,7 @@ type TagsData = {
 
 export const defaults = {
   title: "Blazium Engine",
-  description: "Blazium Engine is a free, open-source game engine based on Godot for making 2D and 3D games and apps, with Steam, Discord, multiplayer, AI-agent and testing tools built in. MIT licensed, no royalties.",
+  description: "Blazium Engine is a free, open-source game engine built on Godot for making 2D and 3D games and apps, with Steam, Discord, multiplayer, AI-agent and testing tools built in. MIT licensed, no royalties.",
   image: "/images/social.png",
   imageWidth: 1280,
   imageHeight: 640,
