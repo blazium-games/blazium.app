@@ -186,6 +186,14 @@
     border-radius: var(--card-border-radius);
   }
 
+  >div>* + :is(h2, p) {
+    margin-top: var(--spacing-m);
+  }
+
+  p a {
+    text-decoration: underline;
+  }
+
   ul,
   ol {
     margin-top: var(--spacing-m);

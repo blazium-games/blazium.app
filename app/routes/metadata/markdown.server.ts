@@ -1,6 +1,7 @@
 import { markdown as data_md } from "../data";
 import { markdown as news_md } from "../news";
 import { markdown as features_md } from "../features";
+import { markdown as game_health_md } from "../game-health";
 import { markdown as platform_md } from "../platform";
 import { markdown as ai_agents_md } from "../ai-agents";
 import { markdown as connectors_md } from "../connectors";
@@ -25,6 +26,7 @@ export const pages = {
   "news.md": news_md,
   "data.md": data_md,
   "features.md": features_md,
+  "game-health.md": game_health_md,
   "platform.md": platform_md,
   "ai-agents.md": ai_agents_md,
   "connectors.md": connectors_md,

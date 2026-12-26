@@ -463,7 +463,7 @@ export const featuresList = {
     img: "/images/features/modules/crash-reporter.webp",
     title: "Crash Reporting",
     video: testRun("crash-reporter"),
-    description: "Native crash dumps work on Windows and Linux. The standard export templates don't include the module yet, so build one with crash_reporter=yes.",
+    description: "Native crash dumps work on Windows and Linux. The official export templates include the module since 0.9.99. It stays off until you turn it on.",
     links: [
       linkTo("gh", "Crash Reporter module tests", "crash_reporter_module_tests"),
     ],
@@ -471,7 +471,7 @@ export const featuresList = {
     img: "/images/features/modules/analytics.webp",
     title: "General Analytics",
     video: testRun("analytics"),
-    description: "A template built with analytics=yes can queue events locally. Obtain consent, call Analytics.flush() from your script and check that the server accepts the events.",
+    description: "The official export templates from 0.9.99 can queue events locally. Obtain consent, call Analytics.flush() from your script and check that the server accepts the events.",
     links: [
       linkTo("gh", "Analytics module tests", "analytics_module_tests"),
     ],

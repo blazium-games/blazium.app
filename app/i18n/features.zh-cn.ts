@@ -157,11 +157,11 @@ export const features = {
   },
   "Crash Reporting": {
     title: "崩溃报告",
-    description: "原生崩溃转储支持 Windows 和 Linux。标准导出模板尚未包含该模块，请使用 crash_reporter=yes 自行编译。",
+    description: "原生崩溃转储支持 Windows 和 Linux。官方导出模板从 0.9.99 起包含该模块。在你开启之前保持关闭。",
   },
   "General Analytics": {
     title: "通用数据分析",
-    description: "使用 analytics=yes 编译的模板可将事件保存在本地。征得同意后，在脚本中调用 Analytics.flush() 并确认服务器已接受事件。",
+    description: "0.9.99 及更高版本的官方导出模板可将事件保存在本地。征得同意后，在脚本中调用 Analytics.flush() 并确认服务器已接受事件。",
   },
   "POGR Integration": {
     title: "POGR 集成",

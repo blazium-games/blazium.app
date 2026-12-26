@@ -157,11 +157,11 @@ export const features = {
   },
   "Crash Reporting": {
     title: "크래시 리포트",
-    description: "네이티브 크래시 덤프는 Windows와 Linux에서 작동합니다. 표준 내보내기 템플릿에는 아직 모듈이 없으므로 crash_reporter=yes로 빌드하세요.",
+    description: "네이티브 크래시 덤프는 Windows와 Linux에서 작동합니다. 공식 내보내기 템플릿에는 0.9.99부터 모듈이 들어 있습니다. 직접 켜기 전에는 꺼져 있습니다.",
   },
   "General Analytics": {
     title: "범용 분석",
-    description: "analytics=yes로 빌드한 템플릿은 이벤트를 로컬에 저장할 수 있습니다. 동의를 받은 후 스크립트에서 Analytics.flush()를 호출하고 서버가 이벤트를 수락했는지 확인하세요.",
+    description: "0.9.99 이상의 공식 내보내기 템플릿은 이벤트를 로컬에 저장할 수 있습니다. 동의를 받은 후 스크립트에서 Analytics.flush()를 호출하고 서버가 이벤트를 수락했는지 확인하세요.",
   },
   "POGR Integration": {
     title: "POGR 연동",

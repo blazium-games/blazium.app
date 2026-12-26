@@ -225,8 +225,8 @@ export const ko: PageCopy = {
     sentAlt: "보낸 뒤의 충돌 보고 도구: 보고서 ID가 표시되고 보고서는 목록에서 사라졌습니다",
     setupTitle: "게임에 추가하기",
     setup: [
-      "네이티브 크래시 덤프는 Windows와 Linux에서 작동합니다. Blazium 표준 내보내기 템플릿에는 아직 충돌 보고 도구가 없습니다. crash_reporter=yes로 템플릿을 빌드하고 내보내기 프리셋에서 사용자 지정 템플릿으로 선택하세요.",
-      "플랫폼에 맞는 충돌 보고 도구를 내려받아 게임 실행 파일 옆에 둡니다.",
+      "Blazium 0.9.99 이상의 공식 Windows 또는 Linux 내보내기 템플릿으로 내보내세요. 충돌 보고 도구가 들어 있으며, 직접 켜기 전에는 꺼져 있습니다. 직접 빌드한 템플릿에는 crash_reporter=yes가 필요합니다.",
+      "내보낼 때 에디터가 충돌 보고 도구를 게임 옆에 넣습니다. 이 페이지에서 내려받아 직접 넣을 수도 있습니다.",
       "application/crash_reporter/에서 enabled=true, upload_mode=Sidecar, require_user_consent=true, endpoint=https://api.blazium.online/api/v1/public/crashes 로 설정하세요.",
       "Blazium Games에서 게임의 Edit → Builds 페이지에 있는 app_id와 build_id를 복사하세요. 둘 다 비밀 정보가 아니며 서버도 필요 없습니다. 시스템, 아키텍처, 채널마다 별개의 빌드입니다.",
       "별도의 테스트 빌드를 만들어 크래시를 일으키세요. 충돌 보고 도구가 바로 열리거나 다음에 게임을 시작할 때 열립니다. 보고서를 검토해 보낸 뒤 Blazium Games 대시보드의 Crash reports에서 ID를 찾으세요.",
@@ -234,7 +234,7 @@ export const ko: PageCopy = {
     serverNote: "직접 운영하는 게임 서버가 있다면 Send reports를 켠 서버 키로 크래시, 실행 이벤트, 버그 신고를 보낼 수 있습니다. 키는 서버에만 보관하고 게임에는 절대 넣지 마세요.",
     coverageTitle: "플랫폼별 지원 범위",
     coverage: [
-      { name: "Blazium Engine의 네이티브 크래시 덤프", where: "Windows와 Linux, crash_reporter=yes로 빌드한 템플릿 필요" },
+      { name: "Blazium Engine의 네이티브 크래시 덤프", where: "Windows와 Linux, 0.9.99 이상의 공식 내보내기 템플릿" },
       { name: "직접 작성한 코드에서 보내는 충돌 보고서", where: "HTTPS 요청을 보낼 수 있는 모든 플랫폼" },
       { name: "실행 이벤트", where: "HTTPS 요청을 보낼 수 있는 모든 플랫폼" },
       { name: "버그 신고", where: "브라우저 플레이어의 기본 양식 또는 HTTPS로 보내는 자체 양식. 먼저 게임의 버그 신고 기능을 켜세요." },
@@ -295,7 +295,7 @@ export const ko: PageCopy = {
     plans: [
       { feature: "가격", free: "$0", grow: "게임당 월 $29", scale: "게임당 월 $99" },
       { feature: "스토어 페이지, 판매, 릴리스 채널, 웹 플레이어, 런처, Discord Activities", free: "예", grow: "예", scale: "예" },
-      { feature: "충돌, 버그, 분석 기록", free: "45일", grow: "360일", scale: "5년" },
+      { feature: "충돌, 버그, 분석, 성능 기록", free: "45일", grow: "1년", scale: "5년" },
       { feature: "게임당 열린 로비 수 / 로비당 플레이어 수", free: "32 / 4", grow: "128 / 16", scale: "1,024 / 32" },
       { feature: "STUN/TURN 릴레이", free: "아니요", grow: "예", scale: "예" },
       { feature: "다른 스토어(Steam, Epic, Google Play, iOS 등)", free: "아니요", grow: "예", scale: "예" },

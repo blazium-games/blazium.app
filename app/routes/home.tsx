@@ -15,6 +15,7 @@ import { IoLogoDiscord } from "react-icons/io5";
 import { FaSquareGithub } from "react-icons/fa6";
 import { isbot } from "isbot";
 import { DEFAULT_LOCALE, preferredLocale } from "~/i18n/locale";
+import { gameHealth } from "~/i18n/gameHealth";
 import { useI18n } from "~/i18n/use-i18n";
 
 export const middleware: Route.MiddlewareFunction[] = [
@@ -79,7 +80,7 @@ ${h.faq.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 }
 
 export default ({ loaderData }: Route.ComponentProps) => {
-  const { m, p, lp } = useI18n();
+  const { m, p, lp, locale } = useI18n();
   const h = p.home;
   const origin = (useRouteLoaderData("root") as { origin?: string } | undefined)?.origin ?? "https://blazium.app";
   return <>
@@ -216,6 +217,9 @@ export default ({ loaderData }: Route.ComponentProps) => {
         </p>
         <p>
           <Link to={lp("/ai-agents")}>{p.aiAgents.homeLink}</Link>
+        </p>
+        <p>
+          <Link to={lp("/game-health")}>{gameHealth[locale].nav}</Link>
         </p>
         <ul>
           <li>

@@ -6,6 +6,7 @@ import { FaGithub } from "react-icons/fa";
 import { IoBookOutline, IoPlayCircle } from "react-icons/io5";
 import { MetaTags, absoluteUrl } from "comps/metatags";
 import { publicAsset } from "~/lib/publicAsset";
+import { gameHealth } from "~/i18n/gameHealth";
 import { useI18n } from "~/i18n/use-i18n";
 import { en as copy } from "~/i18n/pages/en";
 import { faqNode, type JsonLd } from "~/lib/schema";
@@ -75,7 +76,7 @@ ${t.faq.map(f => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 }
 
 export default ({ }: Route.ComponentProps) => {
-  const { m, p, lp } = useI18n();
+  const { m, p, lp, locale } = useI18n();
   const t = p.platform;
   const origin = (useRouteLoaderData("root") as { origin?: string } | undefined)?.origin ?? "https://blazium.app";
   const url = `${origin}${lp("/platform")}`;
@@ -182,7 +183,7 @@ export default ({ }: Route.ComponentProps) => {
         <h2 id="developers">{t.devTitle}</h2>
         <p>{t.devIntro}</p>
         <ul className={own["cards"]}>
-          {t.dev.map(x => <li key={x.id} id={x.id}><h3>{x.title}</h3><p>{x.body}</p></li>)}
+          {t.dev.map(x => <li key={x.id} id={x.id}><h3>{x.title}</h3><p>{x.body}</p>{x.id === "quality" && <p><Link to={lp("/game-health")}>{gameHealth[locale].nav}</Link></p>}</li>)}
         </ul>
       </section>
 

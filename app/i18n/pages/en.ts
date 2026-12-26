@@ -225,8 +225,8 @@ export const en = {
     sentAlt: "The crash reporter after sending: the report id is shown and the report has left the list",
     setupTitle: "Add it to your game",
     setup: [
-      "Native crash dumps work on Windows and Linux. The standard Blazium export templates don't include the crash reporter yet, so build a template with crash_reporter=yes and choose it as the custom template in your export preset.",
-      "Download the crash reporter for your platform and place it next to your game's executable.",
+      "Export with the official Windows or Linux export templates of Blazium 0.9.99 or newer. They contain the crash reporter, which stays off until you turn it on. A template you build yourself needs crash_reporter=yes.",
+      "When you export, the editor puts the crash reporter next to your game. You can also download it on this page and place it there yourself.",
       "Under application/crash_reporter/ set enabled=true, upload_mode=Sidecar, require_user_consent=true and endpoint=https://api.blazium.online/api/v1/public/crashes.",
       "Copy app_id and build_id from your game's Edit → Builds page on Blazium Games. Neither is a secret, and you don't need a server. Every system, architecture and channel is its own build.",
       "Make a separate test build and crash it. The crash reporter opens right away or the next time the game starts. Review the report, send it, and find its ID under Crash reports on your Blazium Games dashboard.",
@@ -234,7 +234,7 @@ export const en = {
     serverNote: "If you run your own game server, it can send crashes, launch events and bug reports with a server key that has Send reports turned on. Keep the key on the server and never put it in the game.",
     coverageTitle: "What works on which platform",
     coverage: [
-      { name: "Native crash dumps from Blazium Engine", where: "Windows and Linux, with a template built with crash_reporter=yes" },
+      { name: "Native crash dumps from Blazium Engine", where: "Windows and Linux, with the official export templates from 0.9.99" },
       { name: "Crash reports from your own code", where: "Every platform that can send HTTPS requests" },
       { name: "Launch events", where: "Every platform that can send HTTPS requests" },
       { name: "Bug reports", where: "A ready-made form in the browser player, or your own form over HTTPS. Turn on the bug reporter for the game first." },
@@ -295,7 +295,7 @@ export const en = {
     plans: [
       { feature: "Price", free: "$0", grow: "$29 per game per month", scale: "$99 per game per month" },
       { feature: "Store page, selling, release channels, web player, launcher, Discord Activities", free: "Yes", grow: "Yes", scale: "Yes" },
-      { feature: "Crash, bug and analytics history", free: "45 days", grow: "360 days", scale: "5 years" },
+      { feature: "Crash, bug, analytics and performance history", free: "45 days", grow: "1 year", scale: "5 years" },
       { feature: "Open lobbies per game / players per lobby", free: "32 / 4", grow: "128 / 16", scale: "1,024 / 32" },
       { feature: "STUN/TURN relay", free: "No", grow: "Yes", scale: "Yes" },
       { feature: "Other stores (Steam, Epic, Google Play, iOS and more)", free: "No", grow: "Yes", scale: "Yes" },

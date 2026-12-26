@@ -9,6 +9,7 @@ export const markdownPaths = [
   "news.md",
   "data.md",
   "features.md",
+  "game-health.md",
   "platform.md",
   "ai-agents.md",
   "connectors.md",

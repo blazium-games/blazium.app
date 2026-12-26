@@ -225,8 +225,8 @@ export const ptBr: PageCopy = {
     sentAlt: "O relator de falhas depois do envio: o ID do relatório aparece e ele saiu da lista",
     setupTitle: "Adicione ao seu jogo",
     setup: [
-      "Os despejos de memória funcionam no Windows e no Linux. Os modelos de exportação padrão do Blazium ainda não incluem o relator de falhas: compile um modelo com crash_reporter=yes e escolha-o como modelo personalizado no seu preset de exportação.",
-      "Baixe o relator de falhas para sua plataforma e coloque ao lado do executável do jogo.",
+      "Exporte com os modelos oficiais de Windows ou Linux do Blazium 0.9.99 ou mais recente. Eles incluem o relator de falhas, que fica desligado até você ativar. Um modelo compilado por você precisa de crash_reporter=yes.",
+      "Ao exportar, o editor coloca o relator de falhas ao lado do seu jogo. Você também pode baixá-lo nesta página e colocá-lo lá.",
       "Em application/crash_reporter/, defina enabled=true, upload_mode=Sidecar, require_user_consent=true e endpoint=https://api.blazium.online/api/v1/public/crashes.",
       "Copie app_id e build_id da página Edit → Builds do seu jogo no Blazium Games. Nenhum deles é secreto, e você não precisa de servidor. Cada sistema, arquitetura e canal é um build próprio.",
       "Crie um build de teste separado e provoque uma falha. O relator abre na hora ou na próxima vez que o jogo iniciar. Revise o relatório, envie e procure o ID em Crash reports, no seu painel do Blazium Games.",
@@ -234,7 +234,7 @@ export const ptBr: PageCopy = {
     serverNote: "Se você tem seu próprio servidor de jogo, ele pode enviar falhas, eventos de abertura e relatos de bugs com uma chave de servidor que tenha Send reports ativado. Guarde a chave no servidor e nunca a coloque no jogo.",
     coverageTitle: "O que funciona em cada plataforma",
     coverage: [
-      { name: "Despejos de memória do Blazium Engine", where: "Windows e Linux, com um modelo compilado com crash_reporter=yes" },
+      { name: "Despejos de memória do Blazium Engine", where: "Windows e Linux, com os modelos de exportação oficiais a partir da 0.9.99" },
       { name: "Relatórios de falhas do seu próprio código", where: "Qualquer plataforma que possa enviar requisições HTTPS" },
       { name: "Eventos de abertura", where: "Qualquer plataforma que possa enviar requisições HTTPS" },
       { name: "Relatos de bugs", where: "Um formulário pronto no player do navegador ou seu próprio formulário por HTTPS. Ative antes o relator de bugs do jogo." },
@@ -295,7 +295,7 @@ export const ptBr: PageCopy = {
     plans: [
       { feature: "Preço", free: "$0", grow: "$29 por jogo por mês", scale: "$99 por jogo por mês" },
       { feature: "Página na loja, vendas, canais de versão, player web, launcher, Discord Activities", free: "Sim", grow: "Sim", scale: "Sim" },
-      { feature: "Histórico de falhas, bugs e análises", free: "45 dias", grow: "360 dias", scale: "5 anos" },
+      { feature: "Histórico de falhas, bugs, análises e desempenho", free: "45 dias", grow: "1 ano", scale: "5 anos" },
       { feature: "Lobbies abertos por jogo / jogadores por lobby", free: "32 / 4", grow: "128 / 16", scale: "1.024 / 32" },
       { feature: "Relay STUN/TURN", free: "Não", grow: "Sim", scale: "Sim" },
       { feature: "Outras lojas (Steam, Epic, Google Play, iOS e mais)", free: "Não", grow: "Sim", scale: "Sim" },

@@ -7,6 +7,10 @@ const pagesBase = process.env["GITHUB_PAGES"] === "true" ? "/blazium.app/" : "/"
 export default defineConfig(() => {
   return {
     base: pagesBase,
+    build: {
+      // Taken out of the build again by scripts/source-maps.mjs. Nothing serves them.
+      sourcemap: "hidden" as const,
+    },
     resolve: {
       tsconfigPaths: true,
     },

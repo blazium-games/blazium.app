@@ -40,6 +40,10 @@ const urls: sitemapURL[] = [{
   changefreq: "monthly",
   priority: 0.9,
 }, {
+  loc: "/game-health",
+  changefreq: "monthly",
+  priority: 0.8,
+}, {
   loc: "/platform",
   changefreq: "monthly",
   priority: 0.8,

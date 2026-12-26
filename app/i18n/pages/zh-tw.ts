@@ -225,8 +225,8 @@ export const zhTw: PageCopy = {
     sentAlt: "送出後的當機回報工具：顯示了報告編號，該報告已從清單中移除",
     setupTitle: "加入你的遊戲",
     setup: [
-      "原生當機傾印支援 Windows 和 Linux。Blazium 的標準匯出範本尚未包含當機回報工具，請以 crash_reporter=yes 編譯範本，並在匯出預設中選為自訂範本。",
-      "下載適合你平台的當機回報工具，放在遊戲執行檔旁邊。",
+      "使用 Blazium 0.9.99 或更新版本的官方 Windows 或 Linux 匯出範本匯出遊戲。範本已包含當機回報工具，在你開啟之前保持關閉。自行編譯的範本需要 crash_reporter=yes。",
+      "匯出時，編輯器會把當機回報工具放在遊戲旁邊。你也可以在本頁下載並自行放置。",
       "在 application/crash_reporter/ 設定 enabled=true, upload_mode=Sidecar, require_user_consent=true 和 endpoint=https://api.blazium.online/api/v1/public/crashes。",
       "在 Blazium Games 開啟遊戲的 Edit → Builds 頁面，複製 app_id 和 build_id。兩者都不是機密，也不需要伺服器。每個系統、架構與頻道都是獨立的組建。",
       "另外製作一個測試組建並讓它當機。當機回報工具會立即開啟，或在下次啟動遊戲時開啟。檢視並傳送報告，再到 Blazium Games 控制台的 Crash reports 尋找它的 ID。",
@@ -234,7 +234,7 @@ export const zhTw: PageCopy = {
     serverNote: "如果你有自己的遊戲伺服器，它可以使用已開啟 Send reports 的伺服器金鑰傳送當機、啟動事件與問題回報。金鑰只能保存在伺服器上，切勿放進遊戲。",
     coverageTitle: "各平台支援情況",
     coverage: [
-      { name: "Blazium Engine 的原生當機傾印", where: "Windows 和 Linux，需要以 crash_reporter=yes 編譯的範本" },
+      { name: "Blazium Engine 的原生當機傾印", where: "Windows 和 Linux，使用 0.9.99 及更新版本的官方匯出範本" },
       { name: "由你自己的程式碼傳送的當機報告", where: "所有能傳送 HTTPS 請求的平台" },
       { name: "啟動事件", where: "所有能傳送 HTTPS 請求的平台" },
       { name: "問題回報", where: "瀏覽器播放器內建的表單，或透過 HTTPS 傳送的自製表單。請先為遊戲開啟問題回報功能。" },
@@ -295,7 +295,7 @@ export const zhTw: PageCopy = {
     plans: [
       { feature: "價格", free: "$0", grow: "每款遊戲每月 $29", scale: "每款遊戲每月 $99" },
       { feature: "商店頁面、販售、發布頻道、網頁播放器、啟動器、Discord Activities", free: "有", grow: "有", scale: "有" },
-      { feature: "當機、問題與分析歷史", free: "45 天", grow: "360 天", scale: "5 年" },
+      { feature: "當機、問題、分析與效能歷史", free: "45 天", grow: "1 年", scale: "5 年" },
       { feature: "每款遊戲的開放大廳數 / 每個大廳的玩家數", free: "32 / 4", grow: "128 / 16", scale: "1,024 / 32" },
       { feature: "STUN/TURN 中繼", free: "無", grow: "有", scale: "有" },
       { feature: "其他商店（Steam、Epic、Google Play、iOS 等）", free: "無", grow: "有", scale: "有" },

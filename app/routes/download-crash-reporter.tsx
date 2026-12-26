@@ -8,6 +8,7 @@ import { en as copy } from "~/i18n/pages/en";
 import { CRASH_REPORTER_ID, toolNode } from "~/lib/schema";
 import { LINKS } from "~/data/links";
 import { publicAsset } from "~/lib/publicAsset";
+import { gameHealth } from "~/i18n/gameHealth";
 import { useI18n } from "~/i18n/use-i18n";
 
 const REPO = `${LINKS.github}/blazium_crash_reporter`;
@@ -37,7 +38,7 @@ ${c.serverNote}
 
 ${c.coverage.map(x => `- **${x.name}:** ${x.where}`).join("\n")}
 
-[Blazium Games crash reporting guide](${LINKS.crashGuide}) · [${copy.dataConsent.title}](/data)
+[${gameHealth.en.nav}](/game-health) · [Blazium Games crash reporting guide](${LINKS.crashGuide}) · [${copy.dataConsent.title}](/data)
 
 ## Download${latest?.version ? ` (version ${latest.version})` : ""}
 
@@ -49,7 +50,7 @@ ${sortDownloads(latest?.downloads).map(s => `- [${s.platform} ${s.arch}](${s.dow
 }
 
 export default ({ loaderData }: Route.ComponentProps) => {
-  const { m, p, lp } = useI18n();
+  const { m, p, lp, locale } = useI18n();
   const c = p.crashReporter;
   const origin = (useRouteLoaderData("root") as { origin?: string } | undefined)?.origin ?? "https://blazium.app";
   return <>
@@ -120,6 +121,7 @@ export default ({ loaderData }: Route.ComponentProps) => {
           </tbody>
         </table>
         <p className={style["resources"]}>
+          <Link to={lp("/game-health")}>{gameHealth[locale].nav}</Link>
           <a href={LINKS.crashGuide}>Blazium Games · {m.nav.documentation}</a>
           <Link to={lp("/data")}>{p.dataConsent.title}</Link>
         </p>

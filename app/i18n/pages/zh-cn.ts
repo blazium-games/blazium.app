@@ -225,8 +225,8 @@ export const zhCn: PageCopy = {
     sentAlt: "发送后的崩溃报告器：显示了报告编号，该报告已从列表中移除",
     setupTitle: "加入你的游戏",
     setup: [
-      "原生崩溃转储支持 Windows 和 Linux。Blazium 的标准导出模板尚未包含崩溃报告器，请使用 crash_reporter=yes 编译模板，并在导出预设中将其选为自定义模板。",
-      "下载适合你平台的崩溃报告器，放在游戏可执行文件旁边。",
+      "使用 Blazium 0.9.99 或更高版本的官方 Windows 或 Linux 导出模板导出游戏。模板已包含崩溃报告器，在你开启之前保持关闭。自行编译的模板需要 crash_reporter=yes。",
+      "导出时，编辑器会把崩溃报告器放在游戏旁边。你也可以在本页下载并自行放置。",
       "在 application/crash_reporter/ 下设置 enabled=true, upload_mode=Sidecar, require_user_consent=true 和 endpoint=https://api.blazium.online/api/v1/public/crashes。",
       "在 Blazium Games 上打开游戏的 Edit → Builds 页面，复制 app_id 和 build_id。两者都不是机密，也不需要服务器。每个系统、架构和渠道都是单独的构建。",
       "单独制作一个测试构建并让它崩溃。崩溃报告器会立即打开，或在下次启动游戏时打开。查看并发送报告，然后在 Blazium Games 控制台的 Crash reports 中查找它的 ID。",
@@ -234,7 +234,7 @@ export const zhCn: PageCopy = {
     serverNote: "如果你有自己的游戏服务器，它可以使用已开启 Send reports 的服务器密钥发送崩溃、启动事件和问题报告。密钥只能保存在服务器上，切勿放进游戏。",
     coverageTitle: "各平台支持情况",
     coverage: [
-      { name: "Blazium Engine 的原生崩溃转储", where: "Windows 和 Linux，需要使用 crash_reporter=yes 编译的模板" },
+      { name: "Blazium Engine 的原生崩溃转储", where: "Windows 和 Linux，使用 0.9.99 及更高版本的官方导出模板" },
       { name: "由你自己的代码发送的崩溃报告", where: "所有能发送 HTTPS 请求的平台" },
       { name: "启动事件", where: "所有能发送 HTTPS 请求的平台" },
       { name: "问题报告", where: "浏览器播放器中的现成表单，或通过 HTTPS 发送的自制表单。请先为游戏开启问题报告功能。" },
@@ -295,7 +295,7 @@ export const zhCn: PageCopy = {
     plans: [
       { feature: "价格", free: "$0", grow: "每款游戏每月 $29", scale: "每款游戏每月 $99" },
       { feature: "商店页面、销售、发布渠道、网页播放器、启动器、Discord Activities", free: "有", grow: "有", scale: "有" },
-      { feature: "崩溃、问题和分析历史", free: "45 天", grow: "360 天", scale: "5 年" },
+      { feature: "崩溃、问题、分析和性能历史", free: "45 天", grow: "1 年", scale: "5 年" },
       { feature: "每款游戏的开放大厅数 / 每个大厅的玩家数", free: "32 / 4", grow: "128 / 16", scale: "1,024 / 32" },
       { feature: "STUN/TURN 中继", free: "无", grow: "有", scale: "有" },
       { feature: "其他商店（Steam、Epic、Google Play、iOS 等）", free: "无", grow: "有", scale: "有" },

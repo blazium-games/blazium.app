@@ -157,11 +157,11 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Rapports de plantage",
-    description: "Les vidages mémoire fonctionnent sous Windows et Linux. Les modèles d'export standard ne contiennent pas encore le module : compilez-en un avec crash_reporter=yes.",
+    description: "Les vidages mémoire fonctionnent sous Windows et Linux. Les modèles d'export officiels contiennent le module depuis la 0.9.99. Il reste désactivé tant que vous ne l'activez pas.",
   },
   "General Analytics": {
     title: "Analytique générale",
-    description: "Un modèle compilé avec analytics=yes peut stocker les événements localement. Obtenez le consentement, appelez Analytics.flush() dans votre script et vérifiez que le serveur accepte les événements.",
+    description: "Les modèles d'export officiels à partir de la 0.9.99 peuvent stocker les événements localement. Obtenez le consentement, appelez Analytics.flush() dans votre script et vérifiez que le serveur accepte les événements.",
   },
   "POGR Integration": {
     title: "Intégration POGR",

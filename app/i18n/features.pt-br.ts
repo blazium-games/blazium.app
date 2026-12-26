@@ -157,11 +157,11 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Relatório de falhas",
-    description: "Os despejos de memória funcionam no Windows e no Linux. Os modelos de exportação padrão ainda não incluem o módulo, então compile um com crash_reporter=yes.",
+    description: "Os despejos de memória funcionam no Windows e no Linux. Os modelos de exportação oficiais incluem o módulo desde a 0.9.99. Ele fica desligado até você ativar.",
   },
   "General Analytics": {
     title: "Análise geral",
-    description: "Um modelo com analytics=yes pode armazenar eventos localmente. Obtenha consentimento, chame Analytics.flush() no script e confirme que o servidor aceita os eventos.",
+    description: "Os modelos de exportação oficiais a partir da 0.9.99 podem armazenar eventos localmente. Obtenha consentimento, chame Analytics.flush() no script e confirme que o servidor aceita os eventos.",
   },
   "POGR Integration": {
     title: "Integração com o POGR",

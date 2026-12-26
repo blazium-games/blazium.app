@@ -225,8 +225,8 @@ export const vi: PageCopy = {
     sentAlt: "Cửa sổ sau khi gửi: mã báo cáo được hiển thị và báo cáo đã rời khỏi danh sách",
     setupTitle: "Thêm vào game của bạn",
     setup: [
-      "Bản kết xuất khi gặp sự cố hoạt động trên Windows và Linux. Các mẫu xuất tiêu chuẩn của Blazium chưa có trình báo cáo crash, vì vậy hãy biên dịch một mẫu với crash_reporter=yes và chọn nó làm mẫu tùy chỉnh trong preset xuất bản.",
-      "Tải trình báo cáo crash cho nền tảng của bạn và đặt cạnh file chạy của game.",
+      "Xuất trò chơi bằng mẫu xuất chính thức cho Windows hoặc Linux của Blazium 0.9.99 trở lên. Các mẫu này có sẵn trình báo cáo crash, và nó luôn tắt cho đến khi bạn bật. Mẫu do bạn tự biên dịch cần crash_reporter=yes.",
+      "Khi xuất, trình chỉnh sửa đặt trình báo cáo crash cạnh trò chơi của bạn. Bạn cũng có thể tải nó ở trang này và tự đặt vào đó.",
       "Trong application/crash_reporter/, đặt enabled=true, upload_mode=Sidecar, require_user_consent=true và endpoint=https://api.blazium.online/api/v1/public/crashes.",
       "Sao chép app_id và build_id từ trang Edit → Builds của game trên Blazium Games. Cả hai đều không phải thông tin bí mật và bạn không cần máy chủ. Mỗi hệ thống, kiến trúc và kênh là một bản dựng riêng.",
       "Tạo một bản dựng thử nghiệm riêng và làm nó gặp sự cố. Trình báo cáo crash mở ngay hoặc vào lần khởi động game tiếp theo. Xem lại báo cáo, gửi đi rồi tìm ID của nó trong mục Crash reports trên bảng điều khiển Blazium Games.",
@@ -234,7 +234,7 @@ export const vi: PageCopy = {
     serverNote: "Nếu bạn có máy chủ game riêng, máy chủ đó có thể gửi crash, sự kiện khởi chạy và báo lỗi bằng khóa máy chủ đã bật Send reports. Giữ khóa trên máy chủ và không bao giờ đưa vào game.",
     coverageTitle: "Tính năng theo từng nền tảng",
     coverage: [
-      { name: "Bản kết xuất sự cố từ Blazium Engine", where: "Windows và Linux, với mẫu được biên dịch bằng crash_reporter=yes" },
+      { name: "Bản kết xuất sự cố từ Blazium Engine", where: "Windows và Linux, với mẫu xuất chính thức từ bản 0.9.99" },
       { name: "Báo cáo crash từ mã của bạn", where: "Mọi nền tảng gửi được yêu cầu HTTPS" },
       { name: "Sự kiện khởi chạy", where: "Mọi nền tảng gửi được yêu cầu HTTPS" },
       { name: "Báo lỗi", where: "Biểu mẫu có sẵn trong trình chơi trên trình duyệt, hoặc biểu mẫu của bạn qua HTTPS. Hãy bật tính năng báo lỗi cho game trước." },
@@ -295,7 +295,7 @@ export const vi: PageCopy = {
     plans: [
       { feature: "Giá", free: "$0", grow: "$29 mỗi game mỗi tháng", scale: "$99 mỗi game mỗi tháng" },
       { feature: "Trang cửa hàng, bán hàng, kênh phát hành, trình chơi web, trình khởi chạy, Discord Activities", free: "Có", grow: "Có", scale: "Có" },
-      { feature: "Lịch sử crash, lỗi và phân tích", free: "45 ngày", grow: "360 ngày", scale: "5 năm" },
+      { feature: "Lịch sử crash, lỗi, phân tích và hiệu năng", free: "45 ngày", grow: "1 năm", scale: "5 năm" },
       { feature: "Số phòng mở mỗi game / người chơi mỗi phòng", free: "32 / 4", grow: "128 / 16", scale: "1.024 / 32" },
       { feature: "Relay STUN/TURN", free: "Không", grow: "Có", scale: "Có" },
       { feature: "Cửa hàng khác (Steam, Epic, Google Play, iOS và hơn nữa)", free: "Không", grow: "Có", scale: "Có" },

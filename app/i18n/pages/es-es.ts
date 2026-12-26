@@ -225,8 +225,8 @@ export const esEs: PageCopy = {
     sentAlt: "El informador de fallos tras el envío: se muestra el identificador del informe y este ya no está en la lista",
     setupTitle: "Añádelo a tu juego",
     setup: [
-      "Los volcados de memoria funcionan en Windows y Linux. Las plantillas de exportación estándar de Blazium aún no incluyen el informador de fallos: compila una con crash_reporter=yes y elígela como plantilla personalizada en tu preset de exportación.",
-      "Descarga el informador de fallos para tu plataforma y colócalo junto al ejecutable de tu juego.",
+      "Exporta con las plantillas oficiales de Windows o Linux de Blazium 0.9.99 o posterior. Incluyen el informador de fallos, que sigue desactivado hasta que lo actives. Una plantilla compilada por ti necesita crash_reporter=yes.",
+      "Al exportar, el editor coloca el informador de fallos junto a tu juego. También puedes descargarlo en esta página y ponerlo ahí tú mismo.",
       "En application/crash_reporter/ establece enabled=true, upload_mode=Sidecar, require_user_consent=true y endpoint=https://api.blazium.online/api/v1/public/crashes.",
       "Copia app_id y build_id desde la página Edit → Builds de tu juego en Blazium Games. Ninguno es secreto y no necesitas un servidor. Cada sistema, arquitectura y canal es una build distinta.",
       "Crea una build de prueba independiente y provoca un fallo. El informador se abre al momento o la próxima vez que se inicie el juego. Revisa el informe, envíalo y busca su ID en Crash reports, en tu panel de Blazium Games.",
@@ -234,7 +234,7 @@ export const esEs: PageCopy = {
     serverNote: "Si tienes tu propio servidor de juego, puede enviar fallos, eventos de inicio y avisos de errores con una clave de servidor que tenga activado Send reports. Guarda la clave en el servidor y nunca la incluyas en el juego.",
     coverageTitle: "Qué funciona en cada plataforma",
     coverage: [
-      { name: "Volcados de memoria de Blazium Engine", where: "Windows y Linux, con una plantilla compilada con crash_reporter=yes" },
+      { name: "Volcados de memoria de Blazium Engine", where: "Windows y Linux, con las plantillas de exportación oficiales desde la 0.9.99" },
       { name: "Informes de fallos desde tu propio código", where: "Cualquier plataforma que pueda enviar peticiones HTTPS" },
       { name: "Eventos de inicio", where: "Cualquier plataforma que pueda enviar peticiones HTTPS" },
       { name: "Avisos de errores", where: "Un formulario ya hecho en el reproductor del navegador, o tu propio formulario por HTTPS. Activa antes el informador de errores del juego." },
@@ -295,7 +295,7 @@ export const esEs: PageCopy = {
     plans: [
       { feature: "Precio", free: "$0", grow: "$29 por juego al mes", scale: "$99 por juego al mes" },
       { feature: "Página de tienda, ventas, canales de versión, reproductor web, lanzador, Discord Activities", free: "Sí", grow: "Sí", scale: "Sí" },
-      { feature: "Historial de fallos, errores y analíticas", free: "45 días", grow: "360 días", scale: "5 años" },
+      { feature: "Historial de fallos, errores, analíticas y rendimiento", free: "45 días", grow: "1 año", scale: "5 años" },
       { feature: "Salas abiertas por juego / jugadores por sala", free: "32 / 4", grow: "128 / 16", scale: "1.024 / 32" },
       { feature: "Relé STUN/TURN", free: "No", grow: "Sí", scale: "Sí" },
       { feature: "Otras tiendas (Steam, Epic, Google Play, iOS y más)", free: "No", grow: "Sí", scale: "Sí" },

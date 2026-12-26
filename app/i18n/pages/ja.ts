@@ -225,8 +225,8 @@ export const ja: PageCopy = {
     sentAlt: "送信後のクラッシュレポーター：レポート ID が表示され、レポートは一覧から消えています",
     setupTitle: "ゲームに組み込む",
     setup: [
-      "ネイティブのクラッシュダンプは Windows と Linux で使えます。Blazium の標準エクスポートテンプレートにはクラッシュレポーターがまだ含まれていません。crash_reporter=yes でテンプレートをビルドし、エクスポートプリセットのカスタムテンプレートに指定してください。",
-      "お使いのプラットフォーム向けのクラッシュレポーターをダウンロードし、ゲームの実行ファイルの横に置きます。",
+      "Blazium 0.9.99 以降の公式エクスポートテンプレート（Windows または Linux）でエクスポートします。クラッシュレポーターが含まれていますが、有効にするまではオフです。自分でビルドするテンプレートには crash_reporter=yes が必要です。",
+      "エクスポート時に、エディターがクラッシュレポーターをゲームと同じ場所に配置します。このページからダウンロードして自分で配置することもできます。",
       "application/crash_reporter/ で enabled=true, upload_mode=Sidecar, require_user_consent=true、endpoint=https://api.blazium.online/api/v1/public/crashes に設定します。",
       "Blazium Games のゲームの Edit → Builds ページから app_id と build_id をコピーします。どちらも秘密情報ではなく、サーバーも不要です。システム、アーキテクチャ、チャンネルごとに別のビルドになります。",
       "専用のテストビルドを作り、クラッシュさせます。クラッシュレポーターはその場で、または次回のゲーム起動時に開きます。レポートを確認して送信し、Blazium Games ダッシュボードの Crash reports で ID を探してください。",
@@ -234,7 +234,7 @@ export const ja: PageCopy = {
     serverNote: "自前のゲームサーバーがある場合は、Send reports を有効にしたサーバーキーで、クラッシュ、起動イベント、バグ報告を送信できます。キーはサーバーに保管し、ゲームには絶対に入れないでください。",
     coverageTitle: "プラットフォーム別の対応状況",
     coverage: [
-      { name: "Blazium Engine のネイティブクラッシュダンプ", where: "Windows と Linux（crash_reporter=yes でビルドしたテンプレートが必要）" },
+      { name: "Blazium Engine のネイティブクラッシュダンプ", where: "Windows と Linux（0.9.99 以降の公式エクスポートテンプレート）" },
       { name: "自作コードからのクラッシュレポート", where: "HTTPS リクエストを送信できるすべてのプラットフォーム" },
       { name: "起動イベント", where: "HTTPS リクエストを送信できるすべてのプラットフォーム" },
       { name: "バグ報告", where: "ブラウザープレイヤーの既製フォーム、または HTTPS で送る自作フォーム。先にゲームのバグ報告機能を有効にしてください。" },
@@ -295,7 +295,7 @@ export const ja: PageCopy = {
     plans: [
       { feature: "価格", free: "$0", grow: "ゲームごとに月 $29", scale: "ゲームごとに月 $99" },
       { feature: "ストアページ、販売、リリースチャンネル、Web プレイヤー、ランチャー、Discord Activities", free: "あり", grow: "あり", scale: "あり" },
-      { feature: "クラッシュ、バグ、分析の履歴", free: "45 日", grow: "360 日", scale: "5 年" },
+      { feature: "クラッシュ、バグ、分析、パフォーマンスの履歴", free: "45 日", grow: "1 年", scale: "5 年" },
       { feature: "ゲームあたりの同時ロビー数 / ロビーあたりの人数", free: "32 / 4", grow: "128 / 16", scale: "1,024 / 32" },
       { feature: "STUN/TURN リレー", free: "なし", grow: "あり", scale: "あり" },
       { feature: "ほかのストア（Steam、Epic、Google Play、iOS など）", free: "なし", grow: "あり", scale: "あり" },

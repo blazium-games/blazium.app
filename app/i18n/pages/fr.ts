@@ -225,8 +225,8 @@ export const fr: PageCopy = {
     sentAlt: "Le rapporteur de plantage après l'envoi : l'identifiant du rapport s'affiche et le rapport a quitté la liste",
     setupTitle: "L'ajouter à votre jeu",
     setup: [
-      "Les vidages mémoire fonctionnent sous Windows et Linux. Les modèles d'export standard de Blazium ne contiennent pas encore le rapporteur de plantage : compilez un modèle avec crash_reporter=yes et choisissez-le comme modèle personnalisé dans votre preset d'export.",
-      "Téléchargez le rapporteur de plantage pour votre plateforme et placez-le à côté de l'exécutable de votre jeu.",
+      "Exportez avec les modèles officiels pour Windows ou Linux de Blazium 0.9.99 ou plus récent. Ils contiennent le rapporteur de plantage, qui reste désactivé tant que vous ne l'activez pas. Un modèle que vous compilez vous-même demande crash_reporter=yes.",
+      "Lors de l'export, l'éditeur place le rapporteur de plantage à côté de votre jeu. Vous pouvez aussi le télécharger sur cette page et l'y placer vous-même.",
       "Dans application/crash_reporter/, réglez enabled=true, upload_mode=Sidecar, require_user_consent=true et endpoint=https://api.blazium.online/api/v1/public/crashes.",
       "Copiez app_id et build_id depuis la page Edit → Builds de votre jeu sur Blazium Games. Aucun des deux n'est secret, et vous n'avez pas besoin de serveur. Chaque système, architecture et canal est un build distinct.",
       "Créez un build de test distinct et faites-le planter. Le rapporteur s'ouvre aussitôt ou au prochain lancement du jeu. Vérifiez le rapport, envoyez-le et cherchez son ID sous Crash reports dans votre tableau de bord Blazium Games.",
@@ -234,7 +234,7 @@ export const fr: PageCopy = {
     serverNote: "Si vous avez votre propre serveur de jeu, il peut envoyer plantages, événements de lancement et rapports de bugs avec une clé de serveur dont l'option Send reports est activée. Gardez la clé sur le serveur et ne la mettez jamais dans le jeu.",
     coverageTitle: "Ce qui fonctionne sur chaque plateforme",
     coverage: [
-      { name: "Vidages mémoire de Blazium Engine", where: "Windows et Linux, avec un modèle compilé avec crash_reporter=yes" },
+      { name: "Vidages mémoire de Blazium Engine", where: "Windows et Linux, avec les modèles d'export officiels à partir de la 0.9.99" },
       { name: "Rapports de plantage depuis votre propre code", where: "Toute plateforme capable d'envoyer des requêtes HTTPS" },
       { name: "Événements de lancement", where: "Toute plateforme capable d'envoyer des requêtes HTTPS" },
       { name: "Rapports de bugs", where: "Un formulaire prêt à l'emploi dans le lecteur du navigateur, ou votre propre formulaire en HTTPS. Activez d'abord le rapporteur de bugs du jeu." },
@@ -295,7 +295,7 @@ export const fr: PageCopy = {
     plans: [
       { feature: "Prix", free: "$0", grow: "$29 par jeu et par mois", scale: "$99 par jeu et par mois" },
       { feature: "Page boutique, ventes, canaux de version, lecteur web, lanceur, Discord Activities", free: "Oui", grow: "Oui", scale: "Oui" },
-      { feature: "Historique des plantages, bugs et statistiques", free: "45 jours", grow: "360 jours", scale: "5 ans" },
+      { feature: "Historique des plantages, bugs, statistiques et performances", free: "45 jours", grow: "1 an", scale: "5 ans" },
       { feature: "Salons ouverts par jeu / joueurs par salon", free: "32 / 4", grow: "128 / 16", scale: "1 024 / 32" },
       { feature: "Relais STUN/TURN", free: "Non", grow: "Oui", scale: "Oui" },
       { feature: "Autres boutiques (Steam, Epic, Google Play, iOS et plus)", free: "Non", grow: "Oui", scale: "Oui" },

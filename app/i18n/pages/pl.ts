@@ -225,8 +225,8 @@ export const pl: PageCopy = {
     sentAlt: "Okno po wysłaniu: widać identyfikator raportu, a raport zniknął z listy",
     setupTitle: "Dodaj do swojej gry",
     setup: [
-      "Zrzuty pamięci po awarii działają w systemach Windows i Linux. Standardowe szablony eksportu Blazium nie zawierają jeszcze modułu raportowania awarii, więc skompiluj szablon z opcją crash_reporter=yes i wybierz go jako własny szablon w presecie eksportu.",
-      "Pobierz program dla swojej platformy i umieść go obok pliku wykonywalnego gry.",
+      "Eksportuj z oficjalnymi szablonami dla Windows lub Linux z Blazium 0.9.99 albo nowszego. Zawierają moduł raportowania awarii, który jest wyłączony, dopóki go nie włączysz. Własny szablon wymaga opcji crash_reporter=yes.",
+      "Podczas eksportu edytor umieszcza program do raportowania awarii obok gry. Możesz też pobrać go na tej stronie i umieścić tam samodzielnie.",
       "W application/crash_reporter/ ustaw enabled=true, upload_mode=Sidecar, require_user_consent=true oraz endpoint=https://api.blazium.online/api/v1/public/crashes.",
       "Skopiuj app_id i build_id ze strony Edit → Builds swojej gry w Blazium Games. Żadna z tych wartości nie jest tajna i nie potrzebujesz serwera. Każdy system, architektura i kanał to osobny build.",
       "Przygotuj osobny build testowy i wywołaj w nim awarię. Program do raportów otworzy się od razu albo przy następnym uruchomieniu gry. Przejrzyj raport, wyślij go i znajdź jego ID w sekcji Crash reports w panelu Blazium Games.",
@@ -234,7 +234,7 @@ export const pl: PageCopy = {
     serverNote: "Jeśli masz własny serwer gry, może on wysyłać awarie, zdarzenia uruchomienia i zgłoszenia błędów z kluczem serwera, który ma włączone Send reports. Trzymaj klucz na serwerze i nigdy nie umieszczaj go w grze.",
     coverageTitle: "Co działa na której platformie",
     coverage: [
-      { name: "Zrzuty pamięci z Blazium Engine", where: "Windows i Linux, z szablonem skompilowanym z opcją crash_reporter=yes" },
+      { name: "Zrzuty pamięci z Blazium Engine", where: "Windows i Linux, z oficjalnymi szablonami eksportu od wersji 0.9.99" },
       { name: "Raporty awarii z Twojego kodu", where: "Każda platforma, która może wysyłać żądania HTTPS" },
       { name: "Zdarzenia uruchomienia", where: "Każda platforma, która może wysyłać żądania HTTPS" },
       { name: "Zgłoszenia błędów", where: "Gotowy formularz w odtwarzaczu przeglądarkowym lub własny formularz przez HTTPS. Najpierw włącz zgłaszanie błędów dla gry." },
@@ -295,7 +295,7 @@ export const pl: PageCopy = {
     plans: [
       { feature: "Cena", free: "$0", grow: "$29 za grę miesięcznie", scale: "$99 za grę miesięcznie" },
       { feature: "Strona w sklepie, sprzedaż, kanały wydań, odtwarzacz webowy, launcher, Discord Activities", free: "Tak", grow: "Tak", scale: "Tak" },
-      { feature: "Historia awarii, błędów i analityki", free: "45 dni", grow: "360 dni", scale: "5 lat" },
+      { feature: "Historia awarii, błędów, analityki i wydajności", free: "45 dni", grow: "1 rok", scale: "5 lat" },
       { feature: "Otwarte lobby na grę / graczy na lobby", free: "32 / 4", grow: "128 / 16", scale: "1024 / 32" },
       { feature: "Przekaźnik STUN/TURN", free: "Nie", grow: "Tak", scale: "Tak" },
       { feature: "Inne sklepy (Steam, Epic, Google Play, iOS i więcej)", free: "Nie", grow: "Tak", scale: "Tak" },

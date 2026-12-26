@@ -157,11 +157,11 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Báo cáo sự cố",
-    description: "Bản kết xuất khi gặp sự cố hoạt động trên Windows và Linux. Các mẫu xuất tiêu chuẩn chưa có mô-đun này, vì vậy hãy biên dịch một mẫu với crash_reporter=yes.",
+    description: "Bản kết xuất khi gặp sự cố hoạt động trên Windows và Linux. Các mẫu xuất chính thức có mô-đun này từ bản 0.9.99. Nó luôn tắt cho đến khi bạn bật.",
   },
   "General Analytics": {
     title: "Phân tích tổng quát",
-    description: "Mẫu được biên dịch với analytics=yes có thể lưu sự kiện trên máy. Hãy xin phép người dùng, gọi Analytics.flush() trong mã và xác nhận máy chủ chấp nhận sự kiện.",
+    description: "Các mẫu xuất chính thức từ bản 0.9.99 có thể lưu sự kiện trên máy. Hãy xin phép người dùng, gọi Analytics.flush() trong mã và xác nhận máy chủ chấp nhận sự kiện.",
   },
   "POGR Integration": {
     title: "Tích hợp POGR",
