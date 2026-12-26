@@ -157,11 +157,11 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Absturzberichte",
-    description: "Native Speicherabbilder funktionieren unter Windows und Linux. Die offiziellen Exportvorlagen enthalten das Modul seit 0.9.99. Es bleibt aus, bis du es einschaltest.",
+    description: "Native Speicherabbilder funktionieren unter Windows und Linux. Die offiziellen Exportvorlagen enthalten das Modul seit 0.9.125. Es bleibt aus, bis du es einschaltest.",
   },
   "General Analytics": {
     title: "Allgemeine Analytics",
-    description: "Die offiziellen Exportvorlagen ab 0.9.99 können Ereignisse lokal speichern. Hol die Einwilligung ein, rufe im Skript Analytics.flush() auf und prüfe die Bestätigung des Servers.",
+    description: "Die offiziellen Exportvorlagen ab 0.9.125 können Ereignisse lokal speichern. Hol die Einwilligung ein, rufe im Skript Analytics.flush() auf und prüfe die Bestätigung des Servers.",
   },
   "POGR Integration": {
     title: "POGR-Integration",

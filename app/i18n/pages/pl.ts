@@ -225,7 +225,7 @@ export const pl: PageCopy = {
     sentAlt: "Okno po wysłaniu: widać identyfikator raportu, a raport zniknął z listy",
     setupTitle: "Dodaj do swojej gry",
     setup: [
-      "Eksportuj z oficjalnymi szablonami dla Windows lub Linux z Blazium 0.9.99 albo nowszego. Zawierają moduł raportowania awarii, który jest wyłączony, dopóki go nie włączysz. Własny szablon wymaga opcji crash_reporter=yes.",
+      "Eksportuj z oficjalnymi szablonami dla Windows lub Linux z Blazium 0.9.125 albo nowszego. Zawierają moduł raportowania awarii, który jest wyłączony, dopóki go nie włączysz. Własny szablon wymaga opcji crash_reporter=yes.",
       "Podczas eksportu edytor umieszcza program do raportowania awarii obok gry. Możesz też pobrać go na tej stronie i umieścić tam samodzielnie.",
       "W application/crash_reporter/ ustaw enabled=true, upload_mode=Sidecar, require_user_consent=true oraz endpoint=https://api.blazium.online/api/v1/public/crashes.",
       "Skopiuj app_id i build_id ze strony Edit → Builds swojej gry w Blazium Games. Żadna z tych wartości nie jest tajna i nie potrzebujesz serwera. Każdy system, architektura i kanał to osobny build.",
@@ -234,7 +234,7 @@ export const pl: PageCopy = {
     serverNote: "Jeśli masz własny serwer gry, może on wysyłać awarie, zdarzenia uruchomienia i zgłoszenia błędów z kluczem serwera, który ma włączone Send reports. Trzymaj klucz na serwerze i nigdy nie umieszczaj go w grze.",
     coverageTitle: "Co działa na której platformie",
     coverage: [
-      { name: "Zrzuty pamięci z Blazium Engine", where: "Windows i Linux, z oficjalnymi szablonami eksportu od wersji 0.9.99" },
+      { name: "Zrzuty pamięci z Blazium Engine", where: "Windows i Linux, z oficjalnymi szablonami eksportu od wersji 0.9.125" },
       { name: "Raporty awarii z Twojego kodu", where: "Każda platforma, która może wysyłać żądania HTTPS" },
       { name: "Zdarzenia uruchomienia", where: "Każda platforma, która może wysyłać żądania HTTPS" },
       { name: "Zgłoszenia błędów", where: "Gotowy formularz w odtwarzaczu przeglądarkowym lub własny formularz przez HTTPS. Najpierw włącz zgłaszanie błędów dla gry." },

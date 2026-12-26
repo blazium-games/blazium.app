@@ -225,7 +225,7 @@ export const de: PageCopy = {
     sentAlt: "Der Crash Reporter nach dem Senden: die Berichts-ID wird angezeigt und der Bericht ist aus der Liste verschwunden",
     setupTitle: "In dein Spiel einbauen",
     setup: [
-      "Exportiere mit den offiziellen Exportvorlagen für Windows oder Linux von Blazium 0.9.99 oder neuer. Sie enthalten den Crash Reporter, der aus bleibt, bis du ihn einschaltest. Eine selbst gebaute Vorlage braucht crash_reporter=yes.",
+      "Exportiere mit den offiziellen Exportvorlagen für Windows oder Linux von Blazium 0.9.125 oder neuer. Sie enthalten den Crash Reporter, der aus bleibt, bis du ihn einschaltest. Eine selbst gebaute Vorlage braucht crash_reporter=yes.",
       "Beim Export legt der Editor den Crash Reporter neben dein Spiel. Du kannst ihn auch auf dieser Seite herunterladen und selbst dort ablegen.",
       "Setze unter application/crash_reporter/ die Werte enabled=true, upload_mode=Sidecar, require_user_consent=true und endpoint=https://api.blazium.online/api/v1/public/crashes.",
       "Kopiere app_id und build_id von der Seite Edit → Builds deines Spiels auf Blazium Games. Beide sind nicht geheim, und du brauchst keinen eigenen Server. Jedes System, jede Architektur und jeder Kanal ist ein eigener Build.",
@@ -234,7 +234,7 @@ export const de: PageCopy = {
     serverNote: "Wenn du einen eigenen Spielserver betreibst, kann er Abstürze, Startereignisse und Fehlermeldungen mit einem Serverschlüssel senden, für den Send reports aktiviert ist. Bewahre den Schlüssel auf dem Server auf und lege ihn nie ins Spiel.",
     coverageTitle: "Was auf welcher Plattform funktioniert",
     coverage: [
-      { name: "Native Speicherabbilder aus Blazium Engine", where: "Windows und Linux, mit den offiziellen Exportvorlagen ab 0.9.99" },
+      { name: "Native Speicherabbilder aus Blazium Engine", where: "Windows und Linux, mit den offiziellen Exportvorlagen ab 0.9.125" },
       { name: "Absturzberichte aus deinem eigenen Code", where: "Jede Plattform, die HTTPS-Anfragen senden kann" },
       { name: "Startereignisse", where: "Jede Plattform, die HTTPS-Anfragen senden kann" },
       { name: "Fehlermeldungen", where: "Ein fertiges Formular im Browser-Player oder dein eigenes Formular über HTTPS. Schalte zuerst den Bug Reporter für das Spiel ein." },

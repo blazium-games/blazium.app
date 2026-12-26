@@ -45,7 +45,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Create a free account on blazium.games, turn on developer mode and create a page for your game. The page can stay a draft.",
       "Close the project in the editor. In Blazium Hub, open Connect Project to Blazium Games, choose your game and tick Set up reporting for this project.",
-      "Export the game with the official export templates of Blazium 0.9.99 or newer. They already contain crash reports and analytics.",
+      "Export the game with the official export templates of Blazium 0.9.125 or newer. They already contain crash reports and analytics.",
       "Register the build with chauffeur build or upload it. Reports from an unknown build are refused.",
       "In the editor, open Project > Tools > Send test report. The report appears on your game's Crash reports page.",
     ],
@@ -79,7 +79,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "blazium.games で無料アカウントを作成し、開発者モードを有効にして、ゲームのページを作成します。ページは下書きのままでかまいません。",
       "エディターでプロジェクトを閉じます。Blazium Hub で「Connect Project to Blazium Games」を開き、ゲームを選んで「Set up reporting for this project」にチェックを入れます。",
-      "Blazium 0.9.99 以降の公式エクスポートテンプレートでゲームをエクスポートします。クラッシュレポートと分析機能は最初から含まれています。",
+      "Blazium 0.9.125 以降の公式エクスポートテンプレートでゲームをエクスポートします。クラッシュレポートと分析機能は最初から含まれています。",
       "chauffeur build でビルドを登録するか、アップロードします。未登録のビルドからの報告は拒否されます。",
       "エディターで「Project > Tools > Send test report」を開きます。報告はゲームの「Crash reports」ページに表示されます。",
     ],
@@ -113,7 +113,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "在 blazium.games 创建免费账户，开启开发者模式，并为游戏创建页面。页面可以保持草稿状态。",
       "在编辑器中关闭项目。在 Blazium Hub 中打开“Connect Project to Blazium Games”，选择你的游戏，并勾选“Set up reporting for this project”。",
-      "使用 Blazium 0.9.99 或更高版本的官方导出模板导出游戏。其中已包含崩溃报告和分析功能。",
+      "使用 Blazium 0.9.125 或更高版本的官方导出模板导出游戏。其中已包含崩溃报告和分析功能。",
       "使用 chauffeur build 注册构建，或直接上传。来自未知构建的报告会被拒绝。",
       "在编辑器中打开“Project > Tools > Send test report”。报告会显示在游戏的“Crash reports”页面。",
     ],
@@ -147,7 +147,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "blazium.games에서 무료 계정을 만들고 개발자 모드를 켠 뒤 게임 페이지를 만듭니다. 페이지는 초안으로 두어도 됩니다.",
       "에디터에서 프로젝트를 닫습니다. Blazium Hub에서 ‘Connect Project to Blazium Games’를 열고 게임을 선택한 뒤 ‘Set up reporting for this project’를 체크합니다.",
-      "Blazium 0.9.99 이상의 공식 내보내기 템플릿으로 게임을 내보냅니다. 크래시 보고와 분석 기능이 이미 들어 있습니다.",
+      "Blazium 0.9.125 이상의 공식 내보내기 템플릿으로 게임을 내보냅니다. 크래시 보고와 분석 기능이 이미 들어 있습니다.",
       "chauffeur build로 빌드를 등록하거나 업로드합니다. 등록되지 않은 빌드의 보고서는 거부됩니다.",
       "에디터에서 ‘Project > Tools > Send test report’를 엽니다. 보고서가 게임의 ‘Crash reports’ 페이지에 나타납니다.",
     ],
@@ -181,7 +181,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Создайте бесплатный аккаунт на blazium.games, включите режим разработчика и создайте страницу игры. Она может остаться черновиком.",
       "Закройте проект в редакторе. В Blazium Hub откройте «Connect Project to Blazium Games», выберите игру и отметьте «Set up reporting for this project».",
-      "Экспортируйте игру с официальными шаблонами экспорта Blazium 0.9.99 или новее. В них уже есть отчёты о сбоях и аналитика.",
+      "Экспортируйте игру с официальными шаблонами экспорта Blazium 0.9.125 или новее. В них уже есть отчёты о сбоях и аналитика.",
       "Зарегистрируйте сборку командой chauffeur build или загрузите её. Отчёты от неизвестной сборки отклоняются.",
       "В редакторе откройте «Project > Tools > Send test report». Отчёт появится на странице «Crash reports» вашей игры.",
     ],
@@ -215,7 +215,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Створіть безкоштовний обліковий запис на blazium.games, увімкніть режим розробника та створіть сторінку гри. Вона може залишатися чернеткою.",
       "Закрийте проєкт у редакторі. У Blazium Hub відкрийте «Connect Project to Blazium Games», виберіть гру та позначте «Set up reporting for this project».",
-      "Експортуйте гру з офіційними шаблонами експорту Blazium 0.9.99 або новішими. У них уже є звіти про збої та аналітика.",
+      "Експортуйте гру з офіційними шаблонами експорту Blazium 0.9.125 або новішими. У них уже є звіти про збої та аналітика.",
       "Зареєструйте збірку командою chauffeur build або завантажте її. Звіти від невідомої збірки відхиляються.",
       "У редакторі відкрийте «Project > Tools > Send test report». Звіт з’явиться на сторінці «Crash reports» вашої гри.",
     ],
@@ -249,7 +249,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Crea una cuenta gratuita en blazium.games, activa el modo desarrollador y crea una página para tu juego. Puede quedarse como borrador.",
       "Cierra el proyecto en el editor. En Blazium Hub, abre «Connect Project to Blazium Games», elige tu juego y marca «Set up reporting for this project».",
-      "Exporta el juego con las plantillas de exportación oficiales de Blazium 0.9.99 o posterior. Ya incluyen los informes de fallos y las analíticas.",
+      "Exporta el juego con las plantillas de exportación oficiales de Blazium 0.9.125 o posterior. Ya incluyen los informes de fallos y las analíticas.",
       "Registra la build con chauffeur build o súbela. Los informes de una build desconocida se rechazan.",
       "En el editor, abre «Project > Tools > Send test report». El informe aparece en la página «Crash reports» de tu juego.",
     ],
@@ -283,7 +283,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Crea una cuenta gratuita en blazium.games, activa el modo desarrollador y crea una página para tu juego. Puede quedarse como borrador.",
       "Cierra el proyecto en el editor. En Blazium Hub, abre «Connect Project to Blazium Games», elige tu juego y marca «Set up reporting for this project».",
-      "Exporta el juego con las plantillas de exportación oficiales de Blazium 0.9.99 o posterior. Ya incluyen los informes de fallos y las analíticas.",
+      "Exporta el juego con las plantillas de exportación oficiales de Blazium 0.9.125 o posterior. Ya incluyen los informes de fallos y las analíticas.",
       "Registra la build con chauffeur build o súbela. Los informes de una build desconocida se rechazan.",
       "En el editor, abre «Project > Tools > Send test report». El informe aparece en la página «Crash reports» de tu juego.",
     ],
@@ -317,7 +317,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Crie uma conta gratuita no blazium.games, ative o modo de desenvolvedor e crie uma página para o seu jogo. Ela pode continuar como rascunho.",
       "Feche o projeto no editor. No Blazium Hub, abra “Connect Project to Blazium Games”, escolha seu jogo e marque “Set up reporting for this project”.",
-      "Exporte o jogo com os modelos de exportação oficiais do Blazium 0.9.99 ou mais recente. Eles já incluem os relatórios de falhas e as análises.",
+      "Exporte o jogo com os modelos de exportação oficiais do Blazium 0.9.125 ou mais recente. Eles já incluem os relatórios de falhas e as análises.",
       "Registre a build com chauffeur build ou envie-a. Relatos de uma build desconhecida são recusados.",
       "No editor, abra “Project > Tools > Send test report”. O relato aparece na página “Crash reports” do seu jogo.",
     ],
@@ -351,7 +351,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Erstelle ein kostenloses Konto auf blazium.games, schalte den Entwicklermodus ein und lege eine Seite für dein Spiel an. Sie kann ein Entwurf bleiben.",
       "Schließe das Projekt im Editor. Öffne in Blazium Hub „Connect Project to Blazium Games“, wähle dein Spiel und setze den Haken bei „Set up reporting for this project“.",
-      "Exportiere das Spiel mit den offiziellen Exportvorlagen von Blazium 0.9.99 oder neuer. Absturzberichte und Analysen sind darin schon enthalten.",
+      "Exportiere das Spiel mit den offiziellen Exportvorlagen von Blazium 0.9.125 oder neuer. Absturzberichte und Analysen sind darin schon enthalten.",
       "Registriere den Build mit chauffeur build oder lade ihn hoch. Berichte von einem unbekannten Build werden abgelehnt.",
       "Öffne im Editor „Project > Tools > Send test report“. Der Bericht erscheint auf der Seite „Crash reports“ deines Spiels.",
     ],
@@ -385,7 +385,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Créez un compte gratuit sur blazium.games, activez le mode développeur et créez une page pour votre jeu. Elle peut rester à l'état de brouillon.",
       "Fermez le projet dans l'éditeur. Dans Blazium Hub, ouvrez « Connect Project to Blazium Games », choisissez votre jeu et cochez « Set up reporting for this project ».",
-      "Exportez le jeu avec les modèles d'export officiels de Blazium 0.9.99 ou plus récent. Ils contiennent déjà les rapports de plantage et les statistiques.",
+      "Exportez le jeu avec les modèles d'export officiels de Blazium 0.9.125 ou plus récent. Ils contiennent déjà les rapports de plantage et les statistiques.",
       "Enregistrez le build avec chauffeur build ou envoyez-le. Les rapports d'un build inconnu sont refusés.",
       "Dans l'éditeur, ouvrez « Project > Tools > Send test report ». Le rapport apparaît sur la page « Crash reports » de votre jeu.",
     ],
@@ -419,7 +419,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Załóż darmowe konto na blazium.games, włącz tryb dewelopera i utwórz stronę gry. Może pozostać szkicem.",
       "Zamknij projekt w edytorze. W Blazium Hub otwórz „Connect Project to Blazium Games”, wybierz grę i zaznacz „Set up reporting for this project”.",
-      "Wyeksportuj grę z oficjalnymi szablonami eksportu Blazium 0.9.99 lub nowszymi. Zawierają już raporty o awariach i analitykę.",
+      "Wyeksportuj grę z oficjalnymi szablonami eksportu Blazium 0.9.125 lub nowszymi. Zawierają już raporty o awariach i analitykę.",
       "Zarejestruj build poleceniem chauffeur build albo go prześlij. Raporty z nieznanego buildu są odrzucane.",
       "W edytorze otwórz „Project > Tools > Send test report”. Raport pojawi się na stronie „Crash reports” Twojej gry.",
     ],
@@ -453,7 +453,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "在 blazium.games 建立免費帳號，開啟開發者模式，並為遊戲建立頁面。頁面可以維持草稿狀態。",
       "在編輯器中關閉專案。在 Blazium Hub 中開啟「Connect Project to Blazium Games」，選擇你的遊戲，並勾選「Set up reporting for this project」。",
-      "使用 Blazium 0.9.99 或更新版本的官方匯出範本匯出遊戲。其中已包含當機回報和分析功能。",
+      "使用 Blazium 0.9.125 或更新版本的官方匯出範本匯出遊戲。其中已包含當機回報和分析功能。",
       "使用 chauffeur build 註冊組建，或直接上傳。來自未知組建的回報會被拒絕。",
       "在編輯器中開啟「Project > Tools > Send test report」。回報會出現在遊戲的「Crash reports」頁面。",
     ],
@@ -487,7 +487,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Tạo tài khoản miễn phí trên blazium.games, bật chế độ nhà phát triển và tạo trang cho trò chơi. Trang có thể vẫn là bản nháp.",
       "Đóng dự án trong trình chỉnh sửa. Trong Blazium Hub, mở “Connect Project to Blazium Games”, chọn trò chơi và đánh dấu “Set up reporting for this project”.",
-      "Xuất trò chơi bằng mẫu xuất chính thức của Blazium 0.9.99 trở lên. Các mẫu này đã có sẵn báo cáo sự cố và phân tích.",
+      "Xuất trò chơi bằng mẫu xuất chính thức của Blazium 0.9.125 trở lên. Các mẫu này đã có sẵn báo cáo sự cố và phân tích.",
       "Đăng ký bản dựng bằng chauffeur build hoặc tải nó lên. Báo cáo từ bản dựng không xác định sẽ bị từ chối.",
       "Trong trình chỉnh sửa, mở “Project > Tools > Send test report”. Báo cáo sẽ xuất hiện trên trang “Crash reports” của trò chơi.",
     ],
@@ -521,7 +521,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Gumawa ng libreng account sa blazium.games, i-on ang developer mode at gumawa ng page para sa laro mo. Puwede itong manatiling draft.",
       "Isara ang project sa editor. Sa Blazium Hub, buksan ang “Connect Project to Blazium Games”, piliin ang laro mo at lagyan ng check ang “Set up reporting for this project”.",
-      "I-export ang laro gamit ang opisyal na export template ng Blazium 0.9.99 o mas bago. Kasama na rito ang mga crash report at analytics.",
+      "I-export ang laro gamit ang opisyal na export template ng Blazium 0.9.125 o mas bago. Kasama na rito ang mga crash report at analytics.",
       "Irehistro ang build gamit ang chauffeur build o i-upload ito. Tinatanggihan ang mga report mula sa hindi kilalang build.",
       "Sa editor, buksan ang “Project > Tools > Send test report”. Lalabas ang report sa page na “Crash reports” ng laro mo.",
     ],

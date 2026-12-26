@@ -225,7 +225,7 @@ export const ptBr: PageCopy = {
     sentAlt: "O relator de falhas depois do envio: o ID do relatório aparece e ele saiu da lista",
     setupTitle: "Adicione ao seu jogo",
     setup: [
-      "Exporte com os modelos oficiais de Windows ou Linux do Blazium 0.9.99 ou mais recente. Eles incluem o relator de falhas, que fica desligado até você ativar. Um modelo compilado por você precisa de crash_reporter=yes.",
+      "Exporte com os modelos oficiais de Windows ou Linux do Blazium 0.9.125 ou mais recente. Eles incluem o relator de falhas, que fica desligado até você ativar. Um modelo compilado por você precisa de crash_reporter=yes.",
       "Ao exportar, o editor coloca o relator de falhas ao lado do seu jogo. Você também pode baixá-lo nesta página e colocá-lo lá.",
       "Em application/crash_reporter/, defina enabled=true, upload_mode=Sidecar, require_user_consent=true e endpoint=https://api.blazium.online/api/v1/public/crashes.",
       "Copie app_id e build_id da página Edit → Builds do seu jogo no Blazium Games. Nenhum deles é secreto, e você não precisa de servidor. Cada sistema, arquitetura e canal é um build próprio.",
@@ -234,7 +234,7 @@ export const ptBr: PageCopy = {
     serverNote: "Se você tem seu próprio servidor de jogo, ele pode enviar falhas, eventos de abertura e relatos de bugs com uma chave de servidor que tenha Send reports ativado. Guarde a chave no servidor e nunca a coloque no jogo.",
     coverageTitle: "O que funciona em cada plataforma",
     coverage: [
-      { name: "Despejos de memória do Blazium Engine", where: "Windows e Linux, com os modelos de exportação oficiais a partir da 0.9.99" },
+      { name: "Despejos de memória do Blazium Engine", where: "Windows e Linux, com os modelos de exportação oficiais a partir da 0.9.125" },
       { name: "Relatórios de falhas do seu próprio código", where: "Qualquer plataforma que possa enviar requisições HTTPS" },
       { name: "Eventos de abertura", where: "Qualquer plataforma que possa enviar requisições HTTPS" },
       { name: "Relatos de bugs", where: "Um formulário pronto no player do navegador ou seu próprio formulário por HTTPS. Ative antes o relator de bugs do jogo." },

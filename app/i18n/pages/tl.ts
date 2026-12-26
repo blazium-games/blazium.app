@@ -225,7 +225,7 @@ export const tl: PageCopy = {
     sentAlt: "Ang crash reporter pagkatapos magpadala: ipinapakita ang report id at wala na sa listahan ang report",
     setupTitle: "Idagdag sa laro mo",
     setup: [
-      "Mag-export gamit ang opisyal na export template ng Blazium 0.9.99 o mas bago para sa Windows o Linux. Kasama na rito ang crash reporter, na naka-off hanggang i-on mo. Kailangan ng crash_reporter=yes ang template na ikaw ang nag-build.",
+      "Mag-export gamit ang opisyal na export template ng Blazium 0.9.125 o mas bago para sa Windows o Linux. Kasama na rito ang crash reporter, na naka-off hanggang i-on mo. Kailangan ng crash_reporter=yes ang template na ikaw ang nag-build.",
       "Kapag nag-export ka, inilalagay ng editor ang crash reporter sa tabi ng laro mo. Puwede mo rin itong i-download sa page na ito at ikaw mismo ang maglagay.",
       "Sa application/crash_reporter/, itakda ang enabled=true, upload_mode=Sidecar, require_user_consent=true at endpoint=https://api.blazium.online/api/v1/public/crashes.",
       "Kopyahin ang app_id at build_id mula sa pahinang Edit → Builds ng laro mo sa Blazium Games. Hindi lihim ang mga ito, at hindi mo kailangan ng server. Hiwalay na build ang bawat system, architecture at channel.",
@@ -234,7 +234,7 @@ export const tl: PageCopy = {
     serverNote: "Kung may sarili kang game server, puwede itong magpadala ng mga crash, launch event at bug report gamit ang server key na naka-on ang Send reports. Itago ang key sa server at huwag kailanman ilagay sa laro.",
     coverageTitle: "Ano ang gumagana sa bawat platform",
     coverage: [
-      { name: "Mga native crash dump mula sa Blazium Engine", where: "Windows at Linux, gamit ang mga opisyal na export template mula 0.9.99" },
+      { name: "Mga native crash dump mula sa Blazium Engine", where: "Windows at Linux, gamit ang mga opisyal na export template mula 0.9.125" },
       { name: "Mga crash report mula sa sarili mong code", where: "Bawat platform na kayang magpadala ng HTTPS request" },
       { name: "Mga launch event", where: "Bawat platform na kayang magpadala ng HTTPS request" },
       { name: "Mga bug report", where: "Handang form sa browser player, o sarili mong form sa HTTPS. I-on muna ang bug reporter ng laro." },

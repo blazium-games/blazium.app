@@ -18,8 +18,8 @@ test("every language explains crash setup without a secret or a server", () => {
   for (const [name, page] of pages) {
     const setup = page.crashReporter.setup;
     assert.equal(setup.length, 5, name);
-    assert.ok(setup[0]!.includes("0.9.99") && setup[0]!.includes("crash_reporter=yes"), name);
-    assert.ok(page.crashReporter.coverage[0]!.where.includes("0.9.99"), name);
+    assert.ok(setup[0]!.includes("0.9.125") && setup[0]!.includes("crash_reporter=yes"), name);
+    assert.ok(page.crashReporter.coverage[0]!.where.includes("0.9.125"), name);
     assert.ok(setup[2]!.includes(`endpoint=${ENDPOINT}`), name);
     assert.ok(setup[3]!.includes("app_id") && setup[3]!.includes("build_id"), name);
     assert.ok(page.crashReporter.serverNote.includes("Send reports"), name);
@@ -46,7 +46,7 @@ test("every language says which export templates have crash reports and analytic
   for (const path of sources) {
     const text = readFileSync(path, "utf8");
     assert.doesNotMatch(text, /(?:crash_reporter|analytics)=yes/, path);
-    assert.equal(text.match(/description: "[^"]*0\.9\.99[^"]*"/g)?.length, 2, path);
+    assert.equal(text.match(/description: "[^"]*0\.9\.125[^"]*"/g)?.length, 2, path);
   }
 });
 
@@ -54,7 +54,7 @@ test("every language has the page about running games, with the same steps and n
   for (const locale of LOCALES) {
     const copy = gameHealth[locale];
     assert.deepEqual([copy.cards.length, copy.shots.length, copy.start.length], [6, 3, 5], locale);
-    for (const name of ["Connect Project to Blazium Games", "Set up reporting for this project", "0.9.99", "chauffeur build", "Send test report"])
+    for (const name of ["Connect Project to Blazium Games", "Set up reporting for this project", "0.9.125", "chauffeur build", "Send test report"])
       assert.ok(copy.start.join(" ").includes(name), `${locale} ${name}`);
     assert.match(copy.history, /Free.*45.*Grow.*Scale.*5/, locale);
   }

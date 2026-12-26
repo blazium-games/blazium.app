@@ -157,11 +157,11 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Informes de fallos",
-    description: "Los volcados de memoria funcionan en Windows y Linux. Las plantillas de exportación oficiales incluyen el módulo desde la 0.9.99. Sigue desactivado hasta que lo actives.",
+    description: "Los volcados de memoria funcionan en Windows y Linux. Las plantillas de exportación oficiales incluyen el módulo desde la 0.9.125. Sigue desactivado hasta que lo actives.",
   },
   "General Analytics": {
     title: "Analítica general",
-    description: "Las plantillas de exportación oficiales desde la 0.9.99 pueden guardar eventos localmente. Obtén el consentimiento, llama a Analytics.flush() desde tu script y comprueba que el servidor acepta los eventos.",
+    description: "Las plantillas de exportación oficiales desde la 0.9.125 pueden guardar eventos localmente. Obtén el consentimiento, llama a Analytics.flush() desde tu script y comprueba que el servidor acepta los eventos.",
   },
   "POGR Integration": {
     title: "Integración con POGR",
