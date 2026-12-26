@@ -157,11 +157,11 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Pag-uulat ng Crash",
-    description: "Gumagana sa Windows at Linux ang mga native crash dump. Kasama na ang module sa mga opisyal na export template mula 0.9.99. Naka-off ito hanggang i-on mo.",
+    description: "Gumagana sa Windows at Linux ang mga native crash dump. Kasama na ang module sa mga opisyal na export template mula 0.9.125. Naka-off ito hanggang i-on mo.",
   },
   "General Analytics": {
     title: "Pangkalahatang Analytics",
-    description: "Puwedeng mag-imbak ng event sa device ang mga opisyal na export template mula 0.9.99. Humingi ng pahintulot, tawagin ang Analytics.flush() sa script at tiyaking tinanggap ng server ang mga event.",
+    description: "Puwedeng mag-imbak ng event sa device ang mga opisyal na export template mula 0.9.125. Humingi ng pahintulot, tawagin ang Analytics.flush() sa script at tiyaking tinanggap ng server ang mga event.",
   },
   "POGR Integration": {
     title: "Integrasyon ng POGR",

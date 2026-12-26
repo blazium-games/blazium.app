@@ -225,7 +225,7 @@ export const en = {
     sentAlt: "The crash reporter after sending: the report id is shown and the report has left the list",
     setupTitle: "Add it to your game",
     setup: [
-      "Export with the official Windows or Linux export templates of Blazium 0.9.99 or newer. They contain the crash reporter, which stays off until you turn it on. A template you build yourself needs crash_reporter=yes.",
+      "Export with the official Windows or Linux export templates of Blazium 0.9.125 or newer. They contain the crash reporter, which stays off until you turn it on. A template you build yourself needs crash_reporter=yes.",
       "When you export, the editor puts the crash reporter next to your game. You can also download it on this page and place it there yourself.",
       "Under application/crash_reporter/ set enabled=true, upload_mode=Sidecar, require_user_consent=true and endpoint=https://api.blazium.online/api/v1/public/crashes.",
       "Copy app_id and build_id from your game's Edit → Builds page on Blazium Games. Neither is a secret, and you don't need a server. Every system, architecture and channel is its own build.",
@@ -234,7 +234,7 @@ export const en = {
     serverNote: "If you run your own game server, it can send crashes, launch events and bug reports with a server key that has Send reports turned on. Keep the key on the server and never put it in the game.",
     coverageTitle: "What works on which platform",
     coverage: [
-      { name: "Native crash dumps from Blazium Engine", where: "Windows and Linux, with the official export templates from 0.9.99" },
+      { name: "Native crash dumps from Blazium Engine", where: "Windows and Linux, with the official export templates from 0.9.125" },
       { name: "Crash reports from your own code", where: "Every platform that can send HTTPS requests" },
       { name: "Launch events", where: "Every platform that can send HTTPS requests" },
       { name: "Bug reports", where: "A ready-made form in the browser player, or your own form over HTTPS. Turn on the bug reporter for the game first." },

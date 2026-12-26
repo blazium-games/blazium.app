@@ -225,7 +225,7 @@ export const vi: PageCopy = {
     sentAlt: "Cửa sổ sau khi gửi: mã báo cáo được hiển thị và báo cáo đã rời khỏi danh sách",
     setupTitle: "Thêm vào game của bạn",
     setup: [
-      "Xuất trò chơi bằng mẫu xuất chính thức cho Windows hoặc Linux của Blazium 0.9.99 trở lên. Các mẫu này có sẵn trình báo cáo crash, và nó luôn tắt cho đến khi bạn bật. Mẫu do bạn tự biên dịch cần crash_reporter=yes.",
+      "Xuất trò chơi bằng mẫu xuất chính thức cho Windows hoặc Linux của Blazium 0.9.125 trở lên. Các mẫu này có sẵn trình báo cáo crash, và nó luôn tắt cho đến khi bạn bật. Mẫu do bạn tự biên dịch cần crash_reporter=yes.",
       "Khi xuất, trình chỉnh sửa đặt trình báo cáo crash cạnh trò chơi của bạn. Bạn cũng có thể tải nó ở trang này và tự đặt vào đó.",
       "Trong application/crash_reporter/, đặt enabled=true, upload_mode=Sidecar, require_user_consent=true và endpoint=https://api.blazium.online/api/v1/public/crashes.",
       "Sao chép app_id và build_id từ trang Edit → Builds của game trên Blazium Games. Cả hai đều không phải thông tin bí mật và bạn không cần máy chủ. Mỗi hệ thống, kiến trúc và kênh là một bản dựng riêng.",
@@ -234,7 +234,7 @@ export const vi: PageCopy = {
     serverNote: "Nếu bạn có máy chủ game riêng, máy chủ đó có thể gửi crash, sự kiện khởi chạy và báo lỗi bằng khóa máy chủ đã bật Send reports. Giữ khóa trên máy chủ và không bao giờ đưa vào game.",
     coverageTitle: "Tính năng theo từng nền tảng",
     coverage: [
-      { name: "Bản kết xuất sự cố từ Blazium Engine", where: "Windows và Linux, với mẫu xuất chính thức từ bản 0.9.99" },
+      { name: "Bản kết xuất sự cố từ Blazium Engine", where: "Windows và Linux, với mẫu xuất chính thức từ bản 0.9.125" },
       { name: "Báo cáo crash từ mã của bạn", where: "Mọi nền tảng gửi được yêu cầu HTTPS" },
       { name: "Sự kiện khởi chạy", where: "Mọi nền tảng gửi được yêu cầu HTTPS" },
       { name: "Báo lỗi", where: "Biểu mẫu có sẵn trong trình chơi trên trình duyệt, hoặc biểu mẫu của bạn qua HTTPS. Hãy bật tính năng báo lỗi cho game trước." },

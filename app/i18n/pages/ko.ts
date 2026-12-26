@@ -225,7 +225,7 @@ export const ko: PageCopy = {
     sentAlt: "보낸 뒤의 충돌 보고 도구: 보고서 ID가 표시되고 보고서는 목록에서 사라졌습니다",
     setupTitle: "게임에 추가하기",
     setup: [
-      "Blazium 0.9.99 이상의 공식 Windows 또는 Linux 내보내기 템플릿으로 내보내세요. 충돌 보고 도구가 들어 있으며, 직접 켜기 전에는 꺼져 있습니다. 직접 빌드한 템플릿에는 crash_reporter=yes가 필요합니다.",
+      "Blazium 0.9.125 이상의 공식 Windows 또는 Linux 내보내기 템플릿으로 내보내세요. 충돌 보고 도구가 들어 있으며, 직접 켜기 전에는 꺼져 있습니다. 직접 빌드한 템플릿에는 crash_reporter=yes가 필요합니다.",
       "내보낼 때 에디터가 충돌 보고 도구를 게임 옆에 넣습니다. 이 페이지에서 내려받아 직접 넣을 수도 있습니다.",
       "application/crash_reporter/에서 enabled=true, upload_mode=Sidecar, require_user_consent=true, endpoint=https://api.blazium.online/api/v1/public/crashes 로 설정하세요.",
       "Blazium Games에서 게임의 Edit → Builds 페이지에 있는 app_id와 build_id를 복사하세요. 둘 다 비밀 정보가 아니며 서버도 필요 없습니다. 시스템, 아키텍처, 채널마다 별개의 빌드입니다.",
@@ -234,7 +234,7 @@ export const ko: PageCopy = {
     serverNote: "직접 운영하는 게임 서버가 있다면 Send reports를 켠 서버 키로 크래시, 실행 이벤트, 버그 신고를 보낼 수 있습니다. 키는 서버에만 보관하고 게임에는 절대 넣지 마세요.",
     coverageTitle: "플랫폼별 지원 범위",
     coverage: [
-      { name: "Blazium Engine의 네이티브 크래시 덤프", where: "Windows와 Linux, 0.9.99 이상의 공식 내보내기 템플릿" },
+      { name: "Blazium Engine의 네이티브 크래시 덤프", where: "Windows와 Linux, 0.9.125 이상의 공식 내보내기 템플릿" },
       { name: "직접 작성한 코드에서 보내는 충돌 보고서", where: "HTTPS 요청을 보낼 수 있는 모든 플랫폼" },
       { name: "실행 이벤트", where: "HTTPS 요청을 보낼 수 있는 모든 플랫폼" },
       { name: "버그 신고", where: "브라우저 플레이어의 기본 양식 또는 HTTPS로 보내는 자체 양식. 먼저 게임의 버그 신고 기능을 켜세요." },

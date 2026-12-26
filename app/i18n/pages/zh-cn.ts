@@ -225,7 +225,7 @@ export const zhCn: PageCopy = {
     sentAlt: "发送后的崩溃报告器：显示了报告编号，该报告已从列表中移除",
     setupTitle: "加入你的游戏",
     setup: [
-      "使用 Blazium 0.9.99 或更高版本的官方 Windows 或 Linux 导出模板导出游戏。模板已包含崩溃报告器，在你开启之前保持关闭。自行编译的模板需要 crash_reporter=yes。",
+      "使用 Blazium 0.9.125 或更高版本的官方 Windows 或 Linux 导出模板导出游戏。模板已包含崩溃报告器，在你开启之前保持关闭。自行编译的模板需要 crash_reporter=yes。",
       "导出时，编辑器会把崩溃报告器放在游戏旁边。你也可以在本页下载并自行放置。",
       "在 application/crash_reporter/ 下设置 enabled=true, upload_mode=Sidecar, require_user_consent=true 和 endpoint=https://api.blazium.online/api/v1/public/crashes。",
       "在 Blazium Games 上打开游戏的 Edit → Builds 页面，复制 app_id 和 build_id。两者都不是机密，也不需要服务器。每个系统、架构和渠道都是单独的构建。",
@@ -234,7 +234,7 @@ export const zhCn: PageCopy = {
     serverNote: "如果你有自己的游戏服务器，它可以使用已开启 Send reports 的服务器密钥发送崩溃、启动事件和问题报告。密钥只能保存在服务器上，切勿放进游戏。",
     coverageTitle: "各平台支持情况",
     coverage: [
-      { name: "Blazium Engine 的原生崩溃转储", where: "Windows 和 Linux，使用 0.9.99 及更高版本的官方导出模板" },
+      { name: "Blazium Engine 的原生崩溃转储", where: "Windows 和 Linux，使用 0.9.125 及更高版本的官方导出模板" },
       { name: "由你自己的代码发送的崩溃报告", where: "所有能发送 HTTPS 请求的平台" },
       { name: "启动事件", where: "所有能发送 HTTPS 请求的平台" },
       { name: "问题报告", where: "浏览器播放器中的现成表单，或通过 HTTPS 发送的自制表单。请先为游戏开启问题报告功能。" },

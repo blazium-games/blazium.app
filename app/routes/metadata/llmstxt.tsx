@@ -23,7 +23,7 @@ const base_content =
 - License: MIT. No royalties, fees or accounts.
 - Editor platforms: Windows (64-bit, 32-bit, ARM64), Linux (64-bit, 32-bit), Android, Meta Quest, PICO and web. C# (.NET) editors for Windows and Linux.
 - Scripting: GDScript, C#, and experimental Luau.
-- Built-in extras compared with Godot: Steam, Discord Social SDK and Activities, Twitch, Kick and OBS clients, an MCP server for AI agents, a multi-user editor, the Autowork test framework, SQLite, CSV/INI/.env files, an HTTP server and RCON. Native crash dumps work on Windows and Linux, and the official export templates include the crash reporter and the Analytics module since 0.9.99. Both stay off until the developer turns them on, and Analytics needs the player's consent. It queues events on the device until the game calls Analytics.flush().
+- Built-in extras compared with Godot: Steam, Discord Social SDK and Activities, Twitch, Kick and OBS clients, an MCP server for AI agents, a multi-user editor, the Autowork test framework, SQLite, CSV/INI/.env files, an HTTP server and RCON. Native crash dumps work on Windows and Linux, and the official export templates include the crash reporter and the Analytics module since 0.9.125. Both stay off until the developer turns them on, and Analytics needs the player's consent. It queues events on the device until the game calls Analytics.flush().
 - Easiest way to start: Blazium Hub (${HOST}/download/hub), a free desktop app for Windows and Linux.
 
 ## Blazium Hub

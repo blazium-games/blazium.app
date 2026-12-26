@@ -225,7 +225,7 @@ export const esEs: PageCopy = {
     sentAlt: "El informador de fallos tras el envío: se muestra el identificador del informe y este ya no está en la lista",
     setupTitle: "Añádelo a tu juego",
     setup: [
-      "Exporta con las plantillas oficiales de Windows o Linux de Blazium 0.9.99 o posterior. Incluyen el informador de fallos, que sigue desactivado hasta que lo actives. Una plantilla compilada por ti necesita crash_reporter=yes.",
+      "Exporta con las plantillas oficiales de Windows o Linux de Blazium 0.9.125 o posterior. Incluyen el informador de fallos, que sigue desactivado hasta que lo actives. Una plantilla compilada por ti necesita crash_reporter=yes.",
       "Al exportar, el editor coloca el informador de fallos junto a tu juego. También puedes descargarlo en esta página y ponerlo ahí tú mismo.",
       "En application/crash_reporter/ establece enabled=true, upload_mode=Sidecar, require_user_consent=true y endpoint=https://api.blazium.online/api/v1/public/crashes.",
       "Copia app_id y build_id desde la página Edit → Builds de tu juego en Blazium Games. Ninguno es secreto y no necesitas un servidor. Cada sistema, arquitectura y canal es una build distinta.",
@@ -234,7 +234,7 @@ export const esEs: PageCopy = {
     serverNote: "Si tienes tu propio servidor de juego, puede enviar fallos, eventos de inicio y avisos de errores con una clave de servidor que tenga activado Send reports. Guarda la clave en el servidor y nunca la incluyas en el juego.",
     coverageTitle: "Qué funciona en cada plataforma",
     coverage: [
-      { name: "Volcados de memoria de Blazium Engine", where: "Windows y Linux, con las plantillas de exportación oficiales desde la 0.9.99" },
+      { name: "Volcados de memoria de Blazium Engine", where: "Windows y Linux, con las plantillas de exportación oficiales desde la 0.9.125" },
       { name: "Informes de fallos desde tu propio código", where: "Cualquier plataforma que pueda enviar peticiones HTTPS" },
       { name: "Eventos de inicio", where: "Cualquier plataforma que pueda enviar peticiones HTTPS" },
       { name: "Avisos de errores", where: "Un formulario ya hecho en el reproductor del navegador, o tu propio formulario por HTTPS. Activa antes el informador de errores del juego." },

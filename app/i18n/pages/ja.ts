@@ -225,7 +225,7 @@ export const ja: PageCopy = {
     sentAlt: "送信後のクラッシュレポーター：レポート ID が表示され、レポートは一覧から消えています",
     setupTitle: "ゲームに組み込む",
     setup: [
-      "Blazium 0.9.99 以降の公式エクスポートテンプレート（Windows または Linux）でエクスポートします。クラッシュレポーターが含まれていますが、有効にするまではオフです。自分でビルドするテンプレートには crash_reporter=yes が必要です。",
+      "Blazium 0.9.125 以降の公式エクスポートテンプレート（Windows または Linux）でエクスポートします。クラッシュレポーターが含まれていますが、有効にするまではオフです。自分でビルドするテンプレートには crash_reporter=yes が必要です。",
       "エクスポート時に、エディターがクラッシュレポーターをゲームと同じ場所に配置します。このページからダウンロードして自分で配置することもできます。",
       "application/crash_reporter/ で enabled=true, upload_mode=Sidecar, require_user_consent=true、endpoint=https://api.blazium.online/api/v1/public/crashes に設定します。",
       "Blazium Games のゲームの Edit → Builds ページから app_id と build_id をコピーします。どちらも秘密情報ではなく、サーバーも不要です。システム、アーキテクチャ、チャンネルごとに別のビルドになります。",
@@ -234,7 +234,7 @@ export const ja: PageCopy = {
     serverNote: "自前のゲームサーバーがある場合は、Send reports を有効にしたサーバーキーで、クラッシュ、起動イベント、バグ報告を送信できます。キーはサーバーに保管し、ゲームには絶対に入れないでください。",
     coverageTitle: "プラットフォーム別の対応状況",
     coverage: [
-      { name: "Blazium Engine のネイティブクラッシュダンプ", where: "Windows と Linux（0.9.99 以降の公式エクスポートテンプレート）" },
+      { name: "Blazium Engine のネイティブクラッシュダンプ", where: "Windows と Linux（0.9.125 以降の公式エクスポートテンプレート）" },
       { name: "自作コードからのクラッシュレポート", where: "HTTPS リクエストを送信できるすべてのプラットフォーム" },
       { name: "起動イベント", where: "HTTPS リクエストを送信できるすべてのプラットフォーム" },
       { name: "バグ報告", where: "ブラウザープレイヤーの既製フォーム、または HTTPS で送る自作フォーム。先にゲームのバグ報告機能を有効にしてください。" },
