@@ -63,7 +63,7 @@ This site is documentation/marketing, not an API service. There are no API keys 
 Blazium (blazium.app) is a free, open-source game engine built on Godot. Blazium Games (https://blazium.games) is a separate indie game store and hosted backend for games made with Godot, Unity, Unreal, or Blazium. You do not need the engine to publish on Blazium Games. Pricing: Free to start; Grow is $29 and Scale is $99 per game per month.
 
 - [Blazium Games](https://blazium.games): Indie game store and hosted backend.
-- [Blazium Games platform overview](${HOST}/platform): What Blazium Games does for players and developers: store, launcher, release channels, payments and payouts, plans (Free, Grow $29, Scale $99 per game per month; $0.25 + 8% per sale), multiplayer lobbies, Scripted API, achievements, crash reports, distribution to other stores, SDKs and MCP servers.
+- [Blazium Games platform overview](${HOST}/platform): What Blazium Games does for players and developers: store, launcher, release channels, payments and payouts, plans (Free, Grow $29, Scale $99 per game per month; the buyer pays a service fee of 8% + $0.25 on top of the price, and developers pay a fee only when they cash out), multiplayer lobbies, Scripted API, achievements, crash reports, distribution to other stores, SDKs and MCP servers.
 - [Blazium Games Launcher](https://blazium.games/app): Desktop app for players on Windows and Linux. Source: https://github.com/blazium-games/games_launcher
 - [Blazium Games guides](https://blazium.games/guides): How to sell an indie game, host a web build, and more.
 

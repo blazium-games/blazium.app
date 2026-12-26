@@ -38,10 +38,12 @@
   text-wrap-style: balance;
 
   @media (width < 1000px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   h1 {
+    hyphens: auto;
+    overflow-wrap: break-word;
     margin-top: var(--spacing-2xs);
     font-size: 3.25rem;
   }

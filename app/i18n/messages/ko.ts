@@ -79,7 +79,7 @@ export const ko = {
     getBuild: (build: string, version: string, dotnet: boolean) => `${build} ${version}${dotnet ? " .NET" : ""} 받기`,
     viewChangelog: "변경 이력 보기",
     exportTemplates: "내보내기 템플릿",
-    exportBody: "지원하는 모든 플랫폼으로 게임을 내보내는 데 사용합니다.",
+    exportBody: "지원하는 모든 플랫폼으로 게임을 내보내는 데 사용합니다. 파일이 큽니다. 약 1.55 GB이며 .NET용은 1.3 GB입니다.",
     getFor: (build: string, version: string) => `${build} ${version} 받기`,
     getForDotnet: (build: string, version: string) => `${build} ${version} .NET 받기`,
     alsoOn: "다른 곳에서도 받기",

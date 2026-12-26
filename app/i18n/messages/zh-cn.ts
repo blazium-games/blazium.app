@@ -79,7 +79,7 @@ export const zhCn = {
     getBuild: (build: string, version: string, dotnet: boolean) => `获取 ${build} ${version}${dotnet ? " .NET" : ""}`,
     viewChangelog: "查看更新日志",
     exportTemplates: "导出模板",
-    exportBody: "用于把游戏导出到所有受支持的平台。",
+    exportBody: "用于把游戏导出到所有受支持的平台。文件较大：约 1.55 GB，.NET 版本为 1.3 GB。",
     getFor: (build: string, version: string) => `获取 ${build} ${version}`,
     getForDotnet: (build: string, version: string) => `获取 ${build} ${version} .NET`,
     alsoOn: "也可在此获取",
