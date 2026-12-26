@@ -101,7 +101,7 @@ export const ja = {
     cliScreenshot: "Blazium CLI のスクリーンショット",
     standaloneEditor: "スタンドアロンエディタ",
     verifyTitle: "ダウンロードを検証する",
-    verifyBody: "Windows版エディターはDivine Gamesによりコード署名され、macOS版エディターは署名済みでAppleの公証を受けています。ファイルのハッシュを下記、またはこのリリースの全ファイルを記載したchecksum.txtと比較してください。",
+    verifyBody: "Windows版エディターはDivine Gamesによりコード署名されています。ファイルのハッシュを下記、またはこのリリースの全ファイルを記載したchecksum.txtと比較してください。",
     allChecksums: "すべてのチェックサム (checksum.txt)",
   },
   news: {

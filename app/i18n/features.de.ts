@@ -25,7 +25,7 @@ export const featureCategories = {
 export const features = {
   "Visual Editor": {
     title: "Visueller Editor",
-    description: "Der funktionsreiche visuelle Editor bietet eine integrierte Entwicklungsumgebung für Linux, macOS und Windows. Mehrere Entwickler können dasselbe Projekt gleichzeitig und in Echtzeit bearbeiten. Außerdem gibt es Fernsteuerungsprotokolle, eine MCP-Server-Anbindung für KI-Agenten mit Hunderten von Werkzeugen und die Möglichkeit, den kompletten Editor im VR-Modus auszuführen.",
+    description: "Der funktionsreiche visuelle Editor bietet eine integrierte Entwicklungsumgebung für Linux und Windows. Mehrere Entwickler können dasselbe Projekt gleichzeitig und in Echtzeit bearbeiten. Außerdem gibt es Fernsteuerungsprotokolle, eine MCP-Server-Anbindung für KI-Agenten mit Hunderten von Werkzeugen und die Möglichkeit, den kompletten Editor im VR-Modus auszuführen. Die letzte Version mit einem Editor für macOS ist 0.5.68. Spiele lassen sich weiterhin für macOS exportieren.",
   },
   "MCP Integration": {
     title: "MCP-Integration",

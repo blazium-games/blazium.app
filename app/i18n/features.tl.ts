@@ -25,7 +25,7 @@ export const featureCategories = {
 export const features = {
   "Visual Editor": {
     title: "Biswal na Editor",
-    description: "Ang kumpletong biswal na editor ay isang pinagsamang kapaligiran sa pagde-develop na magagamit sa Linux, macOS, at Windows. Kasama rito ang real-time na sabayang pag-edit ng maraming user para makapagtrabaho nang sabay ang ilang developer sa iisang proyekto, mga protocol ng malayuang kontrol, integrasyon ng server ng MCP para sa mga AI agent na may daan-daang tool, at ang kakayahang patakbuhin ang buong editor sa mode na VR.",
+    description: "Ang kumpletong biswal na editor ay isang pinagsamang kapaligiran sa pagde-develop na magagamit sa Linux at Windows. Kasama rito ang real-time na sabayang pag-edit ng maraming user para makapagtrabaho nang sabay ang ilang developer sa iisang proyekto, mga protocol ng malayuang kontrol, integrasyon ng server ng MCP para sa mga AI agent na may daan-daang tool, at ang kakayahang patakbuhin ang buong editor sa mode na VR. Ang huling release na may editor para sa macOS ay 0.5.68. Maaari pa ring i-export ang mga laro para sa macOS.",
   },
   "MCP Integration": {
     title: "Integrasyon ng MCP",

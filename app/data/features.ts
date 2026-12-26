@@ -20,7 +20,7 @@ export const featuresList = {
   "Developer Tools": [{
     img: "/images/features/editor.webp",
     title: "Visual Editor",
-    description: "The full-featured visual editor provides an integrated development environment available on Linux, macOS, and Windows. It includes multi-user real-time collaborative editing so multiple developers can work simultaneously on the same project, remote control protocols, MCP server integration for AI agents with hundreds of tools, and the ability to run the complete editor in VR mode.",
+    description: "The full-featured visual editor provides an integrated development environment available on Linux and Windows. It includes multi-user real-time collaborative editing so multiple developers can work simultaneously on the same project, remote control protocols, MCP server integration for AI agents with hundreds of tools, and the ability to run the complete editor in VR mode. The last release with an editor for macOS is 0.5.68. Games can still be exported for macOS.",
   }, {
     img: "/images/hub/projects.webp",
     title: "Blazium Hub",

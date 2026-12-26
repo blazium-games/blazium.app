@@ -25,7 +25,7 @@ export const featureCategories = {
 export const features = {
   "Visual Editor": {
     title: "Editor visual",
-    description: "O editor visual completo oferece um ambiente de desenvolvimento integrado disponível no Linux, no macOS e no Windows. Ele inclui edição colaborativa em tempo real para vários usuários, para que vários desenvolvedores possam trabalhar ao mesmo tempo no mesmo projeto, protocolos de controle remoto, integração com servidor MCP para agentes de IA com centenas de ferramentas e a capacidade de executar o editor inteiro no modo VR.",
+    description: "O editor visual completo oferece um ambiente de desenvolvimento integrado disponível no Linux e no Windows. Ele inclui edição colaborativa em tempo real para vários usuários, para que vários desenvolvedores possam trabalhar ao mesmo tempo no mesmo projeto, protocolos de controle remoto, integração com servidor MCP para agentes de IA com centenas de ferramentas e a capacidade de executar o editor inteiro no modo VR. A última versão com um editor para macOS é a 0.5.68. Os jogos ainda podem ser exportados para macOS.",
   },
   "MCP Integration": {
     title: "Integração com MCP",

@@ -101,7 +101,7 @@ export const ko = {
     cliScreenshot: "Blazium CLI의 스크린샷",
     standaloneEditor: "독립 실행형 에디터",
     verifyTitle: "다운로드 확인",
-    verifyBody: "Windows 에디터는 Divine Games의 코드 서명이 되어 있고, macOS 에디터는 서명 후 Apple의 공증을 받았습니다. 파일의 해시를 아래 값이나, 이 릴리스의 모든 파일이 담긴 checksum.txt와 비교하세요.",
+    verifyBody: "Windows 에디터는 Divine Games의 코드 서명이 되어 있습니다. 파일의 해시를 아래 값이나, 이 릴리스의 모든 파일이 담긴 checksum.txt와 비교하세요.",
     allChecksums: "모든 체크섬 (checksum.txt)",
   },
   news: {

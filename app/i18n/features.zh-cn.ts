@@ -25,7 +25,7 @@ export const featureCategories = {
 export const features = {
   "Visual Editor": {
     title: "可视化编辑器",
-    description: "这套功能完备的可视化编辑器是可在 Linux、macOS 和 Windows 上使用的集成开发环境。它支持多用户实时协作编辑，多名开发者可以同时处理同一个项目；还包含远程控制协议、面向 AI 智能体的 MCP 服务器集成（提供数百个工具），以及在 VR 模式下运行完整编辑器的能力。",
+    description: "这套功能完备的可视化编辑器是可在 Linux 和 Windows 上使用的集成开发环境。它支持多用户实时协作编辑，多名开发者可以同时处理同一个项目；还包含远程控制协议、面向 AI 智能体的 MCP 服务器集成（提供数百个工具），以及在 VR 模式下运行完整编辑器的能力。最后一个提供 macOS 编辑器的版本是 0.5.68。游戏仍可导出到 macOS。",
   },
   "MCP Integration": {
     title: "MCP 集成",

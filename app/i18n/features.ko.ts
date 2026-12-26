@@ -25,7 +25,7 @@ export const featureCategories = {
 export const features = {
   "Visual Editor": {
     title: "비주얼 에디터",
-    description: "기능이 풍부한 비주얼 에디터는 Linux, macOS, Windows에서 사용할 수 있는 통합 개발 환경을 제공합니다. 여러 개발자가 같은 프로젝트에서 동시에 작업할 수 있는 다중 사용자 실시간 협업 편집, 원격 제어 프로토콜, 수백 가지 도구를 갖춘 AI 에이전트용 MCP 서버 연동, 그리고 에디터 전체를 VR 모드로 실행하는 기능을 포함합니다.",
+    description: "기능이 풍부한 비주얼 에디터는 Linux와 Windows에서 사용할 수 있는 통합 개발 환경을 제공합니다. 여러 개발자가 같은 프로젝트에서 동시에 작업할 수 있는 다중 사용자 실시간 협업 편집, 원격 제어 프로토콜, 수백 가지 도구를 갖춘 AI 에이전트용 MCP 서버 연동, 그리고 에디터 전체를 VR 모드로 실행하는 기능을 포함합니다. macOS용 에디터가 있는 마지막 릴리스는 0.5.68입니다. 게임은 계속 macOS용으로 내보낼 수 있습니다.",
   },
   "MCP Integration": {
     title: "MCP 연동",

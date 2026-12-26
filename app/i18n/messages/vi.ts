@@ -101,7 +101,7 @@ export const vi = {
     cliScreenshot: "Ảnh chụp màn hình Blazium CLI",
     standaloneEditor: "Trình soạn thảo độc lập",
     verifyTitle: "Xác minh bản tải xuống",
-    verifyBody: "Trình chỉnh sửa Windows được Divine Games ký mã, còn trình chỉnh sửa macOS được ký và Apple công chứng. Hãy so sánh mã băm của tệp với mã bên dưới, hoặc với checksum.txt, nơi liệt kê mọi tệp trong bản phát hành này.",
+    verifyBody: "Trình chỉnh sửa Windows được Divine Games ký mã. Hãy so sánh mã băm của tệp với mã bên dưới, hoặc với checksum.txt, nơi liệt kê mọi tệp trong bản phát hành này.",
     allChecksums: "Tất cả mã kiểm tra (checksum.txt)",
   },
   news: {

@@ -101,7 +101,7 @@ export const de = {
     cliScreenshot: "Screenshot von Blazium CLI",
     standaloneEditor: "Eigenständiger Editor",
     verifyTitle: "Download prüfen",
-    verifyBody: "Windows-Editoren sind von Divine Games codesigniert, macOS-Editoren sind signiert und von Apple notarisiert. Vergleiche den Hash der Datei mit dem unten oder mit checksum.txt, die jede Datei dieser Version auflistet.",
+    verifyBody: "Windows-Editoren sind von Divine Games codesigniert. Vergleiche den Hash der Datei mit dem unten oder mit checksum.txt, die jede Datei dieser Version auflistet.",
     allChecksums: "Alle Prüfsummen (checksum.txt)",
   },
   news: {
