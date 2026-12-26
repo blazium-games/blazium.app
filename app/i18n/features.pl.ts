@@ -25,7 +25,7 @@ export const featureCategories = {
 export const features = {
   "Visual Editor": {
     title: "Edytor wizualny",
-    description: "Rozbudowany edytor wizualny to zintegrowane środowisko programistyczne dostępne w systemach Linux, macOS i Windows. Obejmuje wieloosobową edycję współpracującą w czasie rzeczywistym, dzięki której wielu twórców może jednocześnie pracować nad tym samym projektem, protokoły zdalnego sterowania, integrację serwera MCP dla agentów AI z setkami narzędzi oraz możliwość uruchomienia całego edytora w trybie VR.",
+    description: "Rozbudowany edytor wizualny to zintegrowane środowisko programistyczne dostępne w systemach Linux i Windows. Obejmuje wieloosobową edycję współpracującą w czasie rzeczywistym, dzięki której wielu twórców może jednocześnie pracować nad tym samym projektem, protokoły zdalnego sterowania, integrację serwera MCP dla agentów AI z setkami narzędzi oraz możliwość uruchomienia całego edytora w trybie VR. Ostatnie wydanie z edytorem dla macOS to 0.5.68. Gry nadal można eksportować na macOS.",
   },
   "MCP Integration": {
     title: "Integracja MCP",

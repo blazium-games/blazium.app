@@ -25,7 +25,7 @@ export const featureCategories = {
 export const features = {
   "Visual Editor": {
     title: "Trình soạn thảo trực quan",
-    description: "Trình soạn thảo trực quan đầy đủ tính năng cung cấp môi trường phát triển tích hợp, dùng được trên Linux, macOS và Windows. Trình soạn thảo có chỉnh sửa cộng tác thời gian thực cho nhiều người dùng, để nhiều nhà phát triển có thể làm việc đồng thời trên cùng một dự án, cùng các giao thức điều khiển từ xa, tích hợp máy chủ MCP cho tác nhân AI với hàng trăm công cụ, và khả năng chạy toàn bộ trình soạn thảo ở chế độ VR.",
+    description: "Trình soạn thảo trực quan đầy đủ tính năng cung cấp môi trường phát triển tích hợp, dùng được trên Linux và Windows. Trình soạn thảo có chỉnh sửa cộng tác thời gian thực cho nhiều người dùng, để nhiều nhà phát triển có thể làm việc đồng thời trên cùng một dự án, cùng các giao thức điều khiển từ xa, tích hợp máy chủ MCP cho tác nhân AI với hàng trăm công cụ, và khả năng chạy toàn bộ trình soạn thảo ở chế độ VR. Bản phát hành cuối cùng có trình soạn thảo cho macOS là 0.5.68. Bạn vẫn có thể xuất trò chơi cho macOS.",
   },
   "MCP Integration": {
     title: "Tích hợp MCP",

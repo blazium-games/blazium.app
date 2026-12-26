@@ -101,7 +101,7 @@ export const esEs = {
     cliScreenshot: "Captura de pantalla de Blazium CLI",
     standaloneEditor: "Editor independiente",
     verifyTitle: "Verifica tu descarga",
-    verifyBody: "Los editores de Windows están firmados por Divine Games, y los de macOS están firmados y notarizados por Apple. Compara el hash del archivo con el de abajo o con checksum.txt, que recoge todos los archivos de esta versión.",
+    verifyBody: "Los editores de Windows están firmados por Divine Games. Compara el hash del archivo con el de abajo o con checksum.txt, que recoge todos los archivos de esta versión.",
     allChecksums: "Todas las sumas de comprobación (checksum.txt)",
   },
   news: {

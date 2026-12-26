@@ -25,7 +25,7 @@ export const featureCategories = {
 export const features = {
   "Visual Editor": {
     title: "ビジュアルエディタ",
-    description: "Linux、macOS、Windows で使える、機能一式を備えたビジュアルエディタです。複数の開発者が同じプロジェクトを同時に編集できるマルチユーザーのリアルタイム共同編集、リモート制御プロトコル、数百のツールを備えた AI エージェント向け MCP サーバー連携、そしてエディタ全体を VR で動かす機能を備えています。",
+    description: "Linux と Windows で使える、機能一式を備えたビジュアルエディタです。複数の開発者が同じプロジェクトを同時に編集できるマルチユーザーのリアルタイム共同編集、リモート制御プロトコル、数百のツールを備えた AI エージェント向け MCP サーバー連携、そしてエディタ全体を VR で動かす機能を備えています。macOS 版エディタがある最後のリリースは 0.5.68 です。ゲームは引き続き macOS 向けに出力できます。",
   },
   "MCP Integration": {
     title: "MCP 連携",
