@@ -79,7 +79,7 @@ export const ru = {
     getBuild: (build: string, version: string, dotnet: boolean) => `Скачать: ${build} ${version}${dotnet ? " .NET" : ""}`,
     viewChangelog: "Смотреть историю изменений",
     exportTemplates: "Шаблоны экспорта",
-    exportBody: "Нужны, чтобы экспортировать ваши игры на все поддерживаемые платформы.",
+    exportBody: "Нужны, чтобы экспортировать ваши игры на все поддерживаемые платформы. Файл большой: около 1,55 ГБ, а для .NET — 1,3 ГБ.",
     getFor: (build: string, version: string) => `Скачать для: ${build} ${version}`,
     getForDotnet: (build: string, version: string) => `Скачать для: ${build} ${version} .NET`,
     alsoOn: "Также на",

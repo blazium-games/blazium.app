@@ -79,7 +79,7 @@ export const ptBr = {
     getBuild: (build: string, version: string, dotnet: boolean) => `Baixar ${build} ${version}${dotnet ? " .NET" : ""}`,
     viewChangelog: "Ver o histórico de alterações",
     exportTemplates: "Modelos de exportação",
-    exportBody: "Usados para exportar os seus jogos para todas as plataformas compatíveis.",
+    exportBody: "Usados para exportar os seus jogos para todas as plataformas compatíveis. O arquivo é grande: cerca de 1,55 GB, ou 1,3 GB para .NET.",
     getFor: (build: string, version: string) => `Baixar para ${build} ${version}`,
     getForDotnet: (build: string, version: string) => `Baixar para ${build} ${version} .NET`,
     alsoOn: "Também em",

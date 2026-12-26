@@ -79,7 +79,7 @@ export const uk = {
     getBuild: (build: string, version: string, dotnet: boolean) => `Отримати ${build} ${version}${dotnet ? " .NET" : ""}`,
     viewChangelog: "Журнал змін",
     exportTemplates: "Шаблони експорту",
-    exportBody: "Потрібні, щоб експортувати ваші ігри на всі підтримувані платформи.",
+    exportBody: "Потрібні, щоб експортувати ваші ігри на всі підтримувані платформи. Файл великий: близько 1,55 ГБ, а для .NET — 1,3 ГБ.",
     getFor: (build: string, version: string) => `Отримати для ${build} ${version}`,
     getForDotnet: (build: string, version: string) => `Отримати для ${build} ${version} .NET`,
     alsoOn: "Також на",

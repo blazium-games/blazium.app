@@ -79,7 +79,7 @@ export const esEs = {
     getBuild: (build: string, version: string, dotnet: boolean) => `Obtener ${build} ${version}${dotnet ? " .NET" : ""}`,
     viewChangelog: "Consultar el registro de cambios",
     exportTemplates: "Plantillas de exportación",
-    exportBody: "Sirven para exportar tus juegos a todas las plataformas admitidas.",
+    exportBody: "Sirven para exportar tus juegos a todas las plataformas admitidas. El archivo es grande: unos 1,55 GB, o 1,3 GB para .NET.",
     getFor: (build: string, version: string) => `Obtener para ${build} ${version}`,
     getForDotnet: (build: string, version: string) => `Obtener para ${build} ${version} .NET`,
     alsoOn: "También disponible en",

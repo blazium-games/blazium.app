@@ -79,7 +79,7 @@ export const tl = {
     getBuild: (build: string, version: string, dotnet: boolean) => `Kunin ang ${build} ${version}${dotnet ? " .NET" : ""}`,
     viewChangelog: "Tingnan ang talaan ng pagbabago",
     exportTemplates: "Mga template sa pag-export",
-    exportBody: "Ginagamit para i-export ang mga laro mo sa lahat ng suportadong platform.",
+    exportBody: "Ginagamit para i-export ang mga laro mo sa lahat ng suportadong platform. Malaki ang file: mga 1.55 GB, o 1.3 GB para sa .NET.",
     getFor: (build: string, version: string) => `Kunin para sa ${build} ${version}`,
     getForDotnet: (build: string, version: string) => `Kunin para sa ${build} ${version} .NET`,
     alsoOn: "Makukuha rin sa",

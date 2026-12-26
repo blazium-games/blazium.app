@@ -79,7 +79,7 @@ export const esMx = {
     getBuild: (build: string, version: string, dotnet: boolean) => `Descargar ${build} ${version}${dotnet ? " .NET" : ""}`,
     viewChangelog: "Ver el registro de cambios",
     exportTemplates: "Plantillas de exportación",
-    exportBody: "Se usan para exportar tus juegos a todas las plataformas compatibles.",
+    exportBody: "Se usan para exportar tus juegos a todas las plataformas compatibles. El archivo es grande: unos 1,55 GB, o 1,3 GB para .NET.",
     getFor: (build: string, version: string) => `Descargar para ${build} ${version}`,
     getForDotnet: (build: string, version: string) => `Descargar para ${build} ${version} .NET`,
     alsoOn: "También en",

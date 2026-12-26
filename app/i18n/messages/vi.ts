@@ -79,7 +79,7 @@ export const vi = {
     getBuild: (build: string, version: string, dotnet: boolean) => `Tải bản ${build} ${version}${dotnet ? " .NET" : ""}`,
     viewChangelog: "Xem nhật ký thay đổi",
     exportTemplates: "Mẫu xuất",
-    exportBody: "Dùng để xuất trò chơi của bạn ra mọi nền tảng được hỗ trợ.",
+    exportBody: "Dùng để xuất trò chơi của bạn ra mọi nền tảng được hỗ trợ. Tệp khá lớn: khoảng 1,55 GB, hoặc 1,3 GB cho .NET.",
     getFor: (build: string, version: string) => `Tải cho bản ${build} ${version}`,
     getForDotnet: (build: string, version: string) => `Tải cho bản ${build} ${version} .NET`,
     alsoOn: "Cũng có trên",

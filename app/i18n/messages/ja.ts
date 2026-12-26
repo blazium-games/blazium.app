@@ -79,7 +79,7 @@ export const ja = {
     getBuild: (build: string, version: string, dotnet: boolean) => `${build} ${version}${dotnet ? " .NET" : ""} を入手`,
     viewChangelog: "変更履歴を見る",
     exportTemplates: "エクスポートテンプレート",
-    exportBody: "対応するすべてのプラットフォームへゲームを書き出すために使います。",
+    exportBody: "対応するすべてのプラットフォームへゲームを書き出すために使います。ファイルは大きく、約 1.55 GB です（.NET 版は 1.3 GB）。",
     getFor: (build: string, version: string) => `${build} ${version} を入手`,
     getForDotnet: (build: string, version: string) => `${build} ${version} .NET を入手`,
     alsoOn: "こちらでも入手",
