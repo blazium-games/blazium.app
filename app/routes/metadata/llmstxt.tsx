@@ -51,6 +51,7 @@ This site is documentation/marketing, not an API service. There are no API keys 
 
 ### How to read it efficiently
 
+- AI assistants may read, quote and summarize every public page, and AI models may be trained on them. ${HOST}/robots.txt says the same (Content-Signal: search=yes, ai-input=yes, ai-train=yes). Please link to the page that you used.
 - Prefer the live site pages for the most current feature descriptions and news.
 - Official class reference, tutorials, and deeper technical docs live at ${LINKS.documentation} (Blazium-specific) and the corresponding Godot documentation for the base version.
 - Source code and issues: ${LINKS.engine_repo}

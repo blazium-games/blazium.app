@@ -12,6 +12,8 @@ FROM node:24-alpine AS build-env
 COPY . /app/
 COPY --from=development-dependencies-env /app/node_modules /app/node_modules
 WORKDIR /app
+# DigitalOcean hands a build setting to this file only when it is named here.
+ARG VITE_PAGE_HEALTH_URL
 RUN npm run build
 
 FROM node:24-alpine
