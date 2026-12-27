@@ -1,6 +1,8 @@
+import type { ChangeEvent } from "react";
 import type { Route } from "./+types/download-editor";
 import style from "css/download-editor.module.css";
 import { MetaTags, absoluteUrl } from "comps/metatags";
+import { SITE_ORIGIN } from "~/lib/siteUrl";
 import { ENGINE_ID, engineNode } from "~/lib/schema";
 import { getArchs, getBuildsData, getOsList, getVersions, hasDotnetSupport } from "~/components/builds_data.server";
 import { getIconOS, getPrettyArch, getPrettyOS, type BuildType, type VersionData } from "~/types";
@@ -49,7 +51,7 @@ export const markdown = serverOnly$(async () => {
 `### ${entry.version}
 
 - [changelog](${entry.changelog_url})
-- [checksum.txt](https://cdn.blazium.app/${entry.deploy_type}/${entry.version}/checksum.txt)
+- [checksum.txt](${SITE_ORIGIN}/api/checksums/${entry.deploy_type}/${entry.version}/checksum.txt)
 
 #### Files
 
@@ -128,6 +130,16 @@ export default ({ loaderData }: Route.ComponentProps) => {
   const data = fetcher.data ?? loaderData;
   const { m, p, lp, locale } = useI18n();
   const origin = (useRouteLoaderData("root") as { origin?: string } | undefined)?.origin ?? "https://blazium.app";
+  const selectBuild = (event: ChangeEvent<HTMLSelectElement>) => {
+    if (event.currentTarget.form) fetcher.submit(event.currentTarget.form, { method: "POST" });
+  };
+  // Switching channels can replace the entire list of options. Keep each
+  // selector in sync with the build used for the download and its checksums.
+  const selection = (name: string, value: string) => ({
+    name,
+    value: fetcher.formData?.get(name)?.toString() ?? value,
+    onChange: selectBuild,
+  });
   const buildLabel = data.buildType === "nightly" ? m.download.nightly : m.download.release;
 
   return <>
@@ -161,10 +173,10 @@ export default ({ loaderData }: Route.ComponentProps) => {
               <input type="radio" name="build_type" value="nightly" />
             </label>
           </fieldset>
-          <fieldset onChange={(e) => fetcher.submit(e.currentTarget.form, { method: "POST" })}>
+          <fieldset>
             <label>
               <span>{m.download.version}</span>
-              <select name="version">
+              <select {...selection("version", data.version)}>
                 {data.options.versions.map(version => (
                   <option key={version} value={version}>{version}</option>
                 ))}
@@ -172,7 +184,7 @@ export default ({ loaderData }: Route.ComponentProps) => {
             </label>
             <label>
               <span>{m.download.operatingSystem}</span>
-              <select name="os">
+              <select {...selection("os", data.os ?? "")}>
                 {data.options.osList.map(os => (
                   <option key={os} value={os}>{getPrettyOS(os)}</option>
                 ))}
@@ -181,7 +193,7 @@ export default ({ loaderData }: Route.ComponentProps) => {
             {data.options.archs.length > 0 && (
               <label>
                 <span>{m.download.architecture}</span>
-                <select name="arch">
+                <select {...selection("arch", data.arch ?? "")}>
                   {data.options.archs.map(arch => (
                     <option key={arch} value={arch}>{getPrettyArch(arch, locale)}</option>
                   ))}
@@ -191,7 +203,7 @@ export default ({ loaderData }: Route.ComponentProps) => {
             {data.options.supportsDotnet && (
               <label>
                 <span>{m.download.csharp}</span>
-                <select name="dotnet">
+                <select {...selection("dotnet", data.dotnet ? "yes" : "no")}>
                   <option value="no">{m.download.no}</option>
                   <option value="yes">{m.download.yes}</option>
                 </select>
@@ -212,7 +224,7 @@ export default ({ loaderData }: Route.ComponentProps) => {
           <h2>{m.download.verifyTitle}</h2>
           <p>{m.download.verifyBody}</p>
           {data.sha256 && <p><small>SHA-256</small> <code>{data.sha256}</code></p>}
-          <Link to={`https://cdn.blazium.app/${data.buildType}/${data.version}/checksum.txt`} className="button secondary">{m.download.allChecksums}</Link>
+          <a href={`${import.meta.env.BASE_URL === "/" ? "" : SITE_ORIGIN}/api/checksums/${data.buildType}/${data.version}/checksum.txt`} className="button secondary">{m.download.allChecksums}</a>
         </section>
         <div>
           <div>

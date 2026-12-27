@@ -55,6 +55,7 @@ export default [
   ),
 
   ...prefix("api", [
+    route("checksums/:channel/:version/checksum.txt", "routes/api-checksums.ts"),
     route("mirrorlist/:version.json", "routes/api-mirrorlist.tsx"),
     route(":version.json", "routes/api-versions.tsx"),
   ]),
