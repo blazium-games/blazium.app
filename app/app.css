@@ -1,4 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+/* Fonts come from our own site: another host would get every visitor's address. Licences: public/licenses. */
+@import "@fontsource-variable/inter/opsz.css";
+@import "@fontsource-variable/inter/opsz-italic.css";
+@import "@fontsource-variable/roboto/wght.css";
+@import "@fontsource-variable/roboto/wght-italic.css";
 
 html {
   --hue: 295;
@@ -16,8 +20,8 @@ html {
   --color-success: oklch(0.7 0.18 160);
   --color-info: oklch(0.7 0.18 260);
 
-  --font-f-heading: "Roboto", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
-  --font-f-text: "Inter", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
+  --font-f-heading: "Roboto Variable", "Noto Sans JP Variable", "Noto Sans SC Variable", "Noto Sans TC Variable", "Noto Sans KR Variable", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
+  --font-f-text: "Inter Variable", "Noto Sans JP Variable", "Noto Sans SC Variable", "Noto Sans TC Variable", "Noto Sans KR Variable", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
 
   --font-s-h1: 2.500rem;
   --font-s-h2: 2.250rem;
