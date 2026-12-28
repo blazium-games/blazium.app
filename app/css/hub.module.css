@@ -96,6 +96,22 @@
   }
 }
 
+.portable {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-s);
+  padding-top: var(--spacing-s);
+  border-top: var(--card-border);
+  overflow-wrap: anywhere;
+
+  > code, > small, > p {
+    flex-basis: 100%;
+    min-width: 0;
+    white-space: normal;
+  }
+}
+
 .links {
   margin-top: var(--spacing-m);
   display: flex;
