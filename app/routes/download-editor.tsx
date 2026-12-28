@@ -114,15 +114,18 @@ export async function action({ request }: Route.LoaderArgs) {
 }
 
 function SizeSpan({ bytes }: { bytes: number }) {
+  const { intl } = useI18n();
   const FORMATS = ["Bytes", "KB", "MB", "GB"];
 
   let i = 0;
-  while (1024 <= bytes) {
+  while (1024 <= bytes && i < FORMATS.length - 1) {
     bytes /= 1024;
     ++i;
   }
 
-  return (<span>{(i ? bytes.toFixed(1) : bytes) + " " + FORMATS[i]}</span>);
+  const digits = i === 0 ? 0 : 1;
+  const amount = bytes.toLocaleString(intl, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  return <span>{amount} {FORMATS[i]}</span>;
 }
 
 export default ({ loaderData }: Route.ComponentProps) => {
