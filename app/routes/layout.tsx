@@ -7,6 +7,7 @@ import { publicAsset } from "~/lib/publicAsset";
 import { LOCALE_META, LOCALES, localeCookie, localizePath, type Locale } from "~/i18n/locale";
 import { useI18n } from "~/i18n/use-i18n";
 import { connectors } from "~/i18n/connectors";
+import { cookies } from "~/i18n/cookies";
 import { gameHealth } from "~/i18n/gameHealth";
 
 const logoSrc = publicAsset("/images/Brand Kit/Logo/SVG/Blazium_Logo.svg");
@@ -123,6 +124,7 @@ export const Footer = () => {
           <Link to={lp("/developers")}>{m.nav.developers}</Link>
           <Link to={lp("/brand-kit")}>{m.nav.brandKit}</Link>
           <Link to={lp("/data")}>{p.dataConsent.title}</Link>
+          <Link to={`${lp("/data")}#cookies`}>{cookies[locale].nav}</Link>
         </div>
         <div>
           <h2>{m.nav.followUs}</h2>
