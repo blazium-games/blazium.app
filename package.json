@@ -24,6 +24,12 @@
     "vite-env-only": "^3.0.3"
   },
   "devDependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/noto-sans-jp": "^6.0.0",
+    "@fontsource-variable/noto-sans-kr": "^6.0.0",
+    "@fontsource-variable/noto-sans-sc": "^6.0.0",
+    "@fontsource-variable/noto-sans-tc": "^6.0.0",
+    "@fontsource-variable/roboto": "^6.0.1",
     "@react-router/dev": "^8.3.1",
     "@types/node": "^26.5.1",
     "@types/react": "^19.3.0",

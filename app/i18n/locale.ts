@@ -26,18 +26,13 @@ export type LocaleMeta = {
   ogLocale: string;
   intl: string;
   label: string;
-  fontHref?: string;
 };
-
-function noto(family: string) {
-  return `https://fonts.googleapis.com/css2?family=${family}:wght@400;500;600;700&display=swap`;
-}
 
 export const LOCALE_META: Record<Locale, LocaleMeta> = {
   en: { id: "en", htmlLang: "en", ogLocale: "en_US", intl: "en-US", label: "English" },
-  ja: { id: "ja", htmlLang: "ja", ogLocale: "ja_JP", intl: "ja-JP", label: "日本語", fontHref: noto("Noto+Sans+JP") },
-  "zh-cn": { id: "zh-cn", htmlLang: "zh-Hans", ogLocale: "zh_CN", intl: "zh-CN", label: "中文（简体）", fontHref: noto("Noto+Sans+SC") },
-  ko: { id: "ko", htmlLang: "ko", ogLocale: "ko_KR", intl: "ko-KR", label: "한국어", fontHref: noto("Noto+Sans+KR") },
+  ja: { id: "ja", htmlLang: "ja", ogLocale: "ja_JP", intl: "ja-JP", label: "日本語" },
+  "zh-cn": { id: "zh-cn", htmlLang: "zh-Hans", ogLocale: "zh_CN", intl: "zh-CN", label: "中文（简体）" },
+  ko: { id: "ko", htmlLang: "ko", ogLocale: "ko_KR", intl: "ko-KR", label: "한국어" },
   ru: { id: "ru", htmlLang: "ru", ogLocale: "ru_RU", intl: "ru-RU", label: "Русский" },
   uk: { id: "uk", htmlLang: "uk", ogLocale: "uk_UA", intl: "uk-UA", label: "Українська" },
   "es-mx": { id: "es-mx", htmlLang: "es-MX", ogLocale: "es_MX", intl: "es-MX", label: "Español (México)" },
@@ -46,7 +41,7 @@ export const LOCALE_META: Record<Locale, LocaleMeta> = {
   de: { id: "de", htmlLang: "de", ogLocale: "de_DE", intl: "de-DE", label: "Deutsch" },
   fr: { id: "fr", htmlLang: "fr", ogLocale: "fr_FR", intl: "fr-FR", label: "Français" },
   pl: { id: "pl", htmlLang: "pl", ogLocale: "pl_PL", intl: "pl-PL", label: "Polski" },
-  "zh-tw": { id: "zh-tw", htmlLang: "zh-Hant", ogLocale: "zh_TW", intl: "zh-TW", label: "中文（繁體）", fontHref: noto("Noto+Sans+TC") },
+  "zh-tw": { id: "zh-tw", htmlLang: "zh-Hant", ogLocale: "zh_TW", intl: "zh-TW", label: "中文（繁體）" },
   vi: { id: "vi", htmlLang: "vi", ogLocale: "vi_VN", intl: "vi-VN", label: "Tiếng Việt" },
   tl: { id: "tl", htmlLang: "tl", ogLocale: "tl_PH", intl: "tl-PH", label: "Tagalog" },
 };

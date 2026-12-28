@@ -1,5 +1,9 @@
 import type { Route } from "./+types/root";
 import "./app.css";
+import notoJp from "@fontsource-variable/noto-sans-jp/index.css?url";
+import notoKr from "@fontsource-variable/noto-sans-kr/index.css?url";
+import notoSc from "@fontsource-variable/noto-sans-sc/index.css?url";
+import notoTc from "@fontsource-variable/noto-sans-tc/index.css?url";
 import {
   isRouteErrorResponse,
   Links,
@@ -11,7 +15,7 @@ import {
 import { useEffect } from "react";
 import { isbot } from "isbot";
 import { publicAsset } from "~/lib/publicAsset";
-import { LOCALE_META, LOCALES, localeFromPathname, localizePath } from "~/i18n/locale";
+import { LOCALE_META, LOCALES, localeFromPathname, localizePath, type Locale } from "~/i18n/locale";
 import { pageUrls, SITE_ORIGIN } from "~/lib/siteUrl";
 import { markdownPaths } from "~/lib/markdownPaths";
 import { PageReport } from "comps/PageReport";
@@ -19,6 +23,9 @@ import style from "css/404.module.css";
 import { messages } from "~/i18n/messages";
 import { startSiteHealth } from "~/lib/siteHealth";
 import { routeName, siteHealth } from "~/lib/siteHealth.server";
+
+// Only these languages load a font of their own.
+const FONTS: Partial<Record<Locale, string>> = { ja: notoJp, ko: notoKr, "zh-cn": notoSc, "zh-tw": notoTc };
 
 // Before hydration, so hydration errors are seen too. Left out of the build while unset.
 const pageHealth = typeof window !== "undefined" && import.meta.env.VITE_PAGE_HEALTH_URL
@@ -70,9 +77,7 @@ export default ({ loaderData }: Route.ComponentProps) => {
           <link key={code} rel="alternate" hrefLang={LOCALE_META[code].htmlLang} href={loaderData.alternates[code]} />
         ))}
         <link rel="alternate" hrefLang="x-default" href={loaderData.alternates.en} />
-        {meta.fontHref && (
-          <link rel="stylesheet" href={meta.fontHref} />
-        )}
+        {FONTS[locale] && <link rel="stylesheet" href={FONTS[locale]} />}
         <Links />
       </head>
       <body>
