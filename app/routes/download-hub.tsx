@@ -6,6 +6,7 @@ import { Link, useRouteLoaderData } from "react-router";
 import { getIconOS, getPrettyArch, getPrettyOS, type ToolManifest } from "~/types";
 import { Timestamp } from "comps/timestamp";
 import { LINKS } from "~/data/links";
+import { hubAppImage } from "~/lib/hubAppImage";
 import { publicAsset } from "~/lib/publicAsset";
 import { useI18n } from "~/i18n/use-i18n";
 import { en as copy } from "~/i18n/pages/en";
@@ -14,10 +15,17 @@ import { FaGithub } from "react-icons/fa6";
 import { IoPlayCircle } from "react-icons/io5";
 
 export async function loader({ }: Route.LoaderArgs) {
-  return getLatestToolData("hub");
+  const latest = await getLatestToolData("hub");
+  if (!latest?.downloads) return null;
+  return { ...latest, portable: await hubAppImage(latest.version) };
 }
 
 type Download = ToolManifest["versions"][string]["downloads"][number];
+
+function downloadLabel(d: Download, locale?: Parameters<typeof getPrettyArch>[1]) {
+  if (d.platform === "linux" && d.filename.endsWith(".deb")) return `Linux ${d.arch} (.deb)`;
+  return `${getPrettyOS(d.platform)} ${getPrettyArch(d.arch, locale)}`;
+}
 
 /** 64-bit first: it's what most people need. */
 function sortDownloads(list: Download[] = []): Download[] {
@@ -40,6 +48,7 @@ const SCREENSHOTS = ["projects", "templates-detail", "editors", "dashboard-publi
 export async function markdown() {
   const latest = await loader({} as Route.LoaderArgs);
   const h = copy.hub;
+  const image = latest?.portable;
   return `> For an index of all blazium.app content, see [/llms.txt](/llms.txt).
 
 # Blazium Hub
@@ -50,7 +59,16 @@ ${h.tagline} ${h.description}
 
 ## Download${latest?.version ? ` (version ${latest.version})` : ""}
 
-${sortDownloads(latest?.downloads).map((s) => `- [${getPrettyOS(s.platform)} ${getPrettyArch(s.arch)}](${s.download_url}) (SHA-256 \`${s.sha256}\`)`).join("\n")}
+${sortDownloads(latest?.downloads).map((s) => `- [${downloadLabel(s)}](${s.download_url}) (SHA-256 \`${s.sha256}\`)`).join("\n")}
+
+${image ? `[Linux x86_64 (AppImage)](${image.download_url}) · [${h.signature}](${image.sig_url}) (SHA-256 \`${image.sha256}\`)
+
+${h.portable}
+
+\`\`\`sh
+chmod +x ${image.filename}
+./${image.filename}
+\`\`\`` : ""}
 
 ${latest?.released_on ? `Released ${latest.released_on}.` : ""} ${h.early}
 
@@ -110,6 +128,7 @@ export default ({ loaderData }: Route.ComponentProps) => {
   const h = p.hub;
   const origin = (useRouteLoaderData("root") as { origin?: string } | undefined)?.origin ?? "https://blazium.app";
   const downloads = sortDownloads(loaderData?.downloads);
+  const image = loaderData?.portable;
 
   return <>
     <MetaTags
@@ -159,11 +178,22 @@ export default ({ loaderData }: Route.ComponentProps) => {
                 <li key={d.sha256}>
                   <Link download to={d.download_url} className={i === 0 ? "button" : "button secondary"} title={`${h.checksum} ${d.sha256}`}>
                     {getIconOS(d.platform)}
-                    {getPrettyOS(d.platform)} {getPrettyArch(d.arch, locale)}
+                    {downloadLabel(d, locale)}
                   </Link>
                 </li>
               ))}
             </ul>
+            {image && (
+              <section className={style["portable"]}>
+                <a href={image.download_url} className="button secondary" download>
+                  {getIconOS(image.platform)} Linux x86_64 (AppImage)
+                </a>
+                <a href={image.sig_url} download>{h.signature}</a>
+                <p>{h.portable}</p>
+                <code>chmod +x {image.filename}<br />./{image.filename}</code>
+                <small>SHA-256 <code>{image.sha256}</code></small>
+              </section>
+            )}
             {loaderData?.released_on && <small>{h.released} <Timestamp timestamp={loaderData.released_on} /></small>}
           </div>
           <nav className={style["links"]}>
