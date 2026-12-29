@@ -19,3 +19,8 @@ jobs:
         env:
           GITHUB_PAGES: true
           VITE_GITHUB_PAGES: true
+      - name: Check localized heading glyphs
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check fonttools==4.62.1 brotli==1.2.0
+          node scripts/render-headings.mjs | python scripts/check-heading-fonts.py

@@ -126,6 +126,11 @@
       }
 
       article {
+        a:global(.button) {
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
+
         >*+* {
           margin-top: var(--spacing-xs);
         }

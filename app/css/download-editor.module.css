@@ -175,6 +175,11 @@
   gap: var(--spacing-2xs);
   margin-block: var(--spacing-s);
 
+  a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   code {
     font-size: 0.8em;
     overflow-wrap: anywhere;

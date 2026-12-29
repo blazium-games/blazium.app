@@ -2,6 +2,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { MetaTags } from "comps/metatags";
 import { useI18n } from "~/i18n/use-i18n";
+import { publishedDate } from "~/lib/publishedDate";
 import { connectors, openCodeFileNote } from "~/i18n/connectors";
 import tips from "~/i18n/connectorTips.json";
 import { en } from "~/i18n/pages/en";
@@ -84,7 +85,7 @@ function Command({ name, value }: { name: string; value: string }) {
 }
 
 export default function Connectors() {
-  const { locale, p, lp } = useI18n();
+  const { locale, p, lp, intl } = useI18n();
   const t = connectors[locale];
   const overview = p.aiAgents;
   const notes: Record<string, string> = locale === "en" ? {} : tips[locale === "es-mx" ? "es-es" : locale];
@@ -132,7 +133,7 @@ export default function Connectors() {
               {a.skillsFolder && <p>Skills · <code>{a.skillsFolder}</code></p>}
               <p>{notes[a.id] ?? a.editorTip}</p>
               <blockquote>{t.ask}</blockquote>
-              <small>{a.acp && "ACP · "}<a href={a.docs}>{a.name}</a> · {t.reviewed} <time>{a.checked}</time></small>
+              <small>{a.acp && "ACP · "}<a href={a.docs}>{a.name}</a> · {t.reviewed} <time dateTime={a.checked}>{publishedDate(a.checked, intl, "medium")}</time></small>
             </div>
           </details>)}
           </div>)}
@@ -142,7 +143,7 @@ export default function Connectors() {
         <p>Streamable HTTP · <code>{servers.editor}</code> · <code>{header}</code></p>
         <ul>
           {other.map(a => <li key={a.id} id={a.id}>
-            <a href={a.docs}>{a.name}</a> · {a.status === "documented" ? t.cloud : t.unknown} · <time>{a.checked}</time>
+            <a href={a.docs}>{a.name}</a> · {a.status === "documented" ? t.cloud : t.unknown} · <time dateTime={a.checked}>{publishedDate(a.checked, intl, "medium")}</time>
             {a.status === "not-supported" && <p>{notes[a.id] ?? a.editorTip}</p>}
           </li>)}
         </ul>
