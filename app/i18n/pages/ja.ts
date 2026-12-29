@@ -236,7 +236,7 @@ export const ja: PageCopy = {
     serverNote: "自前のゲームサーバーがある場合は、Send reports を有効にしたサーバーキーで、クラッシュ、起動イベント、バグ報告を送信できます。キーはサーバーに保管し、ゲームには絶対に入れないでください。",
     coverageTitle: "プラットフォーム別の対応状況",
     coverage: [
-      { name: "Blazium Engine のネイティブクラッシュダンプ", where: "Windows と Linux（0.9.125 以降の公式エクスポートテンプレート）" },
+      { name: "Blazium Engine のネイティブクラッシュダンプ", where: "Windows と Linux は 0.9.125 以降、macOS は 0.9.155 以降、iOS は 0.9.182 以降の公式エクスポートテンプレート。Android 11 以降では、0.9.155 から Android 自身のクラッシュ記録をゲームが読み取ります。レポート画面があるのは Windows と Linux だけです。macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true." },
       { name: "自作コードからのクラッシュレポート", where: "HTTPS リクエストを送信できるすべてのプラットフォーム" },
       { name: "起動イベント", where: "HTTPS リクエストを送信できるすべてのプラットフォーム" },
       { name: "バグ報告", where: "ブラウザープレイヤーの既製フォーム、または HTTPS で送る自作フォーム。先にゲームのバグ報告機能を有効にしてください。" },
@@ -463,7 +463,7 @@ export const ja: PageCopy = {
       { feature: "Luauスクリプト", godot: "なし", redot: "なし", blazium: "実験的" },
       { feature: "リアルタイム共同編集", godot: "標準搭載なし", redot: "標準搭載なし", blazium: "標準搭載" },
       { feature: "ゲーム用テストフレームワーク", godot: "標準搭載なし", redot: "標準搭載なし", blazium: "標準搭載 (Autowork)" },
-      { feature: "クラッシュレポート", godot: "標準搭載なし", redot: "標準搭載なし", blazium: "Windows と Linux 向けのオプションモジュール" },
+      { feature: "クラッシュレポート", godot: "標準搭載なし", redot: "標準搭載なし", blazium: "Windows、Linux、macOS、Android、iOS 向けのオプションモジュール" },
       { feature: "GIFインポート", godot: "なし", redot: "標準搭載", blazium: "標準搭載" },
       { feature: "3D地形システム", godot: "標準搭載なし", redot: "標準搭載 (Worldscape 3D)", blazium: "標準搭載なし" },
       { feature: "プロジェクトとバージョンの管理", godot: "プロジェクトマネージャー", redot: "プロジェクトマネージャー", blazium: "プロジェクトマネージャー、Blazium Hub、blazium-cli" },

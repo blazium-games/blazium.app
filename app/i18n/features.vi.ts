@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Báo cáo sự cố",
-    description: "Bản kết xuất khi gặp sự cố hoạt động trên Windows và Linux. Các mẫu xuất chính thức có mô-đun này từ bản 0.9.125. Nó luôn tắt cho đến khi bạn bật.",
+    description: "Bản kết xuất khi gặp sự cố hoạt động trên Windows, Linux, macOS và iOS. Trên Android 11 trở lên, trò chơi đọc bản ghi sự cố của chính Android. Các mẫu xuất chính thức có mô-đun này từ bản 0.9.125 (Windows và Linux), 0.9.155 (macOS và Android) và 0.9.182 (iOS). Nó luôn tắt cho đến khi bạn bật.",
   },
   "General Analytics": {
     title: "Phân tích tổng quát",

@@ -236,7 +236,7 @@ export const tl: PageCopy = {
     serverNote: "Kung may sarili kang game server, puwede itong magpadala ng mga crash, launch event at bug report gamit ang server key na naka-on ang Send reports. Itago ang key sa server at huwag kailanman ilagay sa laro.",
     coverageTitle: "Ano ang gumagana sa bawat platform",
     coverage: [
-      { name: "Mga native crash dump mula sa Blazium Engine", where: "Windows at Linux, gamit ang mga opisyal na export template mula 0.9.125" },
+      { name: "Mga native crash dump mula sa Blazium Engine", where: "Windows at Linux mula 0.9.125, macOS mula 0.9.155 at iOS mula 0.9.182, gamit ang mga opisyal na export template. Sa Android 11 o mas bago, mula 0.9.155, binabasa ng laro ang sariling tala ng Android tungkol sa crash. Sa Windows at Linux lang may window ng ulat. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true." },
       { name: "Mga crash report mula sa sarili mong code", where: "Bawat platform na kayang magpadala ng HTTPS request" },
       { name: "Mga launch event", where: "Bawat platform na kayang magpadala ng HTTPS request" },
       { name: "Mga bug report", where: "Handang form sa browser player, o sarili mong form sa HTTPS. I-on muna ang bug reporter ng laro." },
@@ -463,7 +463,7 @@ export const tl: PageCopy = {
       { feature: "Luau scripting", godot: "Wala", redot: "Wala", blazium: "Eksperimental" },
       { feature: "Real-time na sabayang pag-edit", godot: "Hindi built in", redot: "Hindi built in", blazium: "Built in" },
       { feature: "Test framework para sa mga laro", godot: "Hindi built in", redot: "Hindi built in", blazium: "Built in (Autowork)" },
-      { feature: "Pag-uulat ng crash", godot: "Hindi built in", redot: "Hindi built in", blazium: "Opsyonal na module para sa Windows at Linux" },
+      { feature: "Pag-uulat ng crash", godot: "Hindi built in", redot: "Hindi built in", blazium: "Opsyonal na module para sa Windows, Linux, macOS, Android at iOS" },
       { feature: "GIF import", godot: "Wala", redot: "Built in", blazium: "Built in" },
       { feature: "3D terrain system", godot: "Hindi built in", redot: "Built in (Worldscape 3D)", blazium: "Hindi built in" },
       { feature: "Project at version manager", godot: "Project Manager", redot: "Project Manager", blazium: "Project Manager, Blazium Hub at blazium-cli" },

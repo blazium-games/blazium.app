@@ -236,7 +236,7 @@ export const en = {
     serverNote: "If you run your own game server, it can send crashes, launch events and bug reports with a server key that has Send reports turned on. Keep the key on the server and never put it in the game.",
     coverageTitle: "What works on which platform",
     coverage: [
-      { name: "Native crash dumps from Blazium Engine", where: "Windows and Linux, with the official export templates from 0.9.125" },
+      { name: "Native crash dumps from Blazium Engine", where: "Windows and Linux from 0.9.125, macOS from 0.9.155 and iOS from 0.9.182, with the official export templates. On Android 11 and newer, from 0.9.155, the game reads Android's own crash record. The crash window exists only on Windows and Linux. For macOS, Android and iOS, set upload_mode=InEngine, and for Android also android_exit_record=true." },
       { name: "Crash reports from your own code", where: "Every platform that can send HTTPS requests" },
       { name: "Launch events", where: "Every platform that can send HTTPS requests" },
       { name: "Bug reports", where: "A ready-made form in the browser player, or your own form over HTTPS. Turn on the bug reporter for the game first." },
@@ -474,7 +474,7 @@ export const en = {
       { feature: "Luau scripting", godot: "No", redot: "No", blazium: "Experimental" },
       { feature: "Real-time multi-user editing", godot: "Not built in", redot: "Not built in", blazium: "Built in" },
       { feature: "Test framework for games", godot: "Not built in", redot: "Not built in", blazium: "Built in (Autowork)" },
-      { feature: "Crash reporting", godot: "Not built in", redot: "Not built in", blazium: "Optional module for Windows and Linux" },
+      { feature: "Crash reporting", godot: "Not built in", redot: "Not built in", blazium: "Optional module for Windows, Linux, macOS, Android and iOS" },
       { feature: "GIF import", godot: "No", redot: "Built in", blazium: "Built in" },
       { feature: "3D terrain system", godot: "Not built in", redot: "Built in (Worldscape 3D)", blazium: "Not built in" },
       { feature: "Project and version manager", godot: "Project Manager", redot: "Project Manager", blazium: "Project Manager, Blazium Hub and blazium-cli" },

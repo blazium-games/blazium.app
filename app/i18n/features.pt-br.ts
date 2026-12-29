@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Relatório de falhas",
-    description: "Os despejos de memória funcionam no Windows e no Linux. Os modelos de exportação oficiais incluem o módulo desde a 0.9.125. Ele fica desligado até você ativar.",
+    description: "Os despejos de memória funcionam no Windows, Linux, macOS e iOS. No Android 11 e mais recentes, o jogo lê o registro de falhas do próprio Android. Os modelos de exportação oficiais incluem o módulo desde a 0.9.125 (Windows e Linux), a 0.9.155 (macOS e Android) e a 0.9.182 (iOS). Ele fica desligado até você ativar.",
   },
   "General Analytics": {
     title: "Análise geral",

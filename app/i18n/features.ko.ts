@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "크래시 리포트",
-    description: "네이티브 크래시 덤프는 Windows와 Linux에서 작동합니다. 공식 내보내기 템플릿에는 0.9.125부터 모듈이 들어 있습니다. 직접 켜기 전에는 꺼져 있습니다.",
+    description: "네이티브 크래시 덤프는 Windows, Linux, macOS, iOS에서 작동합니다. Android 11 이상에서는 게임이 Android 자체의 크래시 기록을 읽습니다. 공식 내보내기 템플릿에는 0.9.125(Windows와 Linux), 0.9.155(macOS와 Android), 0.9.182(iOS)부터 모듈이 들어 있습니다. 직접 켜기 전에는 꺼져 있습니다.",
   },
   "General Analytics": {
     title: "범용 분석",

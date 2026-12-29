@@ -236,7 +236,7 @@ export const de: PageCopy = {
     serverNote: "Wenn du einen eigenen Spielserver betreibst, kann er Abstürze, Startereignisse und Fehlermeldungen mit einem Serverschlüssel senden, für den Send reports aktiviert ist. Bewahre den Schlüssel auf dem Server auf und lege ihn nie ins Spiel.",
     coverageTitle: "Was auf welcher Plattform funktioniert",
     coverage: [
-      { name: "Native Speicherabbilder aus Blazium Engine", where: "Windows und Linux, mit den offiziellen Exportvorlagen ab 0.9.125" },
+      { name: "Native Speicherabbilder aus Blazium Engine", where: "Windows und Linux ab 0.9.125, macOS ab 0.9.155 und iOS ab 0.9.182, mit den offiziellen Exportvorlagen. Ab Android 11 liest das Spiel seit 0.9.155 Androids eigenen Absturzeintrag. Das Berichtsfenster gibt es nur unter Windows und Linux. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true." },
       { name: "Absturzberichte aus deinem eigenen Code", where: "Jede Plattform, die HTTPS-Anfragen senden kann" },
       { name: "Startereignisse", where: "Jede Plattform, die HTTPS-Anfragen senden kann" },
       { name: "Fehlermeldungen", where: "Ein fertiges Formular im Browser-Player oder dein eigenes Formular über HTTPS. Schalte zuerst den Bug Reporter für das Spiel ein." },
@@ -463,7 +463,7 @@ export const de: PageCopy = {
       { feature: "Luau-Skripting", godot: "Nein", redot: "Nein", blazium: "Experimentell" },
       { feature: "Gemeinsames Bearbeiten in Echtzeit", godot: "Nicht eingebaut", redot: "Nicht eingebaut", blazium: "Eingebaut" },
       { feature: "Test-Framework für Spiele", godot: "Nicht eingebaut", redot: "Nicht eingebaut", blazium: "Eingebaut (Autowork)" },
-      { feature: "Absturzberichte", godot: "Nicht eingebaut", redot: "Nicht eingebaut", blazium: "Optionales Modul für Windows und Linux" },
+      { feature: "Absturzberichte", godot: "Nicht eingebaut", redot: "Nicht eingebaut", blazium: "Optionales Modul für Windows, Linux, macOS, Android und iOS" },
       { feature: "GIF-Import", godot: "Nein", redot: "Eingebaut", blazium: "Eingebaut" },
       { feature: "3D-Terrainsystem", godot: "Nicht eingebaut", redot: "Eingebaut (Worldscape 3D)", blazium: "Nicht eingebaut" },
       { feature: "Projekt- und Versionsverwaltung", godot: "Projektverwaltung", redot: "Projektverwaltung", blazium: "Projektverwaltung, Blazium Hub und blazium-cli" },

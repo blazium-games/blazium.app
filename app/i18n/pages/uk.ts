@@ -236,7 +236,7 @@ export const uk: PageCopy = {
     serverNote: "Якщо у вас є власний ігровий сервер, він може надсилати збої, події запуску та повідомлення про помилки із серверним ключем, у якого ввімкнено Send reports. Зберігайте ключ на сервері й ніколи не додавайте його в гру.",
     coverageTitle: "Що працює на яких платформах",
     coverage: [
-      { name: "Дампи пам’яті з Blazium Engine", where: "Windows і Linux, з офіційними шаблонами експорту від 0.9.125" },
+      { name: "Дампи пам’яті з Blazium Engine", where: "Windows і Linux від 0.9.125, macOS від 0.9.155 та iOS від 0.9.182, з офіційними шаблонами експорту. В Android 11 і новіших, від версії 0.9.155, гра читає власний запис Android про збій. Вікно звітів є лише у Windows і Linux. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true." },
       { name: "Звіти про збої з вашого коду", where: "Будь-яка платформа, що може надсилати HTTPS-запити" },
       { name: "Події запуску", where: "Будь-яка платформа, що може надсилати HTTPS-запити" },
       { name: "Повідомлення про помилки", where: "Готова форма у браузерному плеєрі або ваша форма через HTTPS. Спершу ввімкніть повідомлення про помилки для гри." },
@@ -463,7 +463,7 @@ export const uk: PageCopy = {
       { feature: "Скрипти на Luau", godot: "Ні", redot: "Ні", blazium: "Експериментально" },
       { feature: "Спільне редагування в реальному часі", godot: "Не вбудовано", redot: "Не вбудовано", blazium: "Вбудовано" },
       { feature: "Фреймворк тестів для ігор", godot: "Не вбудовано", redot: "Не вбудовано", blazium: "Вбудовано (Autowork)" },
-      { feature: "Звіти про збої", godot: "Не вбудовано", redot: "Не вбудовано", blazium: "Додатковий модуль для Windows і Linux" },
+      { feature: "Звіти про збої", godot: "Не вбудовано", redot: "Не вбудовано", blazium: "Додатковий модуль для Windows, Linux, macOS, Android та iOS" },
       { feature: "Імпорт GIF", godot: "Ні", redot: "Вбудовано", blazium: "Вбудовано" },
       { feature: "Система 3D-ландшафту", godot: "Не вбудовано", redot: "Вбудовано (Worldscape 3D)", blazium: "Не вбудовано" },
       { feature: "Менеджер проєктів і версій", godot: "Менеджер проєктів", redot: "Менеджер проєктів", blazium: "Менеджер проєктів, Blazium Hub і blazium-cli" },

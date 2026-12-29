@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Absturzberichte",
-    description: "Native Speicherabbilder funktionieren unter Windows und Linux. Die offiziellen Exportvorlagen enthalten das Modul seit 0.9.125. Es bleibt aus, bis du es einschaltest.",
+    description: "Native Speicherabbilder funktionieren unter Windows, Linux, macOS und iOS. Ab Android 11 liest das Spiel Androids eigenen Absturzeintrag. Die offiziellen Exportvorlagen enthalten das Modul seit 0.9.125 (Windows und Linux), 0.9.155 (macOS und Android) und 0.9.182 (iOS). Es bleibt aus, bis du es einschaltest.",
   },
   "General Analytics": {
     title: "Allgemeine Analytics",

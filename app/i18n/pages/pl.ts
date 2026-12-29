@@ -236,7 +236,7 @@ export const pl: PageCopy = {
     serverNote: "Jeśli masz własny serwer gry, może on wysyłać awarie, zdarzenia uruchomienia i zgłoszenia błędów z kluczem serwera, który ma włączone Send reports. Trzymaj klucz na serwerze i nigdy nie umieszczaj go w grze.",
     coverageTitle: "Co działa na której platformie",
     coverage: [
-      { name: "Zrzuty pamięci z Blazium Engine", where: "Windows i Linux, z oficjalnymi szablonami eksportu od wersji 0.9.125" },
+      { name: "Zrzuty pamięci z Blazium Engine", where: "Windows i Linux od wersji 0.9.125, macOS od 0.9.155 i iOS od 0.9.182, z oficjalnymi szablonami eksportu. W Androidzie 11 i nowszych, od wersji 0.9.155, gra odczytuje własny zapis awarii Androida. Okno raportów istnieje tylko w systemach Windows i Linux. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true." },
       { name: "Raporty awarii z Twojego kodu", where: "Każda platforma, która może wysyłać żądania HTTPS" },
       { name: "Zdarzenia uruchomienia", where: "Każda platforma, która może wysyłać żądania HTTPS" },
       { name: "Zgłoszenia błędów", where: "Gotowy formularz w odtwarzaczu przeglądarkowym lub własny formularz przez HTTPS. Najpierw włącz zgłaszanie błędów dla gry." },
@@ -463,7 +463,7 @@ export const pl: PageCopy = {
       { feature: "Skrypty Luau", godot: "Nie", redot: "Nie", blazium: "Eksperymentalne" },
       { feature: "Wspólna edycja w czasie rzeczywistym", godot: "Brak wbudowanego", redot: "Brak wbudowanego", blazium: "Wbudowane" },
       { feature: "Framework testów do gier", godot: "Brak wbudowanego", redot: "Brak wbudowanego", blazium: "Wbudowane (Autowork)" },
-      { feature: "Raporty awarii", godot: "Brak wbudowanego", redot: "Brak wbudowanego", blazium: "Opcjonalny moduł dla Windows i Linux" },
+      { feature: "Raporty awarii", godot: "Brak wbudowanego", redot: "Brak wbudowanego", blazium: "Opcjonalny moduł dla Windows, Linux, macOS, Android i iOS" },
       { feature: "Import GIF", godot: "Nie", redot: "Wbudowane", blazium: "Wbudowane" },
       { feature: "System terenu 3D", godot: "Brak wbudowanego", redot: "Wbudowane (Worldscape 3D)", blazium: "Brak wbudowanego" },
       { feature: "Menedżer projektów i wersji", godot: "Menedżer projektów", redot: "Menedżer projektów", blazium: "Menedżer projektów, Blazium Hub i blazium-cli" },

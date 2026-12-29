@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Raportowanie awarii",
-    description: "Zrzuty pamięci po awarii działają w systemach Windows i Linux. Oficjalne szablony eksportu zawierają moduł od wersji 0.9.125. Jest wyłączony, dopóki go nie włączysz.",
+    description: "Zrzuty pamięci po awarii działają w systemach Windows, Linux, macOS i iOS. W Androidzie 11 i nowszych gra odczytuje własny zapis awarii Androida. Oficjalne szablony eksportu zawierają moduł od wersji 0.9.125 (Windows i Linux), 0.9.155 (macOS i Android) oraz 0.9.182 (iOS). Jest wyłączony, dopóki go nie włączysz.",
   },
   "General Analytics": {
     title: "Ogólna analityka",
