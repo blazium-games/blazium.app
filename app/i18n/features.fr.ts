@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Rapports de plantage",
-    description: "Les vidages mémoire fonctionnent sous Windows et Linux. Les modèles d'export officiels contiennent le module depuis la 0.9.125. Il reste désactivé tant que vous ne l'activez pas.",
+    description: "Les vidages mémoire fonctionnent sous Windows, Linux, macOS et iOS. À partir d'Android 11, le jeu lit le relevé de plantage d'Android. Les modèles d'export officiels contiennent le module depuis la 0.9.125 (Windows et Linux), la 0.9.155 (macOS et Android) et la 0.9.182 (iOS). Il reste désactivé tant que vous ne l'activez pas.",
   },
   "General Analytics": {
     title: "Analytique générale",

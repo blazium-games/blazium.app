@@ -463,7 +463,7 @@ export const featuresList = {
     img: "/images/features/modules/crash-reporter.webp",
     title: "Crash Reporting",
     video: testRun("crash-reporter"),
-    description: "Native crash dumps work on Windows and Linux. The official export templates include the module since 0.9.125. It stays off until you turn it on.",
+    description: "Native crash dumps work on Windows, Linux, macOS and iOS. On Android 11 and newer, the game reads Android's own crash record. The official export templates include the module since 0.9.125 (Windows and Linux), 0.9.155 (macOS and Android) and 0.9.182 (iOS). It stays off until you turn it on.",
     links: [
       linkTo("gh", "Crash Reporter module tests", "crash_reporter_module_tests"),
     ],

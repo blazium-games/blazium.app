@@ -236,7 +236,7 @@ export const ko: PageCopy = {
     serverNote: "직접 운영하는 게임 서버가 있다면 Send reports를 켠 서버 키로 크래시, 실행 이벤트, 버그 신고를 보낼 수 있습니다. 키는 서버에만 보관하고 게임에는 절대 넣지 마세요.",
     coverageTitle: "플랫폼별 지원 범위",
     coverage: [
-      { name: "Blazium Engine의 네이티브 크래시 덤프", where: "Windows와 Linux, 0.9.125 이상의 공식 내보내기 템플릿" },
+      { name: "Blazium Engine의 네이티브 크래시 덤프", where: "Windows와 Linux는 0.9.125, macOS는 0.9.155, iOS는 0.9.182 이상의 공식 내보내기 템플릿. Android 11 이상에서는 0.9.155부터 게임이 Android 자체의 크래시 기록을 읽습니다. 보고 창은 Windows와 Linux에만 있습니다. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true." },
       { name: "직접 작성한 코드에서 보내는 충돌 보고서", where: "HTTPS 요청을 보낼 수 있는 모든 플랫폼" },
       { name: "실행 이벤트", where: "HTTPS 요청을 보낼 수 있는 모든 플랫폼" },
       { name: "버그 신고", where: "브라우저 플레이어의 기본 양식 또는 HTTPS로 보내는 자체 양식. 먼저 게임의 버그 신고 기능을 켜세요." },
@@ -463,7 +463,7 @@ export const ko: PageCopy = {
       { feature: "Luau 스크립팅", godot: "없음", redot: "없음", blazium: "실험적" },
       { feature: "실시간 다중 사용자 편집", godot: "내장 안 됨", redot: "내장 안 됨", blazium: "내장" },
       { feature: "게임용 테스트 프레임워크", godot: "내장 안 됨", redot: "내장 안 됨", blazium: "내장 (Autowork)" },
-      { feature: "크래시 리포트", godot: "내장 안 됨", redot: "내장 안 됨", blazium: "Windows 및 Linux용 선택 모듈" },
+      { feature: "크래시 리포트", godot: "내장 안 됨", redot: "내장 안 됨", blazium: "Windows, Linux, macOS, Android, iOS용 선택 모듈" },
       { feature: "GIF 임포트", godot: "없음", redot: "내장", blazium: "내장" },
       { feature: "3D 지형 시스템", godot: "내장 안 됨", redot: "내장 (Worldscape 3D)", blazium: "내장 안 됨" },
       { feature: "프로젝트 및 버전 관리", godot: "프로젝트 매니저", redot: "프로젝트 매니저", blazium: "프로젝트 매니저, Blazium Hub, blazium-cli" },

@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "クラッシュレポート",
-    description: "ネイティブのクラッシュダンプは Windows と Linux で使えます。公式エクスポートテンプレートには 0.9.125 からモジュールが含まれています。有効にするまではオフです。",
+    description: "ネイティブのクラッシュダンプは Windows、Linux、macOS、iOS で使えます。Android 11 以降では、Android 自身のクラッシュ記録をゲームが読み取ります。公式エクスポートテンプレートには、0.9.125（Windows と Linux）、0.9.155（macOS と Android）、0.9.182（iOS）からモジュールが含まれています。有効にするまではオフです。",
   },
   "General Analytics": {
     title: "汎用アナリティクス",

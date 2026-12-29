@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "當機回報",
-    description: "原生當機傾印支援 Windows 和 Linux。官方匯出範本從 0.9.125 起包含此模組。在你開啟之前保持關閉。",
+    description: "原生當機傾印支援 Windows、Linux、macOS 和 iOS。在 Android 11 及更新版本上，遊戲會讀取 Android 自己的當機紀錄。官方匯出範本從 0.9.125（Windows 和 Linux）、0.9.155（macOS 和 Android）、0.9.182（iOS）起包含此模組。在你開啟之前保持關閉。",
   },
   "General Analytics": {
     title: "通用分析",

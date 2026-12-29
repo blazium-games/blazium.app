@@ -27,7 +27,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     intro: "After a release you want to know three things: does the game start, does it crash, and does it run smoothly? Blazium can tell you, build by build.",
     shotNote: "The screenshots show the real website with sample data.",
     cards: [
-      { title: "Crashes", body: "Native crashes on Windows and Linux with their stack, grouped by cause." },
+      { title: "Crashes", body: "Native crashes with their stack on Windows, Linux, macOS, iOS and Android 12 or newer, grouped by cause." },
       { title: "Script errors", body: "Errors in your scripts on desktop, on phones and in the browser, with the file and line." },
       { title: "Performance", body: "Frame time, hitches, memory and loading times by scene, system and graphics card." },
       { title: "Bug reports", body: "Players write what happened. They can add a screenshot and the log." },
@@ -45,7 +45,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Create a free account on blazium.games, turn on developer mode and create a page for your game. The page can stay a draft.",
       "Close the project in the editor. In Blazium Hub, open Connect Project to Blazium Games, choose your game and tick Set up reporting for this project.",
-      "Export the game with the official export templates of Blazium 0.9.125 or newer. They already contain crash reports and analytics.",
+      "Export the game with the official export templates of Blazium 0.9.125 or newer. They already contain crash reports and analytics. For macOS and Android, use 0.9.155 or newer, and for iOS 0.9.182 or newer. Set upload_mode=InEngine for these three, and for Android also android_exit_record=true.",
       "Register the build with chauffeur build or upload it. Reports from an unknown build are refused.",
       "In the editor, open Project > Tools > Send test report. The report appears on your game's Crash reports page.",
     ],
@@ -61,7 +61,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     intro: "リリース後に知りたいことは 3 つです。ゲームは起動するか、クラッシュしないか、滑らかに動くか。Blazium ならビルドごとに分かります。",
     shotNote: "画像は、サンプルデータを表示した実際のサイトです。",
     cards: [
-      { title: "クラッシュ", body: "Windows と Linux のネイティブクラッシュを、コールスタック付きで原因ごとにまとめます。" },
+      { title: "クラッシュ", body: "Windows、Linux、macOS、iOS、Android 12 以降のネイティブクラッシュを、コールスタック付きで原因ごとにまとめます。" },
       { title: "スクリプトエラー", body: "パソコン、スマートフォン、ブラウザーで起きたスクリプトのエラーを、ファイル名と行番号付きで表示します。" },
       { title: "パフォーマンス", body: "フレーム時間、カクつき、メモリ、読み込み時間を、シーン、OS、グラフィックカード別に確認できます。" },
       { title: "バグ報告", body: "プレイヤーが何が起きたかを書いて送ります。スクリーンショットとログも添付できます。" },
@@ -79,7 +79,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "blazium.games で無料アカウントを作成し、開発者モードを有効にして、ゲームのページを作成します。ページは下書きのままでかまいません。",
       "エディターでプロジェクトを閉じます。Blazium Hub で「Connect Project to Blazium Games」を開き、ゲームを選んで「Set up reporting for this project」にチェックを入れます。",
-      "Blazium 0.9.125 以降の公式エクスポートテンプレートでゲームをエクスポートします。クラッシュレポートと分析機能は最初から含まれています。",
+      "Blazium 0.9.125 以降の公式エクスポートテンプレートでゲームをエクスポートします。クラッシュレポートと分析機能は最初から含まれています。macOS, Android: 0.9.155. iOS: 0.9.182. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true.",
       "chauffeur build でビルドを登録するか、アップロードします。未登録のビルドからの報告は拒否されます。",
       "エディターで「Project > Tools > Send test report」を開きます。報告はゲームの「Crash reports」ページに表示されます。",
     ],
@@ -95,7 +95,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     intro: "发布之后，你最想知道三件事：游戏能否启动、是否崩溃、运行是否流畅。Blazium 会按构建告诉你。",
     shotNote: "截图为真实网站，显示的是示例数据。",
     cards: [
-      { title: "崩溃", body: "Windows 和 Linux 上的原生崩溃，附带调用栈，并按原因分组。" },
+      { title: "崩溃", body: "Windows、Linux、macOS、iOS 和 Android 12 及更高版本上的原生崩溃，附带调用栈，并按原因分组。" },
       { title: "脚本错误", body: "电脑、手机和浏览器中的脚本错误，附带文件和行号。" },
       { title: "性能", body: "按场景、系统和显卡查看帧时间、卡顿、内存和加载时间。" },
       { title: "问题反馈", body: "玩家写下发生了什么，还可以附上截图和日志。" },
@@ -113,7 +113,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "在 blazium.games 创建免费账户，开启开发者模式，并为游戏创建页面。页面可以保持草稿状态。",
       "在编辑器中关闭项目。在 Blazium Hub 中打开“Connect Project to Blazium Games”，选择你的游戏，并勾选“Set up reporting for this project”。",
-      "使用 Blazium 0.9.125 或更高版本的官方导出模板导出游戏。其中已包含崩溃报告和分析功能。",
+      "使用 Blazium 0.9.125 或更高版本的官方导出模板导出游戏。其中已包含崩溃报告和分析功能。macOS, Android: 0.9.155. iOS: 0.9.182. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true.",
       "使用 chauffeur build 注册构建，或直接上传。来自未知构建的报告会被拒绝。",
       "在编辑器中打开“Project > Tools > Send test report”。报告会显示在游戏的“Crash reports”页面。",
     ],
@@ -129,7 +129,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     intro: "출시 후 알고 싶은 것은 세 가지입니다. 게임이 실행되는지, 크래시가 나는지, 부드럽게 돌아가는지. Blazium이 빌드별로 알려 줍니다.",
     shotNote: "스크린샷은 예시 데이터를 넣은 실제 웹사이트입니다.",
     cards: [
-      { title: "크래시", body: "Windows와 Linux의 네이티브 크래시를 호출 스택과 함께 원인별로 묶어 보여 줍니다." },
+      { title: "크래시", body: "Windows, Linux, macOS, iOS, Android 12 이상의 네이티브 크래시를 호출 스택과 함께 원인별로 묶어 보여 줍니다." },
       { title: "스크립트 오류", body: "컴퓨터, 휴대폰, 브라우저에서 발생한 스크립트 오류를 파일과 줄 번호와 함께 보여 줍니다." },
       { title: "성능", body: "프레임 시간, 끊김, 메모리, 로딩 시간을 씬, 시스템, 그래픽 카드별로 확인합니다." },
       { title: "버그 신고", body: "플레이어가 무슨 일이 있었는지 적어 보냅니다. 스크린샷과 로그도 첨부할 수 있습니다." },
@@ -147,7 +147,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "blazium.games에서 무료 계정을 만들고 개발자 모드를 켠 뒤 게임 페이지를 만듭니다. 페이지는 초안으로 두어도 됩니다.",
       "에디터에서 프로젝트를 닫습니다. Blazium Hub에서 ‘Connect Project to Blazium Games’를 열고 게임을 선택한 뒤 ‘Set up reporting for this project’를 체크합니다.",
-      "Blazium 0.9.125 이상의 공식 내보내기 템플릿으로 게임을 내보냅니다. 크래시 보고와 분석 기능이 이미 들어 있습니다.",
+      "Blazium 0.9.125 이상의 공식 내보내기 템플릿으로 게임을 내보냅니다. 크래시 보고와 분석 기능이 이미 들어 있습니다. macOS, Android: 0.9.155. iOS: 0.9.182. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true.",
       "chauffeur build로 빌드를 등록하거나 업로드합니다. 등록되지 않은 빌드의 보고서는 거부됩니다.",
       "에디터에서 ‘Project > Tools > Send test report’를 엽니다. 보고서가 게임의 ‘Crash reports’ 페이지에 나타납니다.",
     ],
@@ -163,7 +163,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     intro: "После выпуска хочется знать три вещи: запускается ли игра, падает ли она и работает ли плавно. Blazium покажет это для каждой сборки.",
     shotNote: "На снимках настоящий сайт с примерами данных.",
     cards: [
-      { title: "Сбои", body: "Нативные сбои в Windows и Linux со стеком вызовов, сгруппированные по причине." },
+      { title: "Сбои", body: "Нативные сбои со стеком вызовов в Windows, Linux, macOS, iOS и Android 12 или новее, сгруппированные по причине." },
       { title: "Ошибки скриптов", body: "Ошибки в ваших скриптах на компьютере, телефоне и в браузере, с файлом и строкой." },
       { title: "Производительность", body: "Время кадра, рывки, память и время загрузки по сценам, системам и видеокартам." },
       { title: "Сообщения об ошибках", body: "Игроки пишут, что произошло. Они могут приложить снимок экрана и журнал." },
@@ -181,7 +181,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Создайте бесплатный аккаунт на blazium.games, включите режим разработчика и создайте страницу игры. Она может остаться черновиком.",
       "Закройте проект в редакторе. В Blazium Hub откройте «Connect Project to Blazium Games», выберите игру и отметьте «Set up reporting for this project».",
-      "Экспортируйте игру с официальными шаблонами экспорта Blazium 0.9.125 или новее. В них уже есть отчёты о сбоях и аналитика.",
+      "Экспортируйте игру с официальными шаблонами экспорта Blazium 0.9.125 или новее. В них уже есть отчёты о сбоях и аналитика. macOS, Android: 0.9.155. iOS: 0.9.182. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true.",
       "Зарегистрируйте сборку командой chauffeur build или загрузите её. Отчёты от неизвестной сборки отклоняются.",
       "В редакторе откройте «Project > Tools > Send test report». Отчёт появится на странице «Crash reports» вашей игры.",
     ],
@@ -197,7 +197,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     intro: "Після випуску хочеться знати три речі: чи запускається гра, чи вона падає і чи працює плавно. Blazium покаже це для кожної збірки.",
     shotNote: "На знімках справжній сайт із прикладами даних.",
     cards: [
-      { title: "Збої", body: "Нативні збої у Windows і Linux зі стеком викликів, згруповані за причиною." },
+      { title: "Збої", body: "Нативні збої зі стеком викликів у Windows, Linux, macOS, iOS та Android 12 або новішому, згруповані за причиною." },
       { title: "Помилки скриптів", body: "Помилки у ваших скриптах на комп’ютері, телефоні та в браузері, з файлом і рядком." },
       { title: "Продуктивність", body: "Час кадру, ривки, пам’ять і час завантаження за сценами, системами та відеокартами." },
       { title: "Звіти про помилки", body: "Гравці пишуть, що сталося. Вони можуть додати знімок екрана й журнал." },
@@ -215,7 +215,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Створіть безкоштовний обліковий запис на blazium.games, увімкніть режим розробника та створіть сторінку гри. Вона може залишатися чернеткою.",
       "Закрийте проєкт у редакторі. У Blazium Hub відкрийте «Connect Project to Blazium Games», виберіть гру та позначте «Set up reporting for this project».",
-      "Експортуйте гру з офіційними шаблонами експорту Blazium 0.9.125 або новішими. У них уже є звіти про збої та аналітика.",
+      "Експортуйте гру з офіційними шаблонами експорту Blazium 0.9.125 або новішими. У них уже є звіти про збої та аналітика. macOS, Android: 0.9.155. iOS: 0.9.182. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true.",
       "Зареєструйте збірку командою chauffeur build або завантажте її. Звіти від невідомої збірки відхиляються.",
       "У редакторі відкрийте «Project > Tools > Send test report». Звіт з’явиться на сторінці «Crash reports» вашої гри.",
     ],
@@ -231,7 +231,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     intro: "Después de publicar quieres saber tres cosas: ¿arranca el juego, se cierra por un fallo y va fluido? Blazium te lo dice, build a build.",
     shotNote: "Las capturas muestran el sitio real con datos de ejemplo.",
     cards: [
-      { title: "Fallos", body: "Fallos nativos en Windows y Linux con su pila de llamadas, agrupados por causa." },
+      { title: "Fallos", body: "Fallos nativos con su pila de llamadas en Windows, Linux, macOS, iOS y Android 12 o posterior, agrupados por causa." },
       { title: "Errores de script", body: "Errores de tus scripts en la computadora, en el celular y en el navegador, con el archivo y la línea." },
       { title: "Rendimiento", body: "Tiempo por cuadro, tirones, memoria y tiempos de carga por escena, sistema y tarjeta de video." },
       { title: "Informes de errores", body: "Los jugadores escriben qué pasó. Pueden añadir una captura de pantalla y el registro." },
@@ -249,7 +249,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Crea una cuenta gratuita en blazium.games, activa el modo desarrollador y crea una página para tu juego. Puede quedarse como borrador.",
       "Cierra el proyecto en el editor. En Blazium Hub, abre «Connect Project to Blazium Games», elige tu juego y marca «Set up reporting for this project».",
-      "Exporta el juego con las plantillas de exportación oficiales de Blazium 0.9.125 o posterior. Ya incluyen los informes de fallos y las analíticas.",
+      "Exporta el juego con las plantillas de exportación oficiales de Blazium 0.9.125 o posterior. Ya incluyen los informes de fallos y las analíticas. macOS, Android: 0.9.155. iOS: 0.9.182. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true.",
       "Registra la build con chauffeur build o súbela. Los informes de una build desconocida se rechazan.",
       "En el editor, abre «Project > Tools > Send test report». El informe aparece en la página «Crash reports» de tu juego.",
     ],
@@ -265,7 +265,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     intro: "Después de publicar quieres saber tres cosas: ¿arranca el juego, se cierra por un fallo y va fluido? Blazium te lo dice, build a build.",
     shotNote: "Las capturas muestran la web real con datos de ejemplo.",
     cards: [
-      { title: "Fallos", body: "Fallos nativos en Windows y Linux con su pila de llamadas, agrupados por causa." },
+      { title: "Fallos", body: "Fallos nativos con su pila de llamadas en Windows, Linux, macOS, iOS y Android 12 o posterior, agrupados por causa." },
       { title: "Errores de script", body: "Errores de tus scripts en el ordenador, en el móvil y en el navegador, con el archivo y la línea." },
       { title: "Rendimiento", body: "Tiempo por fotograma, tirones, memoria y tiempos de carga por escena, sistema y tarjeta gráfica." },
       { title: "Informes de errores", body: "Los jugadores escriben qué ha pasado. Pueden añadir una captura y el registro." },
@@ -283,7 +283,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Crea una cuenta gratuita en blazium.games, activa el modo desarrollador y crea una página para tu juego. Puede quedarse como borrador.",
       "Cierra el proyecto en el editor. En Blazium Hub, abre «Connect Project to Blazium Games», elige tu juego y marca «Set up reporting for this project».",
-      "Exporta el juego con las plantillas de exportación oficiales de Blazium 0.9.125 o posterior. Ya incluyen los informes de fallos y las analíticas.",
+      "Exporta el juego con las plantillas de exportación oficiales de Blazium 0.9.125 o posterior. Ya incluyen los informes de fallos y las analíticas. macOS, Android: 0.9.155. iOS: 0.9.182. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true.",
       "Registra la build con chauffeur build o súbela. Los informes de una build desconocida se rechazan.",
       "En el editor, abre «Project > Tools > Send test report». El informe aparece en la página «Crash reports» de tu juego.",
     ],
@@ -299,7 +299,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     intro: "Depois de um lançamento, você quer saber três coisas: o jogo abre, ele trava e ele roda bem? O Blazium mostra isso, build por build.",
     shotNote: "As imagens mostram o site real com dados de exemplo.",
     cards: [
-      { title: "Falhas", body: "Falhas nativas no Windows e no Linux com a pilha de chamadas, agrupadas por causa." },
+      { title: "Falhas", body: "Falhas nativas com a pilha de chamadas no Windows, Linux, macOS, iOS e Android 12 ou mais recente, agrupadas por causa." },
       { title: "Erros de script", body: "Erros nos seus scripts no computador, no celular e no navegador, com o arquivo e a linha." },
       { title: "Desempenho", body: "Tempo de quadro, engasgos, memória e tempo de carregamento por cena, sistema e placa de vídeo." },
       { title: "Relatos de bugs", body: "Os jogadores escrevem o que aconteceu. Eles podem anexar uma captura de tela e o log." },
@@ -317,7 +317,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Crie uma conta gratuita no blazium.games, ative o modo de desenvolvedor e crie uma página para o seu jogo. Ela pode continuar como rascunho.",
       "Feche o projeto no editor. No Blazium Hub, abra “Connect Project to Blazium Games”, escolha seu jogo e marque “Set up reporting for this project”.",
-      "Exporte o jogo com os modelos de exportação oficiais do Blazium 0.9.125 ou mais recente. Eles já incluem os relatórios de falhas e as análises.",
+      "Exporte o jogo com os modelos de exportação oficiais do Blazium 0.9.125 ou mais recente. Eles já incluem os relatórios de falhas e as análises. macOS, Android: 0.9.155. iOS: 0.9.182. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true.",
       "Registre a build com chauffeur build ou envie-a. Relatos de uma build desconhecida são recusados.",
       "No editor, abra “Project > Tools > Send test report”. O relato aparece na página “Crash reports” do seu jogo.",
     ],
@@ -333,7 +333,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     intro: "Nach einer Veröffentlichung willst du drei Dinge wissen: Startet das Spiel, stürzt es ab, und läuft es flüssig? Blazium sagt es dir, Build für Build.",
     shotNote: "Die Bilder zeigen die echte Website mit Beispieldaten.",
     cards: [
-      { title: "Abstürze", body: "Native Abstürze unter Windows und Linux mit Aufrufliste, nach Ursache gruppiert." },
+      { title: "Abstürze", body: "Native Abstürze mit Aufrufliste unter Windows, Linux, macOS, iOS und ab Android 12, nach Ursache gruppiert." },
       { title: "Skriptfehler", body: "Fehler in deinen Skripten am PC, auf dem Handy und im Browser, mit Datei und Zeile." },
       { title: "Leistung", body: "Bildzeit, Ruckler, Speicher und Ladezeiten nach Szene, System und Grafikkarte." },
       { title: "Fehlerberichte", body: "Spieler schreiben, was passiert ist. Sie können ein Bildschirmfoto und das Protokoll anhängen." },
@@ -351,7 +351,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Erstelle ein kostenloses Konto auf blazium.games, schalte den Entwicklermodus ein und lege eine Seite für dein Spiel an. Sie kann ein Entwurf bleiben.",
       "Schließe das Projekt im Editor. Öffne in Blazium Hub „Connect Project to Blazium Games“, wähle dein Spiel und setze den Haken bei „Set up reporting for this project“.",
-      "Exportiere das Spiel mit den offiziellen Exportvorlagen von Blazium 0.9.125 oder neuer. Absturzberichte und Analysen sind darin schon enthalten.",
+      "Exportiere das Spiel mit den offiziellen Exportvorlagen von Blazium 0.9.125 oder neuer. Absturzberichte und Analysen sind darin schon enthalten. macOS, Android: 0.9.155. iOS: 0.9.182. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true.",
       "Registriere den Build mit chauffeur build oder lade ihn hoch. Berichte von einem unbekannten Build werden abgelehnt.",
       "Öffne im Editor „Project > Tools > Send test report“. Der Bericht erscheint auf der Seite „Crash reports“ deines Spiels.",
     ],
@@ -367,7 +367,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     intro: "Après une sortie, vous voulez savoir trois choses : le jeu démarre-t-il, plante-t-il, est-il fluide ? Blazium vous le dit, build par build.",
     shotNote: "Les captures montrent le vrai site avec des données d'exemple.",
     cards: [
-      { title: "Plantages", body: "Les plantages natifs sous Windows et Linux avec leur pile d'appels, groupés par cause." },
+      { title: "Plantages", body: "Les plantages natifs avec leur pile d'appels sous Windows, Linux, macOS, iOS et à partir d'Android 12, groupés par cause." },
       { title: "Erreurs de script", body: "Les erreurs de vos scripts sur ordinateur, sur téléphone et dans le navigateur, avec le fichier et la ligne." },
       { title: "Performances", body: "Temps d'image, saccades, mémoire et temps de chargement par scène, système et carte graphique." },
       { title: "Rapports de bug", body: "Les joueurs décrivent ce qui s'est passé. Ils peuvent joindre une capture d'écran et le journal." },
@@ -385,7 +385,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Créez un compte gratuit sur blazium.games, activez le mode développeur et créez une page pour votre jeu. Elle peut rester à l'état de brouillon.",
       "Fermez le projet dans l'éditeur. Dans Blazium Hub, ouvrez « Connect Project to Blazium Games », choisissez votre jeu et cochez « Set up reporting for this project ».",
-      "Exportez le jeu avec les modèles d'export officiels de Blazium 0.9.125 ou plus récent. Ils contiennent déjà les rapports de plantage et les statistiques.",
+      "Exportez le jeu avec les modèles d'export officiels de Blazium 0.9.125 ou plus récent. Ils contiennent déjà les rapports de plantage et les statistiques. macOS, Android: 0.9.155. iOS: 0.9.182. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true.",
       "Enregistrez le build avec chauffeur build ou envoyez-le. Les rapports d'un build inconnu sont refusés.",
       "Dans l'éditeur, ouvrez « Project > Tools > Send test report ». Le rapport apparaît sur la page « Crash reports » de votre jeu.",
     ],
@@ -401,7 +401,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     intro: "Po wydaniu chcesz wiedzieć trzy rzeczy: czy gra się uruchamia, czy ulega awarii i czy działa płynnie. Blazium pokaże Ci to dla każdego buildu.",
     shotNote: "Zrzuty ekranu pokazują prawdziwą stronę z przykładowymi danymi.",
     cards: [
-      { title: "Awarie", body: "Natywne awarie w Windows i Linux ze stosem wywołań, pogrupowane według przyczyny." },
+      { title: "Awarie", body: "Natywne awarie ze stosem wywołań w systemach Windows, Linux, macOS, iOS i Android 12 lub nowszym, pogrupowane według przyczyny." },
       { title: "Błędy skryptów", body: "Błędy w skryptach na komputerze, telefonie i w przeglądarce, z plikiem i numerem wiersza." },
       { title: "Wydajność", body: "Czas klatki, przycięcia, pamięć i czasy ładowania według sceny, systemu i karty graficznej." },
       { title: "Zgłoszenia błędów", body: "Gracze piszą, co się stało. Mogą dodać zrzut ekranu i dziennik." },
@@ -419,7 +419,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Załóż darmowe konto na blazium.games, włącz tryb dewelopera i utwórz stronę gry. Może pozostać szkicem.",
       "Zamknij projekt w edytorze. W Blazium Hub otwórz „Connect Project to Blazium Games”, wybierz grę i zaznacz „Set up reporting for this project”.",
-      "Wyeksportuj grę z oficjalnymi szablonami eksportu Blazium 0.9.125 lub nowszymi. Zawierają już raporty o awariach i analitykę.",
+      "Wyeksportuj grę z oficjalnymi szablonami eksportu Blazium 0.9.125 lub nowszymi. Zawierają już raporty o awariach i analitykę. macOS, Android: 0.9.155. iOS: 0.9.182. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true.",
       "Zarejestruj build poleceniem chauffeur build albo go prześlij. Raporty z nieznanego buildu są odrzucane.",
       "W edytorze otwórz „Project > Tools > Send test report”. Raport pojawi się na stronie „Crash reports” Twojej gry.",
     ],
@@ -435,7 +435,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     intro: "發行之後，你最想知道三件事：遊戲能否啟動、會不會當機、執行是否順暢。Blazium 會依組建告訴你。",
     shotNote: "截圖為真實網站，顯示的是範例資料。",
     cards: [
-      { title: "當機", body: "Windows 和 Linux 上的原生當機，附呼叫堆疊，並依原因分組。" },
+      { title: "當機", body: "Windows、Linux、macOS、iOS 和 Android 12 及更新版本上的原生當機，附呼叫堆疊，並依原因分組。" },
       { title: "腳本錯誤", body: "電腦、手機和瀏覽器中的腳本錯誤，附檔案和行號。" },
       { title: "效能", body: "依場景、系統和顯示卡查看影格時間、卡頓、記憶體和載入時間。" },
       { title: "問題回報", body: "玩家寫下發生了什麼，也可以附上截圖和記錄檔。" },
@@ -453,7 +453,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "在 blazium.games 建立免費帳號，開啟開發者模式，並為遊戲建立頁面。頁面可以維持草稿狀態。",
       "在編輯器中關閉專案。在 Blazium Hub 中開啟「Connect Project to Blazium Games」，選擇你的遊戲，並勾選「Set up reporting for this project」。",
-      "使用 Blazium 0.9.125 或更新版本的官方匯出範本匯出遊戲。其中已包含當機回報和分析功能。",
+      "使用 Blazium 0.9.125 或更新版本的官方匯出範本匯出遊戲。其中已包含當機回報和分析功能。macOS, Android: 0.9.155. iOS: 0.9.182. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true.",
       "使用 chauffeur build 註冊組建，或直接上傳。來自未知組建的回報會被拒絕。",
       "在編輯器中開啟「Project > Tools > Send test report」。回報會出現在遊戲的「Crash reports」頁面。",
     ],
@@ -469,7 +469,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     intro: "Sau khi phát hành, bạn muốn biết ba điều: trò chơi có mở được không, có bị sập không và có chạy mượt không? Blazium cho bạn biết, theo từng bản dựng.",
     shotNote: "Ảnh chụp là trang web thật với dữ liệu mẫu.",
     cards: [
-      { title: "Sự cố", body: "Sự cố gốc trên Windows và Linux kèm ngăn xếp lệnh gọi, nhóm theo nguyên nhân." },
+      { title: "Sự cố", body: "Sự cố gốc kèm ngăn xếp lệnh gọi trên Windows, Linux, macOS, iOS và Android 12 trở lên, nhóm theo nguyên nhân." },
       { title: "Lỗi script", body: "Lỗi trong script trên máy tính, điện thoại và trình duyệt, kèm tệp và số dòng." },
       { title: "Hiệu năng", body: "Thời gian khung hình, giật, bộ nhớ và thời gian tải theo cảnh, hệ thống và card đồ họa." },
       { title: "Báo cáo lỗi", body: "Người chơi viết điều đã xảy ra. Họ có thể gửi kèm ảnh chụp màn hình và nhật ký." },
@@ -487,7 +487,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Tạo tài khoản miễn phí trên blazium.games, bật chế độ nhà phát triển và tạo trang cho trò chơi. Trang có thể vẫn là bản nháp.",
       "Đóng dự án trong trình chỉnh sửa. Trong Blazium Hub, mở “Connect Project to Blazium Games”, chọn trò chơi và đánh dấu “Set up reporting for this project”.",
-      "Xuất trò chơi bằng mẫu xuất chính thức của Blazium 0.9.125 trở lên. Các mẫu này đã có sẵn báo cáo sự cố và phân tích.",
+      "Xuất trò chơi bằng mẫu xuất chính thức của Blazium 0.9.125 trở lên. Các mẫu này đã có sẵn báo cáo sự cố và phân tích. macOS, Android: 0.9.155. iOS: 0.9.182. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true.",
       "Đăng ký bản dựng bằng chauffeur build hoặc tải nó lên. Báo cáo từ bản dựng không xác định sẽ bị từ chối.",
       "Trong trình chỉnh sửa, mở “Project > Tools > Send test report”. Báo cáo sẽ xuất hiện trên trang “Crash reports” của trò chơi.",
     ],
@@ -503,7 +503,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     intro: "Pagkatapos ng release, tatlong bagay ang gusto mong malaman: bumubukas ba ang laro, nagka-crash ba, at maayos ba ang takbo? Masasabi ito ng Blazium, bawat build.",
     shotNote: "Totoong website na may halimbawang data ang nasa mga screenshot.",
     cards: [
-      { title: "Mga crash", body: "Mga native crash sa Windows at Linux na may stack, nakagrupo ayon sa sanhi." },
+      { title: "Mga crash", body: "Mga native crash na may stack sa Windows, Linux, macOS, iOS at Android 12 o mas bago, nakagrupo ayon sa sanhi." },
       { title: "Mga error sa script", body: "Mga error sa script mo sa computer, sa telepono at sa browser, kasama ang file at linya." },
       { title: "Performance", body: "Frame time, mga paghinto, memory at tagal ng pag-load ayon sa scene, system at graphics card." },
       { title: "Mga bug report", body: "Isinusulat ng mga player ang nangyari. Puwede silang magdagdag ng screenshot at log." },
@@ -521,7 +521,7 @@ export const gameHealth: Record<Locale, GameHealthCopy> = {
     start: [
       "Gumawa ng libreng account sa blazium.games, i-on ang developer mode at gumawa ng page para sa laro mo. Puwede itong manatiling draft.",
       "Isara ang project sa editor. Sa Blazium Hub, buksan ang “Connect Project to Blazium Games”, piliin ang laro mo at lagyan ng check ang “Set up reporting for this project”.",
-      "I-export ang laro gamit ang opisyal na export template ng Blazium 0.9.125 o mas bago. Kasama na rito ang mga crash report at analytics.",
+      "I-export ang laro gamit ang opisyal na export template ng Blazium 0.9.125 o mas bago. Kasama na rito ang mga crash report at analytics. macOS, Android: 0.9.155. iOS: 0.9.182. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true.",
       "Irehistro ang build gamit ang chauffeur build o i-upload ito. Tinatanggihan ang mga report mula sa hindi kilalang build.",
       "Sa editor, buksan ang “Project > Tools > Send test report”. Lalabas ang report sa page na “Crash reports” ng laro mo.",
     ],

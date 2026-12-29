@@ -236,7 +236,7 @@ export const zhCn: PageCopy = {
     serverNote: "如果你有自己的游戏服务器，它可以使用已开启 Send reports 的服务器密钥发送崩溃、启动事件和问题报告。密钥只能保存在服务器上，切勿放进游戏。",
     coverageTitle: "各平台支持情况",
     coverage: [
-      { name: "Blazium Engine 的原生崩溃转储", where: "Windows 和 Linux，使用 0.9.125 及更高版本的官方导出模板" },
+      { name: "Blazium Engine 的原生崩溃转储", where: "使用官方导出模板：Windows 和 Linux 从 0.9.125 起，macOS 从 0.9.155 起，iOS 从 0.9.182 起。在 Android 11 及更高版本上，从 0.9.155 起，游戏会读取 Android 自己的崩溃记录。报告窗口仅在 Windows 和 Linux 上提供。macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true." },
       { name: "由你自己的代码发送的崩溃报告", where: "所有能发送 HTTPS 请求的平台" },
       { name: "启动事件", where: "所有能发送 HTTPS 请求的平台" },
       { name: "问题报告", where: "浏览器播放器中的现成表单，或通过 HTTPS 发送的自制表单。请先为游戏开启问题报告功能。" },
@@ -463,7 +463,7 @@ export const zhCn: PageCopy = {
       { feature: "Luau 脚本", godot: "无", redot: "无", blazium: "实验性" },
       { feature: "实时多人编辑", godot: "未内置", redot: "未内置", blazium: "内置" },
       { feature: "游戏测试框架", godot: "未内置", redot: "未内置", blazium: "内置 (Autowork)" },
-      { feature: "崩溃报告", godot: "未内置", redot: "未内置", blazium: "Windows 和 Linux 的可选模块" },
+      { feature: "崩溃报告", godot: "未内置", redot: "未内置", blazium: "Windows、Linux、macOS、Android 和 iOS 的可选模块" },
       { feature: "GIF 导入", godot: "无", redot: "内置", blazium: "内置" },
       { feature: "3D 地形系统", godot: "未内置", redot: "内置 (Worldscape 3D)", blazium: "未内置" },
       { feature: "项目和版本管理", godot: "项目管理器", redot: "项目管理器", blazium: "项目管理器、Blazium Hub 和 blazium-cli" },

@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "崩溃报告",
-    description: "原生崩溃转储支持 Windows 和 Linux。官方导出模板从 0.9.125 起包含该模块。在你开启之前保持关闭。",
+    description: "原生崩溃转储支持 Windows、Linux、macOS 和 iOS。在 Android 11 及更高版本上，游戏会读取 Android 自己的崩溃记录。官方导出模板从 0.9.125（Windows 和 Linux）、0.9.155（macOS 和 Android）、0.9.182（iOS）起包含该模块。在你开启之前保持关闭。",
   },
   "General Analytics": {
     title: "通用数据分析",

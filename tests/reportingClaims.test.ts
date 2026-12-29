@@ -24,7 +24,7 @@ test("every language explains crash setup without a secret or a server", () => {
     assert.ok(setup[3]!.includes("app_id") && setup[3]!.includes("build_id"), name);
     assert.ok(page.crashReporter.serverNote.includes("Send reports"), name);
     assert.equal(page.crashReporter.coverage.length, 4, name);
-    assert.match(page.crashReporter.coverage[0]!.where, /Windows.*Linux/, name);
+    assert.match(page.crashReporter.coverage[0]!.where, /Windows.*Linux.*macOS.*0\.9\.155.*iOS.*0\.9\.182.*Android/, name);
   }
 });
 
@@ -47,6 +47,7 @@ test("every language says which export templates have crash reports and analytic
     const text = readFileSync(path, "utf8");
     assert.doesNotMatch(text, /(?:crash_reporter|analytics)=yes/, path);
     assert.equal(text.match(/description: "[^"]*0\.9\.125[^"]*"/g)?.length, 2, path);
+    assert.match(text, /description: "[^"]*Windows[^"]*macOS[^"]*0\.9\.155[^"]*0\.9\.182[^"]*"/, path);
   }
 });
 
@@ -56,6 +57,8 @@ test("every language has the page about running games, with the same steps and n
     assert.deepEqual([copy.cards.length, copy.shots.length, copy.start.length], [6, 3, 5], locale);
     for (const name of ["Connect Project to Blazium Games", "Set up reporting for this project", "0.9.125", "chauffeur build", "Send test report"])
       assert.ok(copy.start.join(" ").includes(name), `${locale} ${name}`);
+    assert.match(copy.cards[0]!.body, /Windows.*Linux.*macOS.*iOS.*Android 12/, locale);
+    assert.match(copy.start.join(" "), /macOS.*Android.*0\.9\.155.*iOS.*0\.9\.182.*upload_mode=InEngine.*android_exit_record=true/, locale);
     assert.match(copy.history, /Free.*45.*Grow.*Scale.*5/, locale);
   }
 });

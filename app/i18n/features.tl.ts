@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Pag-uulat ng Crash",
-    description: "Gumagana sa Windows at Linux ang mga native crash dump. Kasama na ang module sa mga opisyal na export template mula 0.9.125. Naka-off ito hanggang i-on mo.",
+    description: "Gumagana sa Windows, Linux, macOS at iOS ang mga native crash dump. Sa Android 11 o mas bago, binabasa ng laro ang sariling tala ng Android tungkol sa crash. Kasama ang module sa mga opisyal na export template mula 0.9.125 (Windows at Linux), 0.9.155 (macOS at Android) at 0.9.182 (iOS). Naka-off ito hanggang i-on mo.",
   },
   "General Analytics": {
     title: "Pangkalahatang Analytics",

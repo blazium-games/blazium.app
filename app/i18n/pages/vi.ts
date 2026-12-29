@@ -236,7 +236,7 @@ export const vi: PageCopy = {
     serverNote: "Nếu bạn có máy chủ game riêng, máy chủ đó có thể gửi crash, sự kiện khởi chạy và báo lỗi bằng khóa máy chủ đã bật Send reports. Giữ khóa trên máy chủ và không bao giờ đưa vào game.",
     coverageTitle: "Tính năng theo từng nền tảng",
     coverage: [
-      { name: "Bản kết xuất sự cố từ Blazium Engine", where: "Windows và Linux, với mẫu xuất chính thức từ bản 0.9.125" },
+      { name: "Bản kết xuất sự cố từ Blazium Engine", where: "Windows và Linux từ bản 0.9.125, macOS từ bản 0.9.155 và iOS từ bản 0.9.182, với mẫu xuất chính thức. Trên Android 11 trở lên, từ bản 0.9.155, trò chơi đọc bản ghi sự cố của chính Android. Cửa sổ báo cáo chỉ có trên Windows và Linux. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true." },
       { name: "Báo cáo crash từ mã của bạn", where: "Mọi nền tảng gửi được yêu cầu HTTPS" },
       { name: "Sự kiện khởi chạy", where: "Mọi nền tảng gửi được yêu cầu HTTPS" },
       { name: "Báo lỗi", where: "Biểu mẫu có sẵn trong trình chơi trên trình duyệt, hoặc biểu mẫu của bạn qua HTTPS. Hãy bật tính năng báo lỗi cho game trước." },
@@ -463,7 +463,7 @@ export const vi: PageCopy = {
       { feature: "Script Luau", godot: "Không", redot: "Không", blazium: "Thử nghiệm" },
       { feature: "Chỉnh sửa nhiều người theo thời gian thực", godot: "Không tích hợp sẵn", redot: "Không tích hợp sẵn", blazium: "Tích hợp sẵn" },
       { feature: "Framework kiểm thử cho game", godot: "Không tích hợp sẵn", redot: "Không tích hợp sẵn", blazium: "Tích hợp sẵn (Autowork)" },
-      { feature: "Báo cáo sự cố", godot: "Không tích hợp sẵn", redot: "Không tích hợp sẵn", blazium: "Mô-đun tùy chọn cho Windows và Linux" },
+      { feature: "Báo cáo sự cố", godot: "Không tích hợp sẵn", redot: "Không tích hợp sẵn", blazium: "Mô-đun tùy chọn cho Windows, Linux, macOS, Android và iOS" },
       { feature: "Nhập GIF", godot: "Không", redot: "Tích hợp sẵn", blazium: "Tích hợp sẵn" },
       { feature: "Hệ thống địa hình 3D", godot: "Không tích hợp sẵn", redot: "Tích hợp sẵn (Worldscape 3D)", blazium: "Không tích hợp sẵn" },
       { feature: "Quản lý dự án và phiên bản", godot: "Trình quản lý dự án", redot: "Trình quản lý dự án", blazium: "Trình quản lý dự án, Blazium Hub và blazium-cli" },

@@ -236,7 +236,7 @@ export const esMx: PageCopy = {
     serverNote: "Si tienes tu propio servidor de juego, puede enviar fallos, eventos de inicio y reportes de bugs con una clave de servidor que tenga activado Send reports. Guarda la clave en el servidor y nunca la incluyas en el juego.",
     coverageTitle: "Qué funciona en cada plataforma",
     coverage: [
-      { name: "Volcados de memoria de Blazium Engine", where: "Windows y Linux, con las plantillas de exportación oficiales desde la 0.9.125" },
+      { name: "Volcados de memoria de Blazium Engine", where: "Windows y Linux desde la 0.9.125, macOS desde la 0.9.155 e iOS desde la 0.9.182, con las plantillas de exportación oficiales. En Android 11 y posteriores, desde la 0.9.155, el juego lee el registro de fallos del propio Android. La ventana de informes solo existe en Windows y Linux. macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true." },
       { name: "Reportes de fallos desde tu propio código", where: "Cualquier plataforma que pueda enviar solicitudes HTTPS" },
       { name: "Eventos de inicio", where: "Cualquier plataforma que pueda enviar solicitudes HTTPS" },
       { name: "Reportes de bugs", where: "Un formulario ya hecho en el reproductor del navegador, o tu propio formulario por HTTPS. Activa antes el informador de errores del juego." },
@@ -463,7 +463,7 @@ export const esMx: PageCopy = {
       { feature: "Scripting en Luau", godot: "No", redot: "No", blazium: "Experimental" },
       { feature: "Edición multiusuario en tiempo real", godot: "No integrado", redot: "No integrado", blazium: "Integrado" },
       { feature: "Framework de pruebas para juegos", godot: "No integrado", redot: "No integrado", blazium: "Integrado (Autowork)" },
-      { feature: "Informes de fallos", godot: "No integrado", redot: "No integrado", blazium: "Módulo opcional para Windows y Linux" },
+      { feature: "Informes de fallos", godot: "No integrado", redot: "No integrado", blazium: "Módulo opcional para Windows, Linux, macOS, Android e iOS" },
       { feature: "Importación de GIF", godot: "No", redot: "Integrado", blazium: "Integrado" },
       { feature: "Sistema de terreno 3D", godot: "No integrado", redot: "Integrado (Worldscape 3D)", blazium: "No integrado" },
       { feature: "Gestor de proyectos y versiones", godot: "Gestor de proyectos", redot: "Gestor de proyectos", blazium: "Gestor de proyectos, Blazium Hub y blazium-cli" },

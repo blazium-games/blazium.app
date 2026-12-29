@@ -157,7 +157,7 @@ export const features = {
   },
   "Crash Reporting": {
     title: "Reportes de fallos",
-    description: "Los volcados de memoria funcionan en Windows y Linux. Las plantillas de exportación oficiales incluyen el módulo desde la 0.9.125. Sigue desactivado hasta que lo actives.",
+    description: "Los volcados de memoria funcionan en Windows, Linux, macOS e iOS. En Android 11 y posteriores, el juego lee el registro de fallos del propio Android. Las plantillas de exportación oficiales incluyen el módulo desde la 0.9.125 (Windows y Linux), la 0.9.155 (macOS y Android) y la 0.9.182 (iOS). Sigue desactivado hasta que lo actives.",
   },
   "General Analytics": {
     title: "Analítica general",

@@ -236,7 +236,7 @@ export const zhTw: PageCopy = {
     serverNote: "如果你有自己的遊戲伺服器，它可以使用已開啟 Send reports 的伺服器金鑰傳送當機、啟動事件與問題回報。金鑰只能保存在伺服器上，切勿放進遊戲。",
     coverageTitle: "各平台支援情況",
     coverage: [
-      { name: "Blazium Engine 的原生當機傾印", where: "Windows 和 Linux，使用 0.9.125 及更新版本的官方匯出範本" },
+      { name: "Blazium Engine 的原生當機傾印", where: "使用官方匯出範本：Windows 和 Linux 從 0.9.125 起，macOS 從 0.9.155 起，iOS 從 0.9.182 起。在 Android 11 及更新版本上，從 0.9.155 起，遊戲會讀取 Android 自己的當機紀錄。回報視窗僅在 Windows 和 Linux 上提供。macOS, Android, iOS: upload_mode=InEngine. Android: android_exit_record=true." },
       { name: "由你自己的程式碼傳送的當機報告", where: "所有能傳送 HTTPS 請求的平台" },
       { name: "啟動事件", where: "所有能傳送 HTTPS 請求的平台" },
       { name: "問題回報", where: "瀏覽器播放器內建的表單，或透過 HTTPS 傳送的自製表單。請先為遊戲開啟問題回報功能。" },
@@ -463,7 +463,7 @@ export const zhTw: PageCopy = {
       { feature: "Luau 腳本", godot: "無", redot: "無", blazium: "實驗性" },
       { feature: "即時多人編輯", godot: "未內建", redot: "未內建", blazium: "內建" },
       { feature: "遊戲測試框架", godot: "未內建", redot: "未內建", blazium: "內建 (Autowork)" },
-      { feature: "當機回報", godot: "未內建", redot: "未內建", blazium: "Windows 與 Linux 的選用模組" },
+      { feature: "當機回報", godot: "未內建", redot: "未內建", blazium: "Windows、Linux、macOS、Android 與 iOS 的選用模組" },
       { feature: "GIF 匯入", godot: "無", redot: "內建", blazium: "內建" },
       { feature: "3D 地形系統", godot: "未內建", redot: "內建 (Worldscape 3D)", blazium: "未內建" },
       { feature: "專案與版本管理", godot: "專案管理員", redot: "專案管理員", blazium: "專案管理員、Blazium Hub 和 blazium-cli" },
