@@ -47,8 +47,20 @@
     max-width: var(--max-readable-width);
     margin-inline: auto;
 
-    >*+* {
+    >*+*, .prose > * + * {
       margin-top: 1em;
+    }
+
+    .prose {
+      overflow-wrap: anywhere;
+
+      h2, h3 { margin-top: 1.7em; }
+      img { height: auto; }
+      p:has(> img) + p:has(> em:only-child) {
+        margin-top: .5em;
+        color: var(--color-text-muted);
+        font-size: .9em;
+      }
     }
 
     a {

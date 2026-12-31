@@ -1,0 +1,6 @@
+Beacon Run and the 2026 Year in Review
+
+Blazium Engine 0.9.198, built on Godot.
+LICENSE.txt contains the engine license. COPYRIGHT.txt lists third-party notices.
+The Blazium logo is covered by LOGO_LICENSE.txt. Inter is covered by LICENSE.Inter.txt.
+Engine source and release: https://github.com/blazium-games/blazium/releases/tag/v0.9.198

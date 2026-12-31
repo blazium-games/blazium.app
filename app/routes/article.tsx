@@ -9,6 +9,7 @@ import { marked } from "marked";
 import type { ArticleMetadata } from "~/types";
 import { LINKS } from "~/data/links";
 import { Timestamp } from "comps/timestamp";
+import { BeaconRun } from "comps/beacon-run";
 import { redirect } from "react-router";
 import { localeFromPathname, localizeHtmlHrefs } from "~/i18n/locale";
 
@@ -42,12 +43,12 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     .replaceAll("https://blazium.app", "")
     // The page title is the only <h1>; headings inside the article start one level down.
     .replace(/<(\/?)h1\b/g, "<$1h2");
-  const content = localizeHtmlHrefs(html, locale);
-
-  return {
-    metadata,
-    content,
-  };
+  // The articles feed supplies ordinary links for Hub, Markdown and BBCode.
+  // Upgrade just the review's game paragraph to a trusted local player.
+  const sections = slug === "2026-year-in-review"
+    ? html.split(/<p><a href="\/beacon-run\/play\.html\?auto">[^\n]*?<\/p>/, 2)
+    : [html];
+  return { metadata, sections: sections.map(section => localizeHtmlHrefs(section, locale)) };
 }
 
 export default ({ loaderData }: Route.ComponentProps) => {
@@ -88,7 +89,14 @@ export default ({ loaderData }: Route.ComponentProps) => {
         </hgroup>
         <p>{metadata.description}</p>
       </header>
-      <article dangerouslySetInnerHTML={{ __html: loaderData.content }} />
+      {loaderData.sections.length === 2 ?
+        <article>
+          <div className={style["prose"]} dangerouslySetInnerHTML={{ __html: loaderData.sections[0]! }} />
+          <BeaconRun />
+          <div className={style["prose"]} dangerouslySetInnerHTML={{ __html: loaderData.sections[1]! }} />
+        </article> :
+        <article dangerouslySetInnerHTML={{ __html: loaderData.sections[0]! }} />
+      }
     </main>
   </>
 }

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Beacon Run · Blazium Engine 2026</title>
+  <style>
+    * { box-sizing:border-box }
+    body { margin:0; background:#061b2e; color:white; font:600 clamp(12px,2vw,20px)/1.5 system-ui; overflow:hidden }
+    canvas { display:block; width:100vw; height:100vh; touch-action:none; outline:none }
+    #status { position:fixed; inset:0; display:grid; place-content:center; text-align:center; background:#061b2e; padding:8% }
+    #status[hidden] { display:none }
+    progress { accent-color:#8effd2; width:min(260px,68vw); margin:1em auto }
+    a { color:#8effd2 }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" tabindex="0" aria-label="Beacon Run. Choose an island with 1 to 8, press E to interact or Space to pause and resume."></canvas>
+  <div id="status" role="status"><span>Opening Beacon Run…</span><progress></progress></div>
+  <script src="index.js"></script>
+  <script>
+    const embedded = parent !== window;
+    const statusBox = document.querySelector('#status');
+    const canvas = document.querySelector('canvas');
+    const report = data => {
+      if (embedded) parent.postMessage({ game: 'beacon-run', ...data }, location.origin);
+    };
+    window.beaconArticle = embedded;
+    window.reportBeaconState = (port, playing, finished) => report({ port, playing, finished });
+    addEventListener('message', event => {
+      if (!embedded || event.origin !== location.origin || event.source !== parent) return;
+      if (['toggle', 'restart', 'suspend', 'resume'].includes(event.data)) {
+        window.beaconCommand?.(event.data);
+      }
+    });
+    canvas.addEventListener('pointerdown', () => canvas.focus({ preventScroll: true }));
+
+    // Keep the export compressed on static hosts that don't negotiate Wasm compression.
+    const originalFetch = fetch.bind(window);
+    const wasm = new URL('index.wasm', location.href);
+    window.fetch = async (input, options) => {
+      if (new URL(input.url || input, location.href).href !== wasm.href) return originalFetch(input, options);
+      const response = await originalFetch('index.wasm.gz', options);
+      if (!response.ok) throw Error('Missing engine file');
+      const body = response.headers.get('content-encoding') === 'gzip'
+        ? response.body : response.body.pipeThrough(new DecompressionStream('gzip'));
+      return new Response(body, { headers: { 'Content-Type': 'application/wasm' } });
+    };
+    async function start() {
+      if (Engine.getMissingFeatures({ threads:false }).length || !window.DecompressionStream) throw Error('Unsupported browser');
+      const args = ['--audio-driver', 'Dummy', '--'];
+      if (new URLSearchParams(location.search).has('auto')) args.push('--autoplay');
+      const game = new Engine({ executable: 'index', canvas, args, canvasResizePolicy: 2,
+        focusCanvas: !embedded, ensureCrossOriginIsolationHeaders: false });
+      await game.startGame();
+      statusBox.hidden = true;
+    }
+    start().catch(error => {
+      console.warn('Beacon Run', error);
+      report({ failed: true });
+      statusBox.innerHTML = 'Beacon Run could not open. Check your connection and WebGL 2 support.<br><a href="Beacon-Run-Windows.zip" download>Download the Windows game</a>';
+    });
+  </script>
+</body>
+</html>
