@@ -24,13 +24,14 @@ export function JamTracker() {
     <section id="jam-tracker" className={styles["tracker"]} aria-label="Interactive jam tracker">
       <div className={styles["bar"]}>
         <strong>Jam tracker</strong>
-        <a href={JAM_TRACKER + "?rev=2"} target="_blank" rel="noopener noreferrer">Open in a new tab ↗</a>
+        <a href={JAM_TRACKER + "?rev=3"} target="_blank" rel="noopener noreferrer">Open in a new tab ↗</a>
       </div>
       {mounted && <iframe
         title="Search and filter game jam creators"
         ref={frame}
-        src={JAM_TRACKER + "?embed=1&rev=2"}
+        src={JAM_TRACKER + "?embed=1&rev=3"}
         referrerPolicy="no-referrer"
+        allow="autoplay 'src' https://player.twitch.tv https://www.youtube.com; fullscreen 'src' https://player.twitch.tv https://www.youtube.com; encrypted-media 'src' https://player.twitch.tv https://www.youtube.com"
         sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
         height={height}
         aria-hidden={!height}
