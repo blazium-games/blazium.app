@@ -1,0 +1,24 @@
+.tracker {
+  margin-block: 2rem;
+  scroll-margin-top: 6rem;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #121017;
+  border: 1px solid #413550;
+  color: #faf7ff;
+}
+.bar {
+  padding: 14px 18px;
+  display: flex;
+  gap: 6px 18px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #413550;
+}
+.bar a { font-size: 1rem; color: #d9b7ff; text-decoration: underline; text-underline-offset: .2em; }
+.tracker iframe { display: block; width: 100%; border: 0; margin: 0; }
+.fallback { font-size: 1rem; margin: 1em; }
+.directory { margin-block: 2rem; overflow-wrap: anywhere; }
+.directory summary { cursor: pointer; padding-block: 1rem; border-block: 1px solid #655874; font-weight: 700; }
+.directory summary:focus-visible, .bar a:focus-visible { outline: 2px solid #c77dff; outline-offset: 2px; }

@@ -1,3 +1,4 @@
+import { JAM_SLUG, JAM_BASE } from "./jam.ts";
 import type { ArticleIndexData, ArticlesIndex } from "~/types";
 
 export const ARTICLES_RSS_URL = "https://cdn.blazium.app/articles/rss.xml";
@@ -53,7 +54,24 @@ export function parseArticlesRss(xml: string): ArticlesIndex {
 }
 
 export async function loadArticles(): Promise<ArticlesIndex | null> {
-  const response = await fetch(ARTICLES_RSS_URL);
-  if (!response.ok) return null;
-  return parseArticlesRss(await response.text());
+  // Only cross-list the published jam feature. The Games feed has different
+  // link conventions, and an outage there must not take down Engine news.
+  const [engine, jam] = await Promise.all([
+    fetch(ARTICLES_RSS_URL).then(async r => r.ok ? parseArticlesRss(await r.text()) : null).catch(() => null),
+    loadJamCard().catch(() => null),
+  ]);
+  if (!jam || engine?.items.some(item => item.slug === JAM_SLUG)) return engine;
+  const items = [...(engine?.items ?? []), jam].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  return { generated_at: engine?.generated_at || jam.date, count: items.length, items };
+}
+
+async function loadJamCard(): Promise<ArticleIndexData | null> {
+  const res = await fetch("https://cdn.blazium.online/articles/index.json", { signal: AbortSignal.timeout(1800) });
+  if (!res.ok) return null;
+  const data = await res.json();
+  const card = data.items?.find((row: ArticleIndexData) => row.slug === JAM_SLUG);
+  if (!card || typeof card.title !== "string" || typeof card.description !== "string"
+    || !Number.isFinite(Date.parse(card.date)) || card.link !== JAM_BASE + "/meta.json") return null;
+  return { slug: JAM_SLUG, title: card.title, description: card.description, date: card.date,
+    cover: JAM_BASE + "/assets/cover.png", link: card.link, guid: card.link, hosts: [] };
 }
