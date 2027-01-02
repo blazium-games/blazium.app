@@ -9,6 +9,9 @@ import { marked } from "marked";
 import type { ArticleMetadata } from "~/types";
 import { LINKS } from "~/data/links";
 import { Timestamp } from "comps/timestamp";
+import { JAM_BASE, JAM_SLUG, parseJam } from "~/lib/jam";
+import { JamTracker } from "comps/JamTracker";
+import jamStyles from "comps/JamTracker.module.css";
 import { BeaconRun } from "comps/beacon-run";
 import { redirect } from "react-router";
 import { localeFromPathname, localizeHtmlHrefs } from "~/i18n/locale";
@@ -19,6 +22,23 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const is_md_slug = slug.endsWith(".md");
 
   if (is_md_slug) slug = slug.slice(0, slug.length - 3);
+
+  // Games content is a separate trust boundary. Render the versioned snapshot
+  // as text and keep the Markdown download and tracker on their known paths.
+  if (slug === JAM_SLUG) {
+    const [meta, reader] = await Promise.all(["meta.json", "reader.json"].map(file =>
+      fetch(JAM_BASE + "/" + file, { signal: AbortSignal.timeout(6000) })
+        .then(r => r.ok ? r.json() : null).catch(() => null)));
+    if (meta?.slug !== slug || ![meta.title, meta.description, meta.author, meta.date].every(s => typeof s === "string")
+      || !Number.isFinite(Date.parse(meta.date))) throw new Response(undefined, { status: 404 });
+    if (is_md_slug) return redirect(JAM_BASE + "/content.md", { status: 302 });
+    const metadata: ArticleMetadata = {
+      slug, title: meta.title, description: meta.description, author: meta.author, date: meta.date,
+      changes: "", hosts: [], cover: JAM_BASE + "/assets/cover.png", link: JAM_BASE + "/meta.json",
+      content_md: JAM_BASE + "/content.md", content_bbcode: JAM_BASE + "/content.bbcode",
+    };
+    return { metadata, sections: [], jam: parseJam(reader) };
+  }
 
   const metadataRes = await fetch(`https://cdn.blazium.app/articles/${slug}/meta.json`);
 
@@ -48,11 +68,11 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const sections = slug === "2026-year-in-review"
     ? html.split(/<p><a href="\/beacon-run\/play\.html\?auto">[^\n]*?<\/p>/, 2)
     : [html];
-  return { metadata, sections: sections.map(section => localizeHtmlHrefs(section, locale)) };
+  return { metadata, jam: null, sections: sections.map(section => localizeHtmlHrefs(section, locale)) };
 }
 
 export default ({ loaderData }: Route.ComponentProps) => {
-  const metadata = loaderData.metadata;
+  const { metadata, jam } = loaderData;
   const { m, locale } = useI18n();
   const root = useRouteLoaderData("root") as { url?: string } | undefined;
   const url = root?.url ?? `https://blazium.app/news/${metadata.slug}`;
@@ -89,7 +109,33 @@ export default ({ loaderData }: Route.ComponentProps) => {
         </hgroup>
         <p>{metadata.description}</p>
       </header>
-      {loaderData.sections.length === 2 ?
+      {metadata.slug === JAM_SLUG ?
+        <article className={style["jam"]}>
+          {jam && <>
+            <p><em>Community roster · Updated {jam.updated}</em></p>
+            <p>{jam.intro[0]}</p>
+            <p>{jam.intro[1]}</p>
+          </>}
+          <JamTracker />
+          {jam ? <>
+            <h2>What we’re building</h2>
+            <p>{jam.intro[2]}</p>
+            <p>{jam.intro[3]}</p>
+            <p><a href="https://www.twitch.tv/blazikin_dev">Watch Randolph on Twitch</a>
+              {" · "}<a href={"https://blazium.games/blog/" + JAM_SLUG + "#comments"}>Send a correction</a></p>
+            <details className={jamStyles["directory"]}>
+              <summary>Creator directory · A to Z</summary>
+              {jam.creators.map(c => <section key={c.id}>
+                <h3>{c.name}</h3>
+                <p>{c.detail}</p>
+                {c.pitch && <p>{c.pitch}</p>}
+                <nav aria-label={c.name}>{c.links.map(link =>
+                  <a key={link.url} href={link.url}>{link.label}</a>)}</nav>
+              </section>)}
+            </details>
+          </> : <p><a href={metadata.content_md}>Read the full article and creator directory in Markdown</a></p>}
+        </article> :
+        loaderData.sections.length === 2 ?
         <article>
           <div className={style["prose"]} dangerouslySetInnerHTML={{ __html: loaderData.sections[0]! }} />
           <BeaconRun />
